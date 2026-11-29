@@ -55,7 +55,7 @@ const routes = [
   [
     "/contact",
     "Contact CloudLight Solutions",
-    "Call +91 63821 24970 or request a callback to discuss your next learning step.",
+    "Email info@cloudlightsolutions.com or send an enquiry to discuss your next learning step.",
   ],
   [
     "/faq",
@@ -78,6 +78,25 @@ const escape = (s) =>
       ],
   );
 const template = await readFile("frontend/dist/index.html", "utf8");
+
+// Home: put the hero copy in the HTML itself so it paints before the JS
+// bundle loads (the page's LCP). React replaces #root on start and continues
+// the same CSS entrance animation from `__heroT0` (see pages/Home.tsx).
+// Shown only for "/" in English; other languages render from React.
+const i18nSource = await readFile("frontend/src/i18n/index.ts", "utf8");
+const en = (key) => {
+  const m = i18nSource.match(new RegExp(`\\b${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`));
+  if (!m) throw new Error(`Missing English string "${key}" for the hero shell`);
+  return escape(JSON.parse(`"${m[1]}"`));
+};
+const arrow = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`;
+const icon = (n) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"></svg>`;
+const words = (text, delay) =>
+  `<span class="split-line${delay > 0.5 ? " accent" : ""}" aria-hidden="true">${text
+    .split(" ")
+    .map((w, i) => `<span class="split-mask"><span class="hero-rise" style="animation-delay:${(delay + i * 0.07).toFixed(2)}s"><span class="split-word">${w}</span></span></span>`)
+    .join(" ")}</span>`;
+const heroShell = `<style>html:not([data-shell]) .shell-hero{display:none}</style><script>try{if(location.pathname==="/"&&(localStorage.getItem("cloudbyte-language")||"en")==="en"){document.documentElement.dataset.shell="";window.__heroT0=performance.now()}}catch(e){}</script><header class="header shell-hero"></header><main class="shell-hero"><section class="hero hero-cinematic"><div class="hero-veil"></div><div class="hero-grid container"><div class="hero-copy"><p class="hero-eyebrow hero-fade" style="animation-delay:.1s"><span></span> ${en("eyebrow")}</p><h1 aria-label="${en("hero1")} ${en("hero2")} ${en("hero3")}">${words(en("hero1"), 0.2)}${words(en("hero2"), 0.4)}${words(en("hero3"), 0.6)}</h1><div class="hero-slide" style="animation-delay:.45s"><p class="hero-description">${en("heroDescription")}</p><div class="hero-buttons"><a class="button" href="/courses/salesforce">${en("sfAction")}${arrow}</a><a class="button secondary" href="/contact?course=salesforce">${en("mentor")}${arrow}</a></div><div class="hero-courses" role="tablist" aria-label="${en("heroPick")}">${courses.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}"${i === 0 ? ' class="is-active"' : ""}>${escape(c.title)}</button>`).join("")}</div><div class="hero-points"><span>${icon(15)}${en("live")}</span><span>${icon(15)}${en("handsOn")}</span></div></div></div></div><a class="scroll-cue" href="#manifesto" aria-label="Scroll to explore"><span></span>Scroll</a><div class="hero-bottom container sf-technology-strip"><span>ONE PLATFORM.<br/><strong>ENDLESS POSSIBILITIES.</strong></span><div>${icon(24)}Salesforce</div><div>Admin</div><div>Flow</div><div>Apex</div><div>LWC</div><div>SOQL</div></div></section></main>`;
 for (const [path, name, description] of routes) {
   const title = `${name} | CloudLight Solutions`;
   const graph = [
@@ -86,7 +105,7 @@ for (const [path, name, description] of routes) {
       "@id": `${origin}/#organization`,
       name: "CloudLight Solutions",
       url: origin,
-      telephone: process.env.VITE_PHONE || "+916382124970",
+      email: process.env.VITE_CONTACT_EMAIL || "info@cloudlightsolutions.com",
     },
   ];
   if (path !== "/")
@@ -127,7 +146,8 @@ for (const [path, name, description] of routes) {
       /<meta name="description"[^>]*\/>/,
       `<meta name="description" content="${escape(description)}"/>`,
     )
-    .replace("</head>", `${metadata}</head>`);
+    .replace("</head>", `${metadata}</head>`)
+    .replace('<div id="root"></div>', path === "/" ? `<div id="root">${heroShell}</div>` : '<div id="root"></div>');
   const dir = path === "/" ? "frontend/dist" : join("frontend/dist", path);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), html);

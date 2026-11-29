@@ -18,6 +18,24 @@ export const prefersReduced = () =>
   typeof window !== "undefined" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * Resolves once the page has loaded and the main thread is idle. WebGL scenes
+ * (and the ~250 kB 3D library) wait for this so they never compete with the
+ * page's first paint or the main bundle.
+ */
+let pageIdle: Promise<void> | null = null;
+function whenPageIdle() {
+  pageIdle ??= new Promise<void>((resolve) => {
+    const idle = () =>
+      "requestIdleCallback" in window
+        ? requestIdleCallback(() => resolve(), { timeout: 1200 })
+        : setTimeout(resolve, 150);
+    if (document.readyState === "complete") idle();
+    else addEventListener("load", idle, { once: true });
+  });
+  return pageIdle;
+}
+
 class Boundary extends Component<
   { fallback: ReactNode; children: ReactNode },
   { failed: boolean }
@@ -52,6 +70,14 @@ export default function LazyCanvas({
   const host = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
   const [supported] = useState(hasWebGL);
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let live = true;
+    whenPageIdle().then(() => live && setIdle(true));
+    return () => {
+      live = false;
+    };
+  }, []);
   useEffect(() => {
     const el = host.current;
     if (!el || !supported) return;
@@ -65,11 +91,13 @@ export default function LazyCanvas({
     <div ref={host} className={`lazy-canvas ${className}`} aria-hidden="true">
       {!supported ? (
         fallback
-      ) : near ? (
+      ) : !near ? null : idle ? (
         <Boundary fallback={fallback}>
           <Suspense fallback={fallback}>{children}</Suspense>
         </Boundary>
-      ) : null}
+      ) : (
+        fallback
+      )}
     </div>
   );
 }

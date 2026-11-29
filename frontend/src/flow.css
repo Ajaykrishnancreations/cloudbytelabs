@@ -77,7 +77,7 @@
   color: var(--flow-accent);
   background: color-mix(in srgb, var(--flow-accent) 12%, transparent);
 }
-.flow-detail h4 {
+.flow-detail h3 {
   margin-top: 12px;
   font-family: Manrope, sans-serif;
   font-size: 20px;
@@ -231,7 +231,7 @@
   .flow-detail {
     min-height: 0;
   }
-  .flow-detail h4 {
+  .flow-detail h3 {
     font-size: 16px;
     margin-top: 8px;
   }
@@ -250,5 +250,54 @@
     width: 22px;
     height: 22px;
     border-radius: 7px;
+  }
+}
+
+/* Brand-blue progress; gold reserved for the two milestone stars, no orange glow */
+.flow {
+  --flow-accent: #2e62ed;
+}
+:root[data-theme="dark"] .flow {
+  --flow-accent: #5c9cff;
+}
+.flow-progress {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--flow-accent) 35%, transparent));
+}
+.flow-node.is-current button,
+.flow-node.is-milestone.is-current button {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--flow-accent) 22%, transparent);
+}
+.flow-node.is-milestone button {
+  border-color: #e9c46a;
+}
+.flow-node.is-milestone .flow-status,
+.flow-node.is-milestone.is-passed .flow-status,
+.flow-node.is-milestone.is-current .flow-status {
+  color: #fff;
+  background: linear-gradient(135deg, #f5c451, #d9a32a);
+  box-shadow: none;
+  animation: none;
+}
+.flow-node.is-milestone.is-current button,
+.flow-node.is-milestone.is-passed button {
+  border-color: #d9a32a;
+  background: color-mix(in srgb, #f5c451 10%, var(--flow-pill));
+}
+/* Dark mode keeps the orange line on deep blue */
+:root[data-theme="dark"] .flow {
+  --flow-accent: #ff9a2e;
+}
+:root[data-theme="dark"] .flow-node.is-milestone.is-current button,
+:root[data-theme="dark"] .flow-node.is-milestone.is-passed button {
+  border-color: #ff9a2e;
+}
+
+/* Phones: the sticky step card is solid so the path behind it doesn't show through. */
+@media (max-width: 760px) {
+  :root[data-theme="light"] .flow .flow-panel {
+    background: #ffffff;
+  }
+  :root[data-theme="dark"] .flow .flow-panel {
+    background: #0b1a3a;
   }
 }

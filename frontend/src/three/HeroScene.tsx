@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { Particles } from "./Particles";
 import type { MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Float, Lightformer, Sparkles } from "@react-three/drei";
+import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { LogoMark } from "./brand";
 import { isNarrow, prefersReduced } from "./LazyCanvas";
@@ -104,7 +105,7 @@ function Rig({
     g.rotation.x = damp(g.rotation.x, -py * 0.2 + 0.08 + p * 0.35, 4, dt);
     g.position.x = damp(g.position.x, baseX - p * (narrow ? 0 : 1.2), 3, dt);
     g.position.y = damp(g.position.y, baseY + p * 1.4, 3, dt);
-    g.scale.setScalar(damp(g.scale.x, (narrow ? 0.5 : 0.72 * Math.max(0.62, fit) * Math.min(1, aspect / 1.5)) * (1 - p * 0.3), 4, dt));
+    g.scale.setScalar(damp(g.scale.x, (narrow ? 0.42 : 0.72 * Math.max(0.62, fit) * Math.min(1, aspect / 1.5)) * (1 - p * 0.3), 4, dt));
     state.scene.fog && ((state.scene.fog as THREE.Fog).far = 18 - p * 4);
   });
   return (
@@ -127,7 +128,7 @@ export default function HeroScene({
 }: {
   progress: MutableRefObject<number>;
   active: boolean;
-  onReady: () => void;
+  onReady?: () => void;
 }) {
   const lite = isNarrow();
   const reduced = prefersReduced();
@@ -142,14 +143,14 @@ export default function HeroScene({
         gl.toneMappingExposure = 1.05;
         // Depth fog only suits the dark theme; on light pages it would look muddy.
         if (document.documentElement.dataset.theme === "dark") scene.fog = new THREE.Fog("#06132e", 6, 18);
-        onReady();
+        onReady?.();
       }}
     >
       <Studio lite={lite} />
       <Rig progress={progress} reduced={reduced} />
       {!lite && <Trails count={3} />}
-      <Sparkles count={lite ? 55 : 160} scale={[14, 8, 6]} size={2.2} speed={reduced ? 0 : 0.3} opacity={0.7} color="#7cc8ff" />
-      <Sparkles count={lite ? 20 : 50} scale={[12, 7, 5]} size={3.2} speed={reduced ? 0 : 0.25} opacity={0.65} color="#ffc247" />
+      <Particles count={lite ? 55 : 160} scale={[14, 8, 6]} size={2.2} speed={reduced ? 0 : 0.3} opacity={0.7} color="#7cc8ff" />
+      <Particles count={lite ? 20 : 50} scale={[12, 7, 5]} size={3.2} speed={reduced ? 0 : 0.25} opacity={0.65} color="#ffc247" />
     </Canvas>
   );
 }

@@ -62,7 +62,7 @@
   "What career support is included?": "എന്ത് കരിയർ സഹായം ലഭിക്കും?",
   "The learning path includes resume and portfolio guidance, mock interviews and career preparation. Employment is not guaranteed.": "റെസ്യൂമെ, പോർട്ട്ഫോളിയോ, മാതൃകാ അഭിമുഖം, കരിയർ തയ്യാറെടുപ്പ് എന്നിവയിൽ സഹായിക്കും. ജോലി ഉറപ്പുനൽകുന്നില്ല.",
   "What are the course fees and payment options?": "ഫീസും പണമടയ്ക്കൽ രീതികളും എന്താണ്?",
-  "Fees and payment arrangements are confirmed by the team. Call or WhatsApp us for the latest information; prices are not published yet.": "ഫീസും പണമടയ്ക്കൽ രീതികളും ടീമിനോട് ഉറപ്പാക്കുക. പുതിയ വിവരങ്ങൾക്ക് വിളിക്കൂ അല്ലെങ്കിൽ WhatsApp ചെയ്യൂ.",
+  "Fees and payment arrangements are confirmed by the team. Email us at info@cloudlightsolutions.com for the latest information; prices are not published yet.": "ഫീസും പണമടയ്ക്കൽ രീതികളും ടീമിനോട് ഉറപ്പാക്കുക. പുതിയ വിവരങ്ങൾക്ക് info@cloudlightsolutions.com എന്ന വിലാസത്തിൽ ഇമെയിൽ അയയ്ക്കൂ.",
   "Will I receive a certification?": "സർട്ടിഫിക്കറ്റ് ലഭിക്കുമോ?",
   "Contact the team to confirm current completion certificate arrangements. External vendor certification exams are separate and are not promised as part of a course.": "പൂർത്തീകരണ സർട്ടിഫിക്കറ്റ് ടീമിനോട് ഉറപ്പാക്കുക. പുറം സ്ഥാപനങ്ങളുടെ പരീക്ഷകൾ വേറെയാണ്; കോഴ്‌സിന്റെ ഭാഗമായി വാഗ്ദാനം ചെയ്യുന്നില്ല.",
   "What equipment do I need?": "എന്ത് ഉപകരണങ്ങൾ വേണം?",
@@ -74,5 +74,7 @@
   "hero1": "Salesforce പഠിക്കൂ.",
   "hero2": "നിങ്ങളുടെ അടുത്ത",
   "hero3": "അധ്യായം നിർമ്മിക്കൂ.",
-  "heroDescription": "വിദഗ്ധ മെന്റർമാരോടൊപ്പം Salesforce Admin, Flow, Apex, LWC പഠിക്കൂ. ഓരോ ഘട്ടത്തിലും പ്രായോഗിക CRM പ്രോജക്റ്റുകൾ നിർമ്മിക്കൂ."
+  "heroDescription": "വിദഗ്ധ മെന്റർമാരോടൊപ്പം Salesforce Admin, Flow, Apex, LWC പഠിക്കൂ. ഓരോ ഘട്ടത്തിലും പ്രായോഗിക CRM പ്രോജക്റ്റുകൾ നിർമ്മിക്കൂ.",
+  "heroDescriptionCourse": "വിദഗ്ധ മെന്റർമാരോടൊപ്പം {{tech}} പഠിക്കൂ. ഓരോ ഘട്ടത്തിലും പ്രായോഗിക {{title}} പ്രോജക്റ്റുകൾ നിർമ്മിക്കൂ.",
+  "heroPick": "കോഴ്‌സ് തിരഞ്ഞെടുക്കൂ"
 }

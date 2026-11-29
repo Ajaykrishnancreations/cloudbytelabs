@@ -454,3 +454,24 @@
     transition: none;
   }
 }
+
+/* The ✕ is the only way out of the book: keep it on top and easy to tap. */
+.reader-close {
+  position: fixed;
+  z-index: 3;
+  background: #0b1a3ad9;
+  box-shadow: 0 6px 18px #00000040, inset 0 0 0 1px #ffffff33;
+}
+.reader-close:hover {
+  background: #2e62ed;
+}
+@media (max-width: 767px) {
+  .reader-close {
+    top: 12px;
+    right: 12px;
+  }
+  .reader-book {
+    height: calc(100svh - 84px);
+    margin-top: 56px;
+  }
+}

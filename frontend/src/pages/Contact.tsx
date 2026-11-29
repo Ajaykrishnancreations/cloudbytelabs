@@ -3,15 +3,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useSearchParams } from "react-router-dom";
 import {
-  Phone,
-  MessageCircle,
   Mail,
   MapPin,
   CheckCircle,
   ArrowUpRight,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Backdrop3D } from "../three/Scenes";
 import { Bot3D } from "../components/FloatingActions";
 import { leadSchema, type Lead } from "../../../shared/validation";
 import { courses, site, track } from "../data/site";
@@ -69,7 +66,6 @@ export default function Contact() {
   return (
     <div className="page-enter">
       <section className="page-hero">
-        <Backdrop3D variant="mentor" />
         <div className="container">
           <p className="eyebrow">{t("contact")}</p>
           <h1>{t("contactTitle")}</h1>
@@ -220,33 +216,12 @@ export default function Contact() {
           </div>
           <h2>{t("mentor")}</h2>
           <div className="contact-method">
-            <Phone />
-            <div>
-              <strong>{t("call")}</strong>
-              <a href={`tel:${site.phone}`} onClick={() => track("call_click")}>
-                {site.phoneDisplay}
-              </a>
-            </div>
-          </div>
-          <div className="contact-method">
-            <MessageCircle />
-            <div>
-              <strong>{t("whatsapp")}</strong>
-              <a
-                href={site.whatsapp}
-                onClick={() => track("whatsapp_click")}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {site.phoneDisplay} ↗
-              </a>
-            </div>
-          </div>
-          <div className="contact-method">
             <Mail />
             <div>
               <strong>{t("email")}</strong>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`} onClick={() => track("email_click")}>
+                {site.email}
+              </a>
             </div>
           </div>
           <div className="contact-method">
@@ -256,12 +231,6 @@ export default function Contact() {
               <span>{site.address}</span>
             </div>
           </div>
-          {site.demoContact && (
-            <p className="notice">
-              {t("demo")} The phone and WhatsApp number are supplied by
-              CloudLight Solutions.
-            </p>
-          )}
           <p className="notice">{t("fees")}</p>
         </aside>
       </section>

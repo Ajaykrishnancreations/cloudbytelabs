@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 /** Short brand intro on first load; tied to the page's real load, never over ~1.4s. */
 export default function BrandLoader() {
-  const [show, setShow] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // Skipped when the home hero was pre-rendered into the HTML (scripts/seo.mjs):
+  // the page is already showing, so a splash on top would only hide it.
+  const [show, setShow] = useState(
+    () =>
+      !("shell" in document.documentElement.dataset) &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [progress, setProgress] = useState(0.15);
   useEffect(() => {
     if (!show) return;
@@ -38,7 +44,7 @@ export default function BrandLoader() {
             exit={{ scale: 1.25, opacity: 0 }}
             transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <img src="/brand/cloudlight-mark-128.webp" alt="" />
+            <img src="/brand/cloudlight-mark.webp" alt="" />
           </motion.div>
           <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
             Cloud<span>Light</span>

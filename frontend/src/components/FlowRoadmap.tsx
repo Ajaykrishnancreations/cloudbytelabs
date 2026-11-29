@@ -82,10 +82,14 @@ export default function FlowRoadmap({
       ScrollTrigger.create({
         trigger: ".flow-canvas",
         start: "top 65%",
-        end: "bottom 65%",
+        // Finish as the last chip reaches the 65% line, not the tail below it.
+        end: () => `top+=${route.ys[route.ys.length - 1]} 65%`,
         scrub: reduced ? false : 0.4,
         onUpdate: (self) => {
-          const p = self.progress;
+          // Map scroll onto the route up to the last chip (plus a hair, so the
+          // line tucks under the chip instead of stopping just short of it).
+          const last = route.at[route.at.length - 1];
+          const p = Math.min(1, self.progress * (last + 0.012));
           if (!reduced) path.style.strokeDashoffset = String(1 - p);
           let next = 0;
           route.at.forEach((f, i) => {
@@ -142,7 +146,7 @@ export default function FlowRoadmap({
             aria-live="polite"
           >
             <p className="flow-tag">{t(step.title)}</p>
-            <h4>{step.heading}</h4>
+            <h3 className="flow-step-heading">{step.heading}</h3>
             <p>{step.body}</p>
           </motion.div>
         </AnimatePresence>
@@ -153,7 +157,7 @@ export default function FlowRoadmap({
       <div className="flow-canvas" style={{ height: route.height }}>
         <svg className="flow-svg" viewBox={`0 0 ${W} ${route.height}`} preserveAspectRatio="none" aria-hidden="true">
           <path d={route.d} className="flow-base" vectorEffect="non-scaling-stroke" />
-          <path ref={progressPath} d={route.d} className="flow-progress" pathLength={1} vectorEffect="non-scaling-stroke" />
+          <path ref={progressPath} d={route.d} className="flow-progress" pathLength={1} />
         </svg>
         <ol className="flow-nodes">
           {steps.map((s, i) => {

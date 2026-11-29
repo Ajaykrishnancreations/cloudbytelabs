@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Particles } from "../Particles";
 import type { MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { CameraControls, CameraControlsImpl, Float, Sparkles } from "@react-three/drei";
+import { CameraControls, CameraControlsImpl, Float } from "@react-three/drei";
 import * as THREE from "three";
 import Classroom from "./Classroom";
 import { Grounds } from "./Grounds";
@@ -187,7 +188,7 @@ export default function CampusScene({
           </group>
         </Float>
         <pointLight position={[0, 2, 0]} color="#3e86ff" intensity={4} distance={6} />
-        {!lite && <Sparkles position={[0, 1.8, 0]} count={30} scale={[4, 3, 4]} size={3} speed={0.4} color="#ffc247" />}
+        {!lite && <Particles position={[0, 1.8, 0]} count={30} scale={[4, 3, 4]} size={3} speed={0.4} color="#ffc247" />}
       </group>
       <Arch dark={dark} />
       {schools.map((s, i) => (

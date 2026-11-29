@@ -392,3 +392,11 @@
     padding: 4px 10px 4px 4px;
   }
 }
+
+/* Phones: map controls on the left so they never sit under the quick-action buttons. */
+@media (max-width: 767px) {
+  .campus-controls {
+    right: auto;
+    left: 12px;
+  }
+}

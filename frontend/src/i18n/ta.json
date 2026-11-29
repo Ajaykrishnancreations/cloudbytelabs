@@ -62,7 +62,7 @@
   "What career support is included?": "என்ன வேலைவாய்ப்பு வழிகாட்டல் கிடைக்கும்?",
   "The learning path includes resume and portfolio guidance, mock interviews and career preparation. Employment is not guaranteed.": "சுயவிவரம், போர்ட்ஃபோலியோ, மாதிரி நேர்காணல் மற்றும் தொழில் தயாரிப்பில் வழிகாட்டல் கிடைக்கும். வேலை உத்தரவாதம் இல்லை.",
   "What are the course fees and payment options?": "கட்டணம் மற்றும் செலுத்தும் முறைகள் என்ன?",
-  "Fees and payment arrangements are confirmed by the team. Call or WhatsApp us for the latest information; prices are not published yet.": "கட்டணம் மற்றும் செலுத்தும் முறைகளை எங்கள் குழுவிடம் உறுதிசெய்யுங்கள். தற்போதைய தகவலுக்கு அழைக்கவும் அல்லது WhatsApp செய்யவும்.",
+  "Fees and payment arrangements are confirmed by the team. Email us at info@cloudlightsolutions.com for the latest information; prices are not published yet.": "கட்டணம் மற்றும் செலுத்தும் முறைகளை எங்கள் குழுவிடம் உறுதிசெய்யுங்கள். தற்போதைய தகவலுக்கு info@cloudlightsolutions.com என்ற முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள்.",
   "Will I receive a certification?": "சான்றிதழ் கிடைக்குமா?",
   "Contact the team to confirm current completion certificate arrangements. External vendor certification exams are separate and are not promised as part of a course.": "படிப்பு நிறைவு சான்றிதழை குழுவிடம் உறுதிசெய்யுங்கள். வெளி நிறுவனத் தேர்வுகள் தனியானவை; படிப்பின் பகுதியாக உறுதியளிக்கப்படவில்லை.",
   "What equipment do I need?": "என்ன உபகரணங்கள் தேவை?",
@@ -74,5 +74,7 @@
   "hero1": "Salesforce கற்றிடுங்கள்.",
   "hero2": "உங்கள் அடுத்த",
   "hero3": "பயணத்தை உருவாக்குங்கள்.",
-  "heroDescription": "நிபுணர்களுடன் Salesforce Admin, Flow, Apex மற்றும் LWC கற்றிடுங்கள். ஒவ்வொரு படியாக நிஜ CRM செயல்திட்டங்களை உருவாக்குங்கள்."
+  "heroDescription": "நிபுணர்களுடன் Salesforce Admin, Flow, Apex மற்றும் LWC கற்றிடுங்கள். ஒவ்வொரு படியாக நிஜ CRM செயல்திட்டங்களை உருவாக்குங்கள்.",
+  "heroDescriptionCourse": "நிபுணர்களுடன் {{tech}} கற்றிடுங்கள். ஒவ்வொரு படியாக நிஜ {{title}} செயல்திட்டங்களை உருவாக்குங்கள்.",
+  "heroPick": "படிப்பைத் தேர்ந்தெடுக்கவும்"
 }

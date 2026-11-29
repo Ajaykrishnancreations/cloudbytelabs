@@ -5,9 +5,8 @@ import {
   X,
   ChevronDown,
   Globe2,
-  Phone,
+  Mail,
   ArrowUpRight,
-  MessageCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -20,12 +19,11 @@ export function Logo() {
     <Link className="logo" to="/" aria-label="CloudLight Solutions home">
       <span className="logo-mark">
         <img
-          src="/brand/cloudlight-mark-128.webp"
+          src="/brand/cloudlight-mark.webp"
           alt=""
-          width="128"
-          height="87"
+          width="256"
+          height="171"
         />
-        <i className="logo-spark" aria-hidden="true" />
       </span>
       <span className="logo-word">
         <span>
@@ -232,18 +230,9 @@ export function Header() {
           <Link className="button" to="/courses">
             {t("explore")}
           </Link>
-          <a
-            className="button secondary"
-            href={site.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("whatsapp")}
-            <MessageCircle size={18} />
-          </a>
-          <a className="button secondary" href={`tel:${site.phone}`}>
-            {t("call")}
-            <Phone size={18} />
+          <a className="button secondary" href={`mailto:${site.email}`}>
+            {t("email")}
+            <Mail size={18} />
           </a>
         </div>
       )}
@@ -297,12 +286,7 @@ export function Footer() {
         </div>
         <div>
           <h3>{t("contact")}</h3>
-          <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
-          <a href={site.whatsapp} target="_blank" rel="noreferrer">
-            {t("whatsapp")} ↗
-          </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          {site.demoContact && <small>{t("demo")}</small>}
         </div>
       </div>
       <div className="container footer-bottom">

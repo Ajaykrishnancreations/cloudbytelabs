@@ -3,8 +3,8 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import CoursesCampus from "../three/campus/CoursesCampus";
 import BookShelf from "../components/BookShelf";
-import { Backdrop3D, World3D } from "../three/Scenes";
-import type { Variant } from "../three/ShapesScene";
+import CourseRoadmap from "../components/CourseRoadmap";
+import { World3D } from "../three/Scenes";
 import { roadmapSteps } from "../data/roadmaps";
 import {
   Plus,
@@ -32,16 +32,13 @@ function PageHero({
   eyebrow,
   title,
   description,
-  variant = "about",
 }: {
   eyebrow: string;
   title: string;
   description?: string;
-  variant?: Variant;
 }) {
   return (
     <section className="page-hero">
-      <Backdrop3D variant={variant} />
       <div className="container">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
@@ -238,7 +235,6 @@ function Projects() {
   return (
     <>
       <PageHero
-        variant="projects"
         eyebrow={t("projects")}
         title={t("projectTitle")}
         description={t("projectDescription")}
@@ -283,7 +279,6 @@ function About() {
   return (
     <>
       <PageHero
-        variant="about"
         eyebrow={t("about")}
         title={t("aboutHeadline", {
           defaultValue: "Learn from people who build real software.",
@@ -331,7 +326,6 @@ function Teaching() {
   return (
     <>
       <PageHero
-        variant="journey"
         eyebrow={t("teaching")}
         title={t("teachingHeadline", {
           defaultValue: "More than just online classes.",
@@ -382,7 +376,6 @@ function Career() {
   return (
     <>
       <PageHero
-        variant="career"
         eyebrow={t("career")}
         title={t("careerHeadline", {
           defaultValue: "Build the confidence to take your next step.",
@@ -435,7 +428,6 @@ function Trainers() {
   return (
     <>
       <PageHero
-        variant="mentor"
         eyebrow={t("trainers")}
         title={t("trainerHeadline", {
           defaultValue: "A mentor, not just a lesson.",
@@ -480,7 +472,6 @@ function Testimonials() {
   return (
     <>
       <PageHero
-        variant="mentor"
         eyebrow={t("testimonials")}
         title={t("storiesHeadline", {
           defaultValue: "Real work speaks for itself.",
@@ -508,7 +499,6 @@ function Legal({ terms = false }: { terms?: boolean }) {
   return (
     <>
       <PageHero
-        variant="legal"
         eyebrow="CloudLight Solutions"
         title={t(terms ? "terms" : "privacy")}
         description={
@@ -543,9 +533,8 @@ function Legal({ terms = false }: { terms?: boolean }) {
             </p>
             <h2>Contact details</h2>
             <p>
-              Email and address fields marked as demo data are temporary. For
-              current information, call{" "}
-              <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.
+              For current information, email{" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
           </>
         ) : (
@@ -593,16 +582,13 @@ function Legal({ terms = false }: { terms?: boolean }) {
             </button>
             <h2>Third-party services</h2>
             <p>
-              WhatsApp links open an external service governed by its own
-              privacy policy. Calling uses your device’s telephone application.
-              The site uses Google Fonts and may use a configured email service
+              Email links open your device’s email application. The site uses Google Fonts and may use a configured email service
               for enquiry notifications. No payment details are collected.
             </p>
             <h2>Contact</h2>
             <p>
-              For a privacy request, call{" "}
-              <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>. The demo
-              email and address must be replaced before public launch.
+              For a privacy request, email{" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
           </>
         )}
@@ -634,7 +620,6 @@ export default function Pages() {
         page = (
           <>
             <PageHero
-              variant="about"
               eyebrow={t("programs")}
               title={t("programTitle")}
               description={t("programDescription")}
@@ -643,6 +628,7 @@ export default function Pages() {
             <section className="section container">
               <BookShelf />
             </section>
+            <CourseRoadmap />
             <CTA />
           </>
         );
@@ -669,7 +655,6 @@ export default function Pages() {
         page = (
           <>
             <PageHero
-              variant="faq"
               eyebrow={t("support")}
               title={t("faq")}
               description={t("ctaDescription")}

@@ -111,7 +111,7 @@ export default function Chat() {
         >
           <div className="chat-header">
             <span className="chat-brand" aria-hidden="true">
-              <img src="/brand/cloudlight-mark-128.webp" alt="" />
+              <img src="/brand/cloudlight-mark.webp" alt="" />
             </span>
             <div>
               <strong>{t("assistant")}</strong>
@@ -172,10 +172,7 @@ export default function Chat() {
               <div role="alert">
                 <p className="chat-bubble">{t("chatError")}</p>
                 <div className="chat-contact">
-                  <a href={site.whatsapp} target="_blank" rel="noreferrer">
-                    {t("whatsapp")}
-                  </a>
-                  <a href={`tel:${site.phone}`}>{t("call")}</a>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
                 </div>
               </div>
             )}

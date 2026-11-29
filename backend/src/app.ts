@@ -150,7 +150,7 @@ const leadLimiter = rateLimit({
   limit: 8,
   standardHeaders: "draft-8",
   legacyHeaders: false,
-  message: { error: "Too many enquiries. Please call or WhatsApp our team." },
+  message: { error: "Too many enquiries. Please email info@cloudlightsolutions.com." },
 });
 app.post(["/api/contact", "/api/leads"], leadLimiter, async (req, res) => {
   const parsed = leadSchema.safeParse(req.body);
@@ -205,7 +205,7 @@ app.post(
         .status(503)
         .json({
           error:
-            "The assistant is unavailable. Please call or WhatsApp our team.",
+            "The assistant is unavailable. Please email info@cloudlightsolutions.com.",
         });
     }
   },

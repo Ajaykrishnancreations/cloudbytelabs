@@ -6,6 +6,14 @@ export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   envDir: "..",
   plugins: [react(), tailwindcss()],
+  // One shared copy of React and the 3D stack. Without this the dev server can
+  // pre-bundle @react-three/fiber twice, and drei then can't find the Canvas.
+  resolve: {
+    dedupe: ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei"],
+  },
+  optimizeDeps: {
+    include: ["three", "@react-three/fiber", "@react-three/drei", "gsap", "gsap/ScrollTrigger", "@gsap/react", "lenis"],
+  },
   server: {
     port: 5173,
     strictPort: true,

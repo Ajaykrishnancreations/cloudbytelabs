@@ -62,7 +62,7 @@
   "What career support is included?": "क्या करियर सहायता मिलती है?",
   "The learning path includes resume and portfolio guidance, mock interviews and career preparation. Employment is not guaranteed.": "रेज़्यूमे, पोर्टफोलियो, मॉक इंटरव्यू और करियर तैयारी में सहायता मिलती है। नौकरी की गारंटी नहीं है।",
   "What are the course fees and payment options?": "शुल्क और भुगतान विकल्प क्या हैं?",
-  "Fees and payment arrangements are confirmed by the team. Call or WhatsApp us for the latest information; prices are not published yet.": "शुल्क और भुगतान विकल्प टीम से पुष्ट करें। नवीनतम जानकारी के लिए कॉल या WhatsApp करें।",
+  "Fees and payment arrangements are confirmed by the team. Email us at info@cloudlightsolutions.com for the latest information; prices are not published yet.": "शुल्क और भुगतान विकल्प टीम से पुष्ट करें। नवीनतम जानकारी के लिए info@cloudlightsolutions.com पर ईमेल करें।",
   "Will I receive a certification?": "क्या प्रमाणपत्र मिलेगा?",
   "Contact the team to confirm current completion certificate arrangements. External vendor certification exams are separate and are not promised as part of a course.": "पूर्णता प्रमाणपत्र टीम से पुष्ट करें। बाहरी विक्रेता की परीक्षाएँ अलग हैं और कोर्स में शामिल होने का वादा नहीं है।",
   "What equipment do I need?": "कौन से उपकरण चाहिए?",
@@ -74,5 +74,7 @@
   "hero1": "Salesforce सीखें।",
   "hero2": "अपना अगला",
   "hero3": "अध्याय बनाएँ।",
-  "heroDescription": "उद्योग के मेंटर के साथ Salesforce Admin, Flow, Apex और LWC सीखें। हर कदम पर व्यावहारिक कौशल और वास्तविक CRM प्रोजेक्ट बनाएँ।"
+  "heroDescription": "उद्योग के मेंटर के साथ Salesforce Admin, Flow, Apex और LWC सीखें। हर कदम पर व्यावहारिक कौशल और वास्तविक CRM प्रोजेक्ट बनाएँ।",
+  "heroDescriptionCourse": "उद्योग के मेंटर के साथ {{tech}} सीखें। हर कदम पर व्यावहारिक कौशल और वास्तविक {{title}} प्रोजेक्ट बनाएँ।",
+  "heroPick": "कोर्स चुनें"
 }

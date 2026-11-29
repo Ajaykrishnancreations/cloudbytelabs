@@ -10,7 +10,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 import Tilt from "../motion/Tilt";
-import { Backdrop3D, Strip3D } from "../three/Scenes";
+import { Strip3D } from "../three/Scenes";
 export const services = [
   { icon: GraduationCap, title: "Training", tagline: "Build skills, build futures" },
   { icon: Cloud, title: "Cloud consulting", tagline: "Strategy to success" },
@@ -25,7 +25,6 @@ export default function Services() {
   return (
     <section className="services-band" id="services" aria-labelledby="services-title">
       <div className="services-glow" aria-hidden="true" />
-      <Backdrop3D variant="difference" className="services-backdrop" />
       <div className="container">
         <motion.div
           className="services-head"

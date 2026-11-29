@@ -1,21 +1,17 @@
 import { lazy, useRef } from "react";
 import type { MutableRefObject } from "react";
 import LazyCanvas from "./LazyCanvas";
-import type { Variant } from "./ShapesScene";
 
 const HeroSceneLazy = lazy(() => import("./HeroScene"));
 const WorldSceneLazy = lazy(() => import("./WorldScene"));
 const FinalSceneLazy = lazy(() =>
   import("./WorldScene").then((m) => ({ default: m.FinalScene })),
 );
-const ShapesSceneLazy = lazy(() => import("./ShapesScene"));
+const SparklesSceneLazy = lazy(() => import("./SparklesScene"));
 const StripLazy = lazy(() => import("./Strip"));
 
-const brandFallback = (
-  <div className="scene-fallback">
-    <img src="/brand/cloudlight-mark-128.webp" alt="" width="128" height="87" />
-  </div>
-);
+/** Soft glow shown while 3D loads (or without WebGL) — never a flat logo. */
+const brandFallback = <div className="scene-fallback" />;
 
 /** Decorative hero 3D with the brand mark as fallback. */
 export function Hero3D({
@@ -23,7 +19,7 @@ export function Hero3D({
   onReady,
 }: {
   progress: MutableRefObject<number>;
-  onReady: () => void;
+  onReady?: () => void;
 }) {
   return (
     <LazyCanvas className="hero3d" fallback={brandFallback} margin="0px" eager>
@@ -32,13 +28,12 @@ export function Hero3D({
   );
 }
 
-/** Floating shapes behind a section; mounts only near the viewport. */
-export function Backdrop3D({ variant, className = "" }: { variant: Variant; className?: string }) {
-  const host = useRef<HTMLDivElement>(null);
+/** Gold sparkles behind a section; mounts only near the viewport. */
+export function Sparkles3D({ className = "" }: { className?: string }) {
   return (
-    <div ref={host} className={`backdrop3d ${className}`} aria-hidden="true">
+    <div className={`backdrop3d ${className}`} aria-hidden="true">
       <LazyCanvas>
-        <ShapesSceneLazy variant={variant} host={host} />
+        <SparklesSceneLazy />
       </LazyCanvas>
     </div>
   );

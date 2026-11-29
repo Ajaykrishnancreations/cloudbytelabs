@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useState } from "react";
-import { MessageCircle, Phone, X } from "lucide-react";
+import { Mail, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { site, track } from "../data/site";
 
@@ -32,6 +32,22 @@ const FloatingActions = forwardRef<HTMLButtonElement, { onOpenChat: () => void }
 ) {
   const { t } = useTranslation();
   const [greet, setGreet] = useState(false);
+  // Phones: tuck the buttons away while scrolling down so they don't cover
+  // what you're reading; they slide back as soon as you scroll up.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    const phone = matchMedia("(max-width: 767px)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!phone.matches) setTucked(false);
+      else if (y > last + 6 && y > 200) setTucked(true);
+      else if (y < last - 6) setTucked(false);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   // Touch screens have no hover: greet once per visit after a short delay.
   useEffect(() => {
     if (!matchMedia("(hover: none)").matches) return;
@@ -55,41 +71,18 @@ const FloatingActions = forwardRef<HTMLButtonElement, { onOpenChat: () => void }
     };
   }, []);
   return (
-    <div className="floating-actions">
+    <div className={`floating-actions ${tucked && !greet ? "is-tucked" : ""}`}>
       <div className="fab">
-        <a className="float-action fab-phone" href={`tel:${site.phone}`} aria-label={t("call")} onClick={() => track("call_click")}>
-          <Phone size={18} />
+        <a className="float-action fab-phone" href={`mailto:${site.email}`} aria-label={t("email")} onClick={() => track("email_click")}>
+          <Mail size={19} />
         </a>
         <div className="fab-card" role="tooltip">
           <span className="fab-art ring" aria-hidden="true">
-            <Phone size={22} />
+            <Mail size={22} />
           </span>
           <div>
-            <strong>Talk to a mentor</strong>
-            <span>{site.phoneDisplay}</span>
-          </div>
-        </div>
-      </div>
-      <div className="fab">
-        <a
-          className="float-action whatsapp"
-          href={site.whatsapp}
-          aria-label={t("whatsapp")}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => track("whatsapp_click")}
-        >
-          <MessageCircle size={21} />
-        </a>
-        <div className="fab-card" role="tooltip">
-          <span className="fab-art typing" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <div>
-            <strong>Chat on WhatsApp</strong>
-            <span>Ask about courses and batches</span>
+            <strong>Email us</strong>
+            <span>{site.email}</span>
           </div>
         </div>
       </div>
@@ -125,8 +118,8 @@ const FloatingActions = forwardRef<HTMLButtonElement, { onOpenChat: () => void }
               >
                 Yes, chat here
               </button>
-              <a href={site.whatsapp} target="_blank" rel="noreferrer" onClick={() => track("whatsapp_click")}>
-                Use WhatsApp
+              <a href={`mailto:${site.email}`} onClick={() => track("email_click")}>
+                Email us
               </a>
             </div>
           </div>

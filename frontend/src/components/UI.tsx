@@ -24,9 +24,11 @@ export const courseIcons = [Cloud, Code2, PenTool, Terminal];
 export function Reveal({
   children,
   className = "",
+  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
+  delay?: number;
 }) {
   return (
     <motion.div
@@ -34,7 +36,7 @@ export function Reveal({
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.07 }}
-      transition={{ duration: 0.45 }}
+      transition={{ duration: 0.55, delay, ease: [0.2, 0.8, 0.2, 1] }}
     >
       {children}
     </motion.div>
@@ -268,9 +270,10 @@ export function ProjectPreview({ index = 0 }: { index?: number }) {
               </div>
             ))}
           </div>
+          <span className="mock-cursor" />
           <div className="mock-chart">
             {[35, 55, 43, 73, 60, 85, 75, 95, 83].map((x, i) => (
-              <span key={i} style={{ height: `${x}%` }} />
+              <span key={i} style={{ height: `${x}%`, animationDelay: `${i * 0.09}s` }} />
             ))}
           </div>
         </div>
@@ -283,7 +286,7 @@ export function ProjectCards({ limit = 4 }: { limit?: number }) {
   return (
     <div className="project-grid">
       {courses.slice(0, limit).map((c, i) => (
-        <Reveal className="project-card" key={c.slug}>
+        <Reveal className="project-card" key={c.slug} delay={i * 0.12}>
           <Tilt className="project-tilt" max={6}>
             <ProjectPreview index={i} />
           </Tilt>

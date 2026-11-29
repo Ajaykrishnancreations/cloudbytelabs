@@ -5,6 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 let lenis: Lenis | null = null;
+/** Scrolls to an element through Lenis when it's running (keeps the header offset). */
+export function scrollToElement(el: HTMLElement) {
+  if (lenis) lenis.scrollTo(el, { offset: -90 });
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 /** Smooth wheel scrolling driven by GSAP's ticker so ScrollTrigger stays in sync. */
 export default function SmoothScroll() {
   const { pathname } = useLocation();

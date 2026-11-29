@@ -1,18 +1,11 @@
 import rawCourses from "../../../shared/courses.json";
 export const courses = rawCourses;
-const phone = import.meta.env.VITE_PHONE || "+916382124970";
 export const site = {
-  phone,
-  phoneDisplay: phone === "+916382124970" ? "+91 63821 24970" : phone,
-  email: import.meta.env.VITE_CONTACT_EMAIL || "hello@example.com",
+  email: import.meta.env.VITE_CONTACT_EMAIL || "info@cloudlightsolutions.com",
   address:
     import.meta.env.VITE_CONTACT_ADDRESS ||
     "123 Example Street, Chennai, Tamil Nadu",
-  demoContact:
-    !import.meta.env.VITE_CONTACT_EMAIL ||
-    import.meta.env.VITE_CONTACT_EMAIL.endsWith("@example.com"),
   url: import.meta.env.VITE_SITE_URL || "https://cloudbytelabs.com",
-  whatsapp: `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hi CloudLight Solutions, I'm interested in learning more about your courses.")}`,
 };
 export { default as faqs } from "../../../shared/faqs.json";
 export const learningSteps = [

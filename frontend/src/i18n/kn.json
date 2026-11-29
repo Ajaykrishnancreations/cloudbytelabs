@@ -62,7 +62,7 @@
   "What career support is included?": "ಯಾವ ವೃತ್ತಿ ಸಹಾಯ ಸಿಗುತ್ತದೆ?",
   "The learning path includes resume and portfolio guidance, mock interviews and career preparation. Employment is not guaranteed.": "ರೆಸ್ಯೂಮೆ, ಪೋರ್ಟ್‌ಫೋಲಿಯೋ, ಮಾದರಿ ಸಂದರ್ಶನ ಮತ್ತು ವೃತ್ತಿ ತಯಾರಿಯಲ್ಲಿ ಸಹಾಯ ಸಿಗುತ್ತದೆ. ಉದ್ಯೋಗ ಖಾತರಿ ಇಲ್ಲ.",
   "What are the course fees and payment options?": "ಶುಲ್ಕ ಮತ್ತು ಪಾವತಿ ಆಯ್ಕೆಗಳು ಯಾವುವು?",
-  "Fees and payment arrangements are confirmed by the team. Call or WhatsApp us for the latest information; prices are not published yet.": "ಶುಲ್ಕ ಮತ್ತು ಪಾವತಿ ಆಯ್ಕೆಗಳನ್ನು ತಂಡದಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಮಾಹಿತಿಗೆ ಕರೆ ಅಥವಾ WhatsApp ಮಾಡಿ.",
+  "Fees and payment arrangements are confirmed by the team. Email us at info@cloudlightsolutions.com for the latest information; prices are not published yet.": "ಶುಲ್ಕ ಮತ್ತು ಪಾವತಿ ಆಯ್ಕೆಗಳನ್ನು ತಂಡದಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಮಾಹಿತಿಗೆ info@cloudlightsolutions.com ಗೆ ಇಮೇಲ್ ಮಾಡಿ.",
   "Will I receive a certification?": "ಪ್ರಮಾಣಪತ್ರ ಸಿಗುತ್ತದೆಯೇ?",
   "Contact the team to confirm current completion certificate arrangements. External vendor certification exams are separate and are not promised as part of a course.": "ಪೂರ್ಣಗೊಳಿಸುವ ಪ್ರಮಾಣಪತ್ರವನ್ನು ತಂಡದಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಬಾಹ್ಯ ಸಂಸ್ಥೆಯ ಪರೀಕ್ಷೆಗಳು ಪ್ರತ್ಯೇಕ; ಕೋರ್ಸ್ ಭಾಗವೆಂದು ಭರವಸೆ ನೀಡಿಲ್ಲ.",
   "What equipment do I need?": "ಯಾವ ಉಪಕರಣಗಳು ಬೇಕು?",
@@ -74,5 +74,7 @@
   "hero1": "Salesforce ಕಲಿಯಿರಿ.",
   "hero2": "ನಿಮ್ಮ ಮುಂದಿನ",
   "hero3": "ಅಧ್ಯಾಯ ನಿರ್ಮಿಸಿ.",
-  "heroDescription": "ಉದ್ಯಮದ ಮಾರ್ಗದರ್ಶಕರೊಂದಿಗೆ Salesforce Admin, Flow, Apex ಮತ್ತು LWC ಕಲಿಯಿರಿ. ಪ್ರತಿ ಹಂತದಲ್ಲೂ ನೈಜ CRM ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಿ."
+  "heroDescription": "ಉದ್ಯಮದ ಮಾರ್ಗದರ್ಶಕರೊಂದಿಗೆ Salesforce Admin, Flow, Apex ಮತ್ತು LWC ಕಲಿಯಿರಿ. ಪ್ರತಿ ಹಂತದಲ್ಲೂ ನೈಜ CRM ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಿ.",
+  "heroDescriptionCourse": "ಉದ್ಯಮದ ಮಾರ್ಗದರ್ಶಕರೊಂದಿಗೆ {{tech}} ಕಲಿಯಿರಿ. ಪ್ರತಿ ಹಂತದಲ್ಲೂ ನೈಜ {{title}} ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಿ.",
+  "heroPick": "ಕೋರ್ಸ್ ಆಯ್ಕೆಮಾಡಿ"
 }

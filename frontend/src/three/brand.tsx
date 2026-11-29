@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
+import { Particles } from "./Particles";
 import type { MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Sparkles } from "@react-three/drei";
+
 import * as THREE from "three";
 
 /** Cloud outline sampled as the boundary of three circles and a flat base. */
@@ -35,6 +36,7 @@ function cloudOutline(samples: number) {
   return { points, c0 };
 }
 
+/** Shared gold material for course props (icons, worlds). */
 export const gold = {
   color: "#ffb627",
   metalness: 0.85,
@@ -81,9 +83,27 @@ export function CloudRing({ lite = false }: { lite?: boolean }) {
 
 const ease = (t: number) => 1 - Math.pow(1 - THREE.MathUtils.clamp(t, 0, 1), 3);
 
+/** Light rays: curves fanning out from the burst inside the cloud to its base. */
+function makeRays(count: number, lite: boolean) {
+  const origin = new THREE.Vector3(0.05, 0.25, 0.35);
+  return Array.from({ length: count }, (_, i) => {
+    const k = count === 1 ? 0 : i / (count - 1) - 0.5; // -0.5 … 0.5
+    const spread = k * 2.9;
+    const curve = new THREE.CatmullRomCurve3([
+      origin.clone(),
+      new THREE.Vector3(origin.x + spread * 0.18, -0.25, 0.38),
+      new THREE.Vector3(origin.x + spread * 0.62, -0.78, 0.36),
+      new THREE.Vector3(origin.x + spread, -1.05, 0.32),
+    ]);
+    const radius = 0.03 + (0.5 - Math.abs(k)) * 0.035;
+    return new THREE.TubeGeometry(curve, lite ? 40 : 72, radius, 8, false);
+  });
+}
+
 /**
- * The CloudLight logo in 3D. `intro` (seconds since start, or null for no
- * intro) drives the assembly: cloud grows, bars rise in turn, arrow draws.
+ * The CloudLight logo in 3D: a glossy cloud outline with a burst of light
+ * whose rays fan out across its base. `intro` (seconds since start, or null
+ * for no intro) drives the assembly: cloud grows, rays draw, light flares.
  */
 export function LogoMark({
   lite = false,
@@ -93,72 +113,66 @@ export function LogoMark({
   intro?: MutableRefObject<number> | null;
 }) {
   const cloud = useRef<THREE.Group>(null);
-  const bars = useRef<(THREE.Mesh | null)[]>([]);
-  const tip = useRef<THREE.Group>(null);
-  const { tube, tipPos, quat } = useMemo(() => {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.95, -0.82, 0.32),
-      new THREE.Vector3(0.15, -0.55, 0.38),
-      new THREE.Vector3(0.95, 0.15, 0.42),
-      new THREE.Vector3(1.45, 1.0, 0.46),
-    ]);
-    const tube = new THREE.TubeGeometry(curve, 96, 0.07, 12, false);
-    const quat = new THREE.Quaternion().setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      curve.getTangent(1).normalize(),
-    );
-    return { tube, tipPos: curve.getPoint(1), quat };
-  }, []);
-  useEffect(() => () => tube.dispose(), [tube]);
-  const heights = [0.42, 0.72, 1.02];
-  useFrame(() => {
+  const flare = useRef<THREE.Group>(null);
+  const rays = useMemo(() => makeRays(lite ? 5 : 7, lite), [lite]);
+  useEffect(() => () => rays.forEach((g) => g.dispose()), [rays]);
+  useFrame((state) => {
     const t = intro ? intro.current : 99;
     const c = ease((t - 0.35) / 1.1);
     if (cloud.current) {
       cloud.current.scale.setScalar(0.001 + c * 0.999);
       cloud.current.rotation.y = (1 - c) * -1.2;
     }
-    bars.current.forEach((m, i) => {
-      if (!m) return;
-      const k = ease((t - 1.0 - i * 0.18) / 0.6);
-      m.scale.y = 0.001 + k * 0.999;
-      m.position.y = -0.72 + (heights[i] * m.scale.y) / 2;
+    // Rays draw outward from the light, a little staggered from the centre.
+    rays.forEach((g, i) => {
+      const mid = (rays.length - 1) / 2;
+      const a = ease((t - 1.1 - Math.abs(i - mid) * 0.08) / 0.9);
+      const total = g.index ? g.index.count : 0;
+      g.setDrawRange(0, Math.floor((total * a) / 6) * 6);
     });
-    // Draw the arrow along its path, then pop the head.
-    const a = ease((t - 1.5) / 0.9);
-    const total = tube.index ? tube.index.count : 0;
-    tube.setDrawRange(0, Math.floor((total * a) / 6) * 6);
-    if (tip.current) tip.current.scale.setScalar(ease((t - 2.25) / 0.35) + 0.001);
+    if (flare.current) {
+      const f = ease((t - 1.0) / 0.5);
+      const pulse = 1 + Math.sin(state.clock.elapsedTime * 2.2) * 0.06;
+      flare.current.scale.setScalar((0.001 + f) * pulse);
+    }
   });
   return (
     <group>
       <group ref={cloud}>
         <CloudRing lite={lite} />
       </group>
-      <group position={[0, 0, 0.1]}>
-        {heights.map((h, i) => (
-          <mesh key={i} ref={(m) => {
-              bars.current[i] = m;
-            }} position={[-0.55 + i * 0.4, -0.72 + h / 2, 0]} scale={[1, 1, 1]}>
-            <boxGeometry args={[0.27, h, 0.24]} />
-            <meshStandardMaterial {...gold} />
-          </mesh>
-        ))}
-      </group>
-      <mesh geometry={tube}>
-        <meshStandardMaterial {...gold} />
-      </mesh>
-      <group ref={tip} position={tipPos}>
-        <mesh quaternion={quat}>
-          <coneGeometry args={[0.19, 0.4, 28]} />
-          <meshStandardMaterial {...gold} />
+      {rays.map((g, i) => (
+        <mesh key={i} geometry={g}>
+          <meshStandardMaterial
+            color={i % 2 ? "#e8f3ff" : "#7cc0ff"}
+            emissive="#3e9bff"
+            emissiveIntensity={0.9}
+            metalness={0.2}
+            roughness={0.25}
+            toneMapped={false}
+          />
         </mesh>
-        <mesh position={[0.08, 0.18, 0]}>
-          <sphereGeometry args={[0.07, 16, 16]} />
-          <meshBasicMaterial color="#fff6d8" toneMapped={false} />
+      ))}
+      <group ref={flare} position={[0.05, 0.25, 0.4]}>
+        <mesh>
+          <sphereGeometry args={[0.09, 20, 20]} />
+          <meshBasicMaterial color="#ffffff" toneMapped={false} />
         </mesh>
-        <pointLight position={[0, 0.2, 0.3]} color="#ffc247" intensity={6} distance={4} />
-        <Sparkles position={[0, 0.15, 0]} count={lite ? 10 : 18} scale={0.9} size={4} speed={0.6} color="#ffd36b" />
+        {/* Star-shaped flare: two crossed thin beams plus a soft halo. */}
+        <mesh scale={[0.05, 1.1, 1]}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial color="#cfe6ff" transparent opacity={0.85} toneMapped={false} depthWrite={false} />
+        </mesh>
+        <mesh scale={[0.7, 0.035, 1]}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial color="#cfe6ff" transparent opacity={0.7} toneMapped={false} depthWrite={false} />
+        </mesh>
+        <mesh>
+          <circleGeometry args={[0.26, 32]} />
+          <meshBasicMaterial color="#3e9bff" transparent opacity={0.14} toneMapped={false} depthWrite={false} />
+        </mesh>
+        <pointLight color="#8fc6ff" intensity={6} distance={4} />
+        <Particles count={lite ? 10 : 18} scale={0.9} size={4} speed={0.6} color="#7cc8ff" />
       </group>
     </group>
   );

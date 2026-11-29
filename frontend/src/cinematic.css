@@ -262,3 +262,104 @@
     display: none;
   }
 }
+
+/* Hero entrance — plain CSS so the pre-rendered copy in index.html and the
+   React copy share one animation (see Home.tsx). */
+.hero-rise {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Slide only, never invisible: the description is the mobile LCP element. */
+.hero-slide {
+  animation: hero-slide 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes hero-slide {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade,
+  .hero-slide {
+    animation: none;
+  }
+}
+
+/* Holds the page height while the below-the-hero sections load. */
+.home-sections-placeholder {
+  min-height: 100vh;
+}
+
+/* Hero course switcher: one hero, all four programs. */
+.hero-cinematic .hero-description {
+  min-height: 5.6em;
+}
+.hero-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.hero-courses button {
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #d7e1f2);
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+  transition: background 0.25s, color 0.25s, opacity 0.25s, border-color 0.25s;
+}
+.hero-courses button:hover {
+  opacity: 1;
+}
+.hero-courses button.is-active {
+  background: #2e62ed;
+  border-color: #2e62ed;
+  color: #fff;
+  opacity: 1;
+}
+:root[data-theme="dark"] .hero-courses button {
+  border-color: #ffffff2a;
+}
+.hero-swap {
+  animation: hero-fade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-swap {
+    animation: none;
+  }
+}
+
+/* Roadmap course tabs on /courses */
+.roadmap-tabs {
+  margin: -8px 0 28px;
+}

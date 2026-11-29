@@ -271,3 +271,27 @@ export function roadmapSteps(slug: string, titles: string[]): RoadmapStep[] {
     return { title, heading, body };
   });
 }
+
+/** Section heading for each course's roadmap. */
+export const roadmapHeadings: Record<string, { eyebrow: string; title: string; journey: string }> = {
+  salesforce: {
+    eyebrow: "THE SALESFORCE ROADMAP",
+    title: "Your path from Admin to Apex to LWC.",
+    journey: "YOUR SALESFORCE JOURNEY",
+  },
+  "mern-stack": {
+    eyebrow: "THE MERN STACK ROADMAP",
+    title: "Your path from HTML to React to full-stack apps.",
+    journey: "YOUR MERN STACK JOURNEY",
+  },
+  "ui-ux": {
+    eyebrow: "THE UI/UX DESIGN ROADMAP",
+    title: "Your path from research to prototype to portfolio.",
+    journey: "YOUR UI/UX DESIGN JOURNEY",
+  },
+  python: {
+    eyebrow: "THE PYTHON ROADMAP",
+    title: "Your path from syntax to APIs to automation.",
+    journey: "YOUR PYTHON JOURNEY",
+  },
+};

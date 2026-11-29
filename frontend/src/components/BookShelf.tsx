@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, X } from "lucide-react";
 import { courses, track } from "../data/site";
@@ -85,13 +85,13 @@ function Book({
             <strong>{course.title}</strong>
           </span>
           <span className="book-cover-foot">
-            <img src="/brand/cloudlight-mark-128.webp" alt="" />
+            <img src="/brand/cloudlight-mark.webp" alt="" />
             CloudLight · 0{index + 1}
           </span>
         </span>
         <span className="book-face book-spine">
           <span className="book-spine-title">{course.title}</span>
-          <img src="/brand/cloudlight-mark-128.webp" alt="" />
+          <img src="/brand/cloudlight-mark.webp" alt="" />
         </span>
         <span className="book-face book-pages" />
         <span className="book-face book-back" />
@@ -101,7 +101,19 @@ function Book({
 }
 
 /** Full-screen reader: the book opens to reveal the full curriculum. */
-function Reader({ course, index, onClose }: { course: Course; index: number; onClose: () => void }) {
+function Reader({
+  course,
+  index,
+  onClose,
+  onDismiss,
+}: {
+  course: Course;
+  index: number;
+  /** ✕ / Escape: close and show this course's roadmap on /courses. */
+  onClose: () => void;
+  /** Following a link inside the book: just close. */
+  onDismiss: () => void;
+}) {
   const look = looks[course.slug] ?? looks.salesforce;
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -128,7 +140,6 @@ function Reader({ course, index, onClose }: { course: Course; index: number; onC
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <button ref={close} type="button" className="reader-close" onClick={onClose} aria-label="Close book">
         <X size={20} />
@@ -197,10 +208,10 @@ function Reader({ course, index, onClose }: { course: Course; index: number; onC
           <p>{course.prerequisites.join(" · ")}</p>
           <p className="reader-note">For fees and upcoming batches, speak with our team.</p>
           <div className="reader-actions">
-            <Link className="button" to={`/courses/${course.slug}`} onClick={onClose}>
+            <Link className="button" to={`/courses/${course.slug}`} onClick={onDismiss}>
               Explore full program <ArrowUpRight size={16} />
             </Link>
-            <Link className="button secondary" to={`/contact?course=${course.slug}`} onClick={onClose}>
+            <Link className="button secondary" to={`/contact?course=${course.slug}`} onClick={onDismiss}>
               Talk to a mentor
             </Link>
           </div>
@@ -216,7 +227,14 @@ export default function BookShelf() {
   const [mobile] = useState(() => matchMedia("(max-width: 767px)").matches);
   const [active, setActive] = useState<number | null>(mobile ? null : 0);
   const [open, setOpen] = useState<number | null>(null);
-  const closeBook = useCallback(() => setOpen(null), []);
+  const navigate = useNavigate();
+  const dismissBook = useCallback(() => setOpen(null), []);
+  const closeBook = useCallback(() => {
+    if (open === null) return;
+    const slug = courses[open].slug;
+    setOpen(null);
+    navigate(`/courses?roadmap=${slug}`, { state: { showRoadmap: true } });
+  }, [open, navigate]);
   const course = active === null ? null : courses[active];
   return (
     <div className={`bookshelf ${active === null ? "is-closed" : ""}`}>
@@ -281,7 +299,7 @@ export default function BookShelf() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {open !== null && <Reader course={courses[open]} index={open} onClose={closeBook} />}
+        {open !== null && <Reader course={courses[open]} index={open} onClose={closeBook} onDismiss={dismissBook} />}
       </AnimatePresence>
     </div>
   );

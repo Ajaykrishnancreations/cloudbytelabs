@@ -283,3 +283,23 @@
 .fab-greeter-actions > * {
   white-space: nowrap;
 }
+/* Icon tiles inside hover cards stay white (the generic card span colour is muted) */
+.fab-card .fab-art {
+  color: #fff;
+  border: 0;
+  box-shadow: 0 8px 18px #2e62ed55;
+}
+.fab-card .fab-art.typing {
+  box-shadow: 0 8px 18px #2fd36b55;
+}
+/* Even rhythm between the three manifesto lines */
+.manifesto-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22em;
+  line-height: 1;
+}
+.manifesto-word {
+  line-height: 1;
+}

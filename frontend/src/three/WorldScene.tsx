@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { Particles } from "./Particles";
 import type { RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 import { Studio } from "./HeroScene";
 import { LogoMark } from "./brand";
@@ -86,8 +87,8 @@ export default function WorldScene({
     >
       <Studio lite={lite} />
       <Rig slug={slug} host={host} offsetX={lite ? 0 : 2.3} />
-      <Sparkles count={lite ? 40 : 110} scale={[14, 7, 5]} size={2.2} speed={0.3} opacity={0.6} color="#7cc8ff" />
-      <Sparkles count={lite ? 12 : 35} scale={[12, 6, 4]} size={3} speed={0.25} opacity={0.6} color="#ffc247" />
+      <Particles count={lite ? 40 : 110} scale={[14, 7, 5]} size={2.2} speed={0.3} opacity={0.6} color="#7cc8ff" />
+      <Particles count={lite ? 12 : 35} scale={[12, 6, 4]} size={3} speed={0.25} opacity={0.6} color="#ffc247" />
     </Canvas>
   );
 }
@@ -125,8 +126,8 @@ export function FinalScene({ host }: { host: RefObject<HTMLElement | null> }) {
     >
       <Studio lite={lite} />
       <FinalRig host={host} />
-      <Sparkles count={lite ? 40 : 120} scale={[7, 5, 4]} size={3.5} speed={0.5} opacity={0.85} color="#ffc247" />
-      <Sparkles count={lite ? 25 : 70} scale={[9, 6, 5]} size={2.2} speed={0.3} opacity={0.6} color="#7cc8ff" />
+      <Particles count={lite ? 40 : 120} scale={[7, 5, 4]} size={3.5} speed={0.5} opacity={0.85} color="#ffc247" />
+      <Particles count={lite ? 25 : 70} scale={[9, 6, 5]} size={2.2} speed={0.3} opacity={0.6} color="#7cc8ff" />
     </Canvas>
   );
 }
