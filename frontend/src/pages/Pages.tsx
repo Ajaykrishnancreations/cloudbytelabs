@@ -28,6 +28,10 @@ import {
   ProjectPreview,
 } from "../components/UI";
 import { CodeWindow } from "../components/CodeWindow";
+import ServicesPage from "./ServicesPage";
+import NotFound from "./NotFound";
+import { StaffingPage, HirePage } from "./StaffingPage";
+import ServicePage from "./ServicePage";
 function PageHero({
   eyebrow,
   title,
@@ -596,17 +600,6 @@ function Legal({ terms = false }: { terms?: boolean }) {
     </>
   );
 }
-function NotFound() {
-  const { t } = useTranslation();
-  return (
-    <section className="container not-found">
-      <span>404</span>
-      <h1>{t("notFound")}</h1>
-      <p>{t("notFoundBody")}</p>
-      <Button to="/">{t("back")}</Button>
-    </section>
-  );
-}
 export default function Pages() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/$/, "") || "/";
@@ -614,8 +607,15 @@ export default function Pages() {
   let page;
   if (/^\/courses\/[^/]+$/.test(pathname))
     page = <Course key={pathname} slug={pathname.split("/")[2]} />;
+  else if (/^\/services\/[^/]+$/.test(pathname))
+    page = <ServicePage key={pathname} slug={pathname.split("/")[2]} />;
+  else if (/^\/hire\/[^/]+$/.test(pathname))
+    page = <HirePage key={pathname} slug={pathname.split("/")[2]} />;
   else
     switch (pathname) {
+      case "/it-staffing":
+        page = <StaffingPage />;
+        break;
       case "/courses":
         page = (
           <>
@@ -632,6 +632,9 @@ export default function Pages() {
             <CTA />
           </>
         );
+        break;
+      case "/services":
+        page = <ServicesPage />;
         break;
       case "/projects":
         page = <Projects />;

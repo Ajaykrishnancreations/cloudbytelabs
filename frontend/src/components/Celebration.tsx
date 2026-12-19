@@ -11,8 +11,8 @@ const colors = [
   "#ffb020",
   "#ffe14d",
   "#2fd36b",
-  "#1fb5ff",
-  "#2e62ed",
+  "#4e1fff",
+  "#5a3fe0",
   "#ff5fae",
   "#a259ff",
 ];
@@ -135,9 +135,9 @@ function Confetti() {
 function CertificateArt() {
   return (
     <svg viewBox="0 0 220 170" aria-hidden="true">
-      <rect x="18" y="22" width="150" height="108" rx="8" fill="#5b8cff" />
-      <rect x="26" y="30" width="134" height="92" rx="5" fill="#eaf1ff" />
-      <path d="M26 104c30-18 58 12 134-10v28H26z" fill="#c6d8ff" />
+      <rect x="18" y="22" width="150" height="108" rx="8" fill="#8e5bff" />
+      <rect x="26" y="30" width="134" height="92" rx="5" fill="#efeaff" />
+      <path d="M26 104c30-18 58 12 134-10v28H26z" fill="#d7c6ff" />
       <text
         x="93"
         y="56"
@@ -145,17 +145,17 @@ function CertificateArt() {
         fontSize="15"
         fontStyle="italic"
         fontWeight="700"
-        fill="#2e62ed"
+        fill="#5a3fe0"
       >
         Certificate
       </text>
-      <rect x="52" y="66" width="82" height="5" rx="2.5" fill="#9db7ef" />
-      <rect x="62" y="77" width="62" height="4" rx="2" fill="#c3d3f3" />
-      <rect x="58" y="86" width="70" height="4" rx="2" fill="#c3d3f3" />
+      <rect x="52" y="66" width="82" height="5" rx="2.5" fill="#b69def" />
+      <rect x="62" y="77" width="62" height="4" rx="2" fill="#d1c3f3" />
+      <rect x="58" y="86" width="70" height="4" rx="2" fill="#d1c3f3" />
       <g transform="translate(160 118)">
         <path
           d="M-14 8-22 44l14-7 8 12 6-38zM14 8l8 36-14-7-8 12-6-38z"
-          fill="#2e62ed"
+          fill="#5a3fe0"
         />
         <circle r="24" fill="#ffc247" stroke="#e09a12" strokeWidth="4" />
         <path
@@ -174,7 +174,7 @@ function TrophyArt() {
   return (
     <svg viewBox="0 0 220 170" aria-hidden="true">
       <g transform="translate(36 96)">
-        <rect x="0" y="12" width="64" height="48" rx="7" fill="#2e62ed" />
+        <rect x="0" y="12" width="64" height="48" rx="7" fill="#5a3fe0" />
         <rect
           x="20"
           y="2"
@@ -182,10 +182,10 @@ function TrophyArt() {
           height="14"
           rx="4"
           fill="none"
-          stroke="#2e62ed"
+          stroke="#5a3fe0"
           strokeWidth="5"
         />
-        <rect x="0" y="30" width="64" height="5" fill="#1d47b8" />
+        <rect x="0" y="30" width="64" height="5" fill="#4e1db8" />
         <rect x="27" y="27" width="10" height="11" rx="2" fill="#ffc247" />
       </g>
       <g transform="translate(118 20)">

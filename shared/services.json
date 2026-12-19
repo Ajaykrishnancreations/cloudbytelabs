@@ -1,0 +1,179 @@
+[
+  {
+    "slug": "salesforce",
+    "title": "Salesforce",
+    "short": "Salesforce",
+    "tagline": "Set up, connect and fix any Salesforce cloud your business runs on.",
+    "tags": [
+      "Sales Cloud",
+      "Service Cloud",
+      "Agentforce",
+      "MuleSoft"
+    ],
+    "group": "Enterprise platforms",
+    "intro": "Implementation, integration and rescue for every major Salesforce cloud, from a first org to a complex multi-cloud estate.",
+    "role": "Senior Salesforce Developer",
+    "chips": [
+      "Apex",
+      "Lightning Web Components",
+      "Flow",
+      "SOQL",
+      "Sales Cloud",
+      "Service Cloud",
+      "Experience Cloud",
+      "Marketing Cloud",
+      "CPQ"
+    ],
+    "offers": [
+      {
+        "title": "Sales Cloud",
+        "text": "Leads, opportunities and forecasts set up the way your team sells.",
+        "tags": [
+          "Pipeline",
+          "Forecasting"
+        ]
+      },
+      {
+        "title": "Service Cloud",
+        "text": "Cases, queues and knowledge so customers get answers faster.",
+        "tags": [
+          "Omni-Channel",
+          "Knowledge"
+        ]
+      },
+      {
+        "title": "Experience Cloud",
+        "text": "Portals where customers and partners help themselves.",
+        "tags": [
+          "Portals",
+          "Self-service"
+        ]
+      },
+      {
+        "title": "Agentforce and AI",
+        "text": "Practical AI agents grounded in your own Salesforce data.",
+        "tags": [
+          "Agentforce",
+          "Prompt Builder"
+        ]
+      },
+      {
+        "title": "Integration and MuleSoft",
+        "text": "Salesforce connected to ERP, billing and the rest of your stack.",
+        "tags": [
+          "MuleSoft",
+          "REST APIs"
+        ]
+      },
+      {
+        "title": "Org health and rescue",
+        "text": "We review a struggling org, fix what hurts and make it maintainable.",
+        "tags": [
+          "Audit",
+          "Refactoring"
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can you take over an existing Salesforce org?",
+        "a": "Yes. We start with a health check, agree priorities and then fix and improve it step by step."
+      },
+      {
+        "q": "Do you work with Salesforce clouds other than Sales and Service?",
+        "a": "Yes, including Experience Cloud, Marketing Cloud, CPQ and Agentforce."
+      },
+      {
+        "q": "Can our admins learn alongside the project?",
+        "a": "Yes. Our Salesforce training runs alongside delivery so your team is ready at go-live."
+      }
+    ]
+  },
+  {
+    "slug": "servicenow",
+    "title": "ServiceNow",
+    "short": "ServiceNow",
+    "tagline": "IT, HR and customer requests handled in one place on ServiceNow.",
+    "tags": [
+      "ITSM",
+      "ITOM",
+      "CMDB",
+      "HRSD"
+    ],
+    "group": "Enterprise platforms"
+  },
+  {
+    "slug": "servicemax",
+    "title": "ServiceMax",
+    "short": "ServiceMax",
+    "tagline": "Field service that gets the right engineer and part to every job.",
+    "tags": [
+      "Work orders",
+      "Dispatch",
+      "Asset 360"
+    ],
+    "group": "Enterprise platforms"
+  },
+  {
+    "slug": "crm-erp-advisory",
+    "title": "CRM and ERP Advisory",
+    "short": "CRM & ERP",
+    "tagline": "Pick the CRM or ERP that fits before you commit the budget.",
+    "tags": [
+      "Discovery",
+      "Evaluation",
+      "Proof of concept"
+    ],
+    "group": "Enterprise platforms"
+  },
+  {
+    "slug": "full-stack",
+    "title": "Full Stack Development",
+    "short": "Full stack",
+    "tagline": "Web apps, mobile apps and APIs built from idea to launch.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Java",
+      ".NET"
+    ],
+    "group": "Engineering"
+  },
+  {
+    "slug": "quality-engineering",
+    "title": "Quality Engineering",
+    "short": "Testing",
+    "tagline": "Find bugs in the pipeline, long before your users do.",
+    "tags": [
+      "Automation",
+      "Performance",
+      "CI gates"
+    ],
+    "group": "Engineering"
+  },
+  {
+    "slug": "it-staffing",
+    "title": "IT Staffing",
+    "short": "Staffing",
+    "tagline": "Skilled, vetted specialists on contract or as a full team.",
+    "tags": [
+      "Salesforce",
+      "ServiceNow",
+      "Full stack",
+      "Testing"
+    ],
+    "group": "Talent and skills"
+  },
+  {
+    "slug": "corporate-training",
+    "title": "Corporate Training",
+    "short": "Training",
+    "tagline": "Hands-on Salesforce, SAP and MuleSoft training that makes teams project-ready.",
+    "tags": [
+      "Bootcamps",
+      "Workshops",
+      "Labs"
+    ],
+    "group": "Talent and skills"
+  }
+]

@@ -8,10 +8,10 @@ import { courses, track } from "../data/site";
 type Course = (typeof courses)[number];
 /** Visual identity of each course "book". */
 const looks: Record<string, { cover: string; ink: string; accent: string; art: string }> = {
-  salesforce: { cover: "#0b3d7a", ink: "#e9f4ff", accent: "#5cc8ff", art: "clouds" },
+  salesforce: { cover: "#290b7a", ink: "#efe9ff", accent: "#c3b2ff", art: "clouds" },
   "mern-stack": { cover: "#123a2a", ink: "#e8fff3", accent: "#2fd36b", art: "blocks" },
   "ui-ux": { cover: "#3a1f6b", ink: "#f4edff", accent: "#ffb020", art: "grid" },
-  python: { cover: "#1f2f4f", ink: "#fff7e0", accent: "#ffc247", art: "rings" },
+  python: { cover: "#2d1f4f", ink: "#fff7e0", accent: "#ffc247", art: "rings" },
 };
 
 function CoverArt({ kind, accent }: { kind: string; accent: string }) {
@@ -45,7 +45,7 @@ function CoverArt({ kind, accent }: { kind: string; accent: string }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true">
       {[0, 1, 2, 3].map((i) => (
-        <circle key={i} cx={80 + (i % 2) * 40} cy={80 + Math.floor(i / 2) * 40} r="34" fill="none" stroke={i % 2 ? "#5c9cff" : accent} strokeWidth="2.5" />
+        <circle key={i} cx={80 + (i % 2) * 40} cy={80 + Math.floor(i / 2) * 40} r="34" fill="none" stroke={i % 2 ? "#8a5cff" : accent} strokeWidth="2.5" />
       ))}
     </svg>
   );

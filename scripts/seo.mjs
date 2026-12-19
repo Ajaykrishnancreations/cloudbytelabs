@@ -3,6 +3,8 @@ import { join } from "node:path";
 import "dotenv/config";
 const courses = JSON.parse(await readFile("shared/courses.json", "utf8"));
 const faqs = JSON.parse(await readFile("shared/faqs.json", "utf8"));
+const services = JSON.parse(await readFile("shared/services.json", "utf8"));
+const hire = JSON.parse(await readFile("shared/hire.json", "utf8"));
 const origin = (
   process.env.VITE_SITE_URL || "https://cloudbytelabs.com"
 ).replace(/\/$/, "");
@@ -12,6 +14,20 @@ const routes = [
     "Practical technology training",
     "Learn Salesforce, MERN Stack, UI/UX and Python through practical training, real-world projects and industry mentorship.",
   ],
+  [
+    "/services",
+    "Technology services",
+    "Salesforce, ServiceNow, ServiceMax, CRM and ERP advisory, full stack, testing, IT staffing and corporate training from one CloudLight team.",
+  ],
+  ...services
+    .filter((s) => s.slug !== "it-staffing")
+    .map((s) => [`/services/${s.slug}`, s.title, `${s.tagline} ${s.short ?? ""}`.trim()]),
+  [
+    "/it-staffing",
+    "IT staffing",
+    "Salesforce, ServiceNow, ServiceMax and full stack specialists on contract, permanent or dedicated-team terms, screened by practitioners.",
+  ],
+  ...hire.map((h) => [`/hire/${h.slug}`, `Hire ${h.title}`, h.intro]),
   [
     "/courses",
     "Technology courses",
@@ -80,8 +96,8 @@ const escape = (s) =>
 const template = await readFile("frontend/dist/index.html", "utf8");
 
 // Home: put the hero copy in the HTML itself so it paints before the JS
-// bundle loads (the page's LCP). React replaces #root on start and continues
-// the same CSS entrance animation from `__heroT0` (see pages/Home.tsx).
+// bundle loads (the page's LCP). React replaces #root on start with the same
+// markup (see components/HomeIntro.tsx).
 // Shown only for "/" in English; other languages render from React.
 const i18nSource = await readFile("frontend/src/i18n/index.ts", "utf8");
 const en = (key) => {
@@ -96,7 +112,7 @@ const words = (text, delay) =>
     .split(" ")
     .map((w, i) => `<span class="split-mask"><span class="hero-rise" style="animation-delay:${(delay + i * 0.07).toFixed(2)}s"><span class="split-word">${w}</span></span></span>`)
     .join(" ")}</span>`;
-const heroShell = `<style>html:not([data-shell]) .shell-hero{display:none}</style><script>try{if(location.pathname==="/"&&(localStorage.getItem("cloudbyte-language")||"en")==="en"){document.documentElement.dataset.shell="";window.__heroT0=performance.now()}}catch(e){}</script><header class="header shell-hero"></header><main class="shell-hero"><section class="hero hero-cinematic"><div class="hero-veil"></div><div class="hero-grid container"><div class="hero-copy"><p class="hero-eyebrow hero-fade" style="animation-delay:.1s"><span></span> ${en("eyebrow")}</p><h1 aria-label="${en("hero1")} ${en("hero2")} ${en("hero3")}">${words(en("hero1"), 0.2)}${words(en("hero2"), 0.4)}${words(en("hero3"), 0.6)}</h1><div class="hero-slide" style="animation-delay:.45s"><p class="hero-description">${en("heroDescription")}</p><div class="hero-buttons"><a class="button" href="/courses/salesforce">${en("sfAction")}${arrow}</a><a class="button secondary" href="/contact?course=salesforce">${en("mentor")}${arrow}</a></div><div class="hero-courses" role="tablist" aria-label="${en("heroPick")}">${courses.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}"${i === 0 ? ' class="is-active"' : ""}>${escape(c.title)}</button>`).join("")}</div><div class="hero-points"><span>${icon(15)}${en("live")}</span><span>${icon(15)}${en("handsOn")}</span></div></div></div></div><a class="scroll-cue" href="#manifesto" aria-label="Scroll to explore"><span></span>Scroll</a><div class="hero-bottom container sf-technology-strip"><span>ONE PLATFORM.<br/><strong>ENDLESS POSSIBILITIES.</strong></span><div>${icon(24)}Salesforce</div><div>Admin</div><div>Flow</div><div>Apex</div><div>LWC</div><div>SOQL</div></div></section></main>`;
+const heroShell = `<style>html:not([data-shell]) .shell-hero{display:none}</style><script>try{if(location.pathname==="/"&&(localStorage.getItem("cloudbyte-language")||"en")==="en"){document.documentElement.dataset.shell=""}}catch(e){}</script><header class="header shell-hero"></header><main class="shell-hero"><section class="intro" aria-labelledby="intro-title"><div class="intro-grid container"><div class="intro-copy"><p class="intro-eyebrow"><span></span> ${en("introEyebrow")}</p><h1 id="intro-title" class="intro-title">${en("intro1")} <em>${en("intro2")}</em></h1><p class="intro-description">${en("introDescription")}</p><div class="hero-buttons"><a class="button  " href="/contact?topic=services">${en("introCta")}${arrow}</a><a class="button secondary " href="/services">${en("introCta2")}${arrow}</a></div><ul class="intro-points">${["introPoint1", "introPoint2", "introPoint3"].map((k) => `<li>${icon(16)}${en(k)}</li>`).join("")}</ul></div><div class="intro-orbit"><div class="orbit-stage" style="--beam:0deg"><span class="orbit-ring" aria-hidden="true"></span><span class="orbit-ring inner" aria-hidden="true"></span><span class="orbit-beam" aria-hidden="true"></span><div class="orbit-core"><img src="/brand/cloudlight-mark.webp" alt="" width="256" height="171"/><strong>CloudLight</strong><small>${en("introCore")}</small></div><ul aria-label="${en("introPick")}">${services.map((sv, i) => `<li style="--a:${(i * 360) / services.length}deg"><button type="button" aria-pressed="${i === 0}"${i === 0 ? ' class="is-active"' : ""}><span class="orbit-icon">${icon(20)}</span><span class="orbit-label">${escape(sv.short)}</span></button></li>`).join("")}</ul></div><div class="orbit-focus" aria-live="polite"><p>${en("introFocus")}</p><h2>${escape(services[0].title)}</h2><p class="orbit-focus-text">${escape(services[0].tagline)}</p></div></div></div></section></main>`;
 for (const [path, name, description] of routes) {
   const title = `${name} | CloudLight Solutions`;
   const graph = [

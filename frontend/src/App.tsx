@@ -7,6 +7,7 @@ import AgentTools from "./components/AgentTools";
 import SmoothScroll from "./motion/SmoothScroll";
 import BrandLoader from "./components/BrandLoader";
 import { site } from "./data/site";
+import { findHire, findService } from "./data/services";
 const Pages = lazy(() => import("./pages/Pages"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Chat = lazy(() => import("./components/Chat"));
@@ -14,10 +15,17 @@ export default function App() {
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const [, section, slug] = location.pathname.split("/");
+    const known =
+      section === "services" && slug
+        ? findService(slug)?.title
+        : section === "hire" && slug
+          ? findHire(slug) && `Hire ${findHire(slug)!.title}`
+          : ({ "it-staffing": "IT staffing", services: "Technology services" } as Record<string, string>)[section];
     const name =
       location.pathname === "/"
-        ? "Practical technology training"
-        : location.pathname
+        ? "Technology services and training"
+        : known ?? location.pathname
             .split("/")
             .filter(Boolean)
             .at(-1)!

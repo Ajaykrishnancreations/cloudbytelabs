@@ -1,0 +1,86 @@
+{
+  "platforms": ["Salesforce", "ServiceNow", "ServiceMax", "MuleSoft", "SAP", "React", "Node.js", "Java", ".NET", "Selenium", "Playwright", "Jira", "GitHub", "Agentforce"],
+  "problems": [
+    { "kicker": "Delivery", "title": "Projects that never quite finish", "text": "Go-lives keep slipping and every release feels like a risk." },
+    { "kicker": "Platforms", "title": "A CRM nobody enjoys using", "text": "Clicks, workarounds and spreadsheets on the side of a costly licence." },
+    { "kicker": "Integration", "title": "Systems that don't talk", "text": "Teams re-key the same data into three tools and still disagree on it." },
+    { "kicker": "Talent", "title": "Hard-to-find specialists", "text": "Months spent hiring for skills you needed last quarter." },
+    { "kicker": "Quality", "title": "Bugs found by customers", "text": "Testing happens at the end, so problems show up in production." },
+    { "kicker": "Skills", "title": "Teams that can't own the system", "text": "When the partner leaves, nobody inside knows how it works." }
+  ],
+  "outcomes": [
+    { "title": "Releases you can plan around", "text": "Short, predictable cycles with a demo at the end of each one." },
+    { "title": "Platforms people actually use", "text": "Screens and automations designed around how your teams work." },
+    { "title": "One source of truth", "text": "Connected systems so every team sees the same customer data." },
+    { "title": "Teams who own it", "text": "Documentation, handover and training so you are never locked in." }
+  ],
+  "approach": [
+    { "title": "Discover", "text": "We listen, review what you have and agree what success looks like." },
+    { "title": "Plan", "text": "A clear scope, roadmap, team and budget before any build starts." },
+    { "title": "Design", "text": "Data model, user flows and integrations signed off with your team." },
+    { "title": "Build", "text": "Two-week sprints with code review and a working demo every time." },
+    { "title": "Test and launch", "text": "Automated tests, user acceptance and a calm, rehearsed go-live." },
+    { "title": "Support and train", "text": "Hypercare, managed support and training so your team takes over." }
+  ],
+  "engagements": [
+    {
+      "placeholder": true,
+      "sector": "Typical engagement · Manufacturing",
+      "title": "Field service on one platform",
+      "tags": ["ServiceMax", "Salesforce", "MuleSoft"],
+      "challenge": "Engineers booked by phone and spreadsheet, with parts often missing on site.",
+      "deliver": "ServiceMax work orders and dispatch, connected to stock and the customer record.",
+      "change": "The right engineer and part arrive together, and every visit is recorded."
+    },
+    {
+      "placeholder": true,
+      "sector": "Typical engagement · Financial services",
+      "title": "Sales and service in one view",
+      "tags": ["Sales Cloud", "Service Cloud", "Flow"],
+      "challenge": "Sales and support kept separate records, so customers repeated themselves.",
+      "deliver": "A shared Salesforce org with automated case routing and a single customer view.",
+      "change": "Every team sees the full history, and routine work runs automatically."
+    },
+    {
+      "placeholder": true,
+      "sector": "Typical engagement · Technology",
+      "title": "A dedicated product squad",
+      "tags": ["React", "Node.js", "Playwright"],
+      "challenge": "A growing backlog and no time to hire a full in-house team.",
+      "deliver": "A dedicated full stack and QA squad working in the client's own tools.",
+      "change": "Features ship every sprint, with tests that catch problems early."
+    }
+  ],
+  "sectors": [
+    { "title": "Manufacturing", "text": "Field service, assets and dealer networks." },
+    { "title": "Financial services", "text": "Onboarding, servicing and compliance." },
+    { "title": "Healthcare", "text": "Patient journeys and care coordination." },
+    { "title": "Retail and ecommerce", "text": "Orders, loyalty and customer service." },
+    { "title": "Technology and SaaS", "text": "Product teams, support and renewals." },
+    { "title": "Education", "text": "Admissions, learning and student support." },
+    { "title": "Logistics", "text": "Dispatch, tracking and partner portals." },
+    { "title": "Public sector and non-profit", "text": "Case management and service delivery." }
+  ],
+  "models": [
+    { "title": "Project delivery", "text": "A fixed scope delivered end to end by one accountable CloudLight team." },
+    { "title": "Dedicated team", "text": "A long-term squad that works as part of your organisation." },
+    { "title": "Staff augmentation", "text": "Vetted specialists who join your team on contract, fast." },
+    { "title": "Managed services", "text": "Ongoing support, fixes and improvements on a monthly plan." }
+  ],
+  "roles": [
+    { "title": "Salesforce developers", "text": "Apex, Lightning Web Components, Flow and integrations." },
+    { "title": "Salesforce admins and consultants", "text": "Configuration, reports, security and user adoption." },
+    { "title": "ServiceNow developers", "text": "ITSM, HRSD and custom workflows on the Now Platform." },
+    { "title": "ServiceMax consultants", "text": "Work orders, dispatch and asset service programmes." },
+    { "title": "Full stack developers", "text": "React, Node.js, Java and .NET across web and mobile." },
+    { "title": "QA and automation engineers", "text": "Selenium, Playwright and performance testing in CI." }
+  ],
+  "faqs": [
+    { "q": "How does a project with CloudLight start?", "a": "With a free discovery call. We learn what you need, then send a short proposal with scope, team and timeline." },
+    { "q": "Can you work with our existing team and tools?", "a": "Yes. We work in your Jira, GitHub and release process, alongside your own people." },
+    { "q": "Who owns the code and configuration?", "a": "You do. Everything we build is yours, with documentation and a proper handover." },
+    { "q": "Can you provide individual specialists rather than a whole team?", "a": "Yes. Through IT staffing we provide vetted specialists on contract or a dedicated team." },
+    { "q": "Do you also train our staff?", "a": "Yes. Corporate training and our academy courses help your team run the system confidently." },
+    { "q": "How do we get in touch?", "a": "Email info@cloudlightsolutions.com or use the enquiry form, and our team will get back to you." }
+  ]
+}

@@ -29,7 +29,7 @@ export function useDarkTheme() {
 const lightColor: Record<string, string> = {
   "#ffc247": "#c98612",
   "#ffd36b": "#c98612",
-  "#7cc8ff": "#2f6fe0",
+  "#9b7cff": "#632fe0",
   "#a98bff": "#5b46c9",
 };
 

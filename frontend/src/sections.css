@@ -3,7 +3,7 @@
 /* Manifesto (pinned) */
 .manifesto {
   position: relative;
-  background: linear-gradient(180deg, #081a3d, #04102a);
+  background: linear-gradient(180deg, #18083d, #10042a);
   color: #fff;
 }
 .manifesto-stage {
@@ -124,8 +124,8 @@
   border-radius: 24px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 75% 50%, #0b3d7a, transparent 65%),
-    linear-gradient(135deg, #040b1c, #06132e 60%, #082251);
+    radial-gradient(ellipse at 75% 50%, #290b7a, transparent 65%),
+    linear-gradient(135deg, #040b1c, #12062e 60%, #1d0851);
 }
 .sf-world-scene {
   position: absolute;
@@ -137,7 +137,7 @@
   padding: 56px;
 }
 .sf-world-copy p:not(.eyebrow) {
-  color: #b9c9e6;
+  color: #c6b9e6;
 }
 .sf-world .sf-steps {
   margin: 22px 0;
@@ -241,7 +241,7 @@
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: var(--blue, #2e62ed);
+  background: var(--blue, #5a3fe0);
 }
 .audience-tabs button[aria-selected="true"] {
   background: transparent !important;
@@ -250,19 +250,19 @@
 .audience-panel {
   transform-origin: top center;
   padding: 4px 0 0 18px;
-  border-left: 3px solid var(--tone, #2e62ed);
+  border-left: 3px solid var(--tone, #5a3fe0);
 }
 .tone-blue {
-  --tone: #2e62ed;
+  --tone: #5a3fe0;
 }
 .tone-gold {
   --tone: #e09a12;
 }
 .tone-cyan {
-  --tone: #12aef5;
+  --tone: #4112f5;
 }
 .learning-photo {
-  box-shadow: 0 30px 60px color-mix(in srgb, var(--tone, #2e62ed) 30%, transparent);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--tone, #5a3fe0) 30%, transparent);
   transition: box-shadow 0.6s;
 }
 .illustrative-note {
@@ -291,24 +291,24 @@
 /* Flagship world wins over the older light card styles in both themes */
 :root[data-theme] .salesforce-feature.sf-world {
   padding: 0;
-  border: 1px solid #2c57a866;
+  border: 1px solid #512ca866;
   color: #fff;
   background:
-    radial-gradient(ellipse at 75% 50%, #0b3d7a, transparent 65%),
-    linear-gradient(135deg, #040b1c, #06132e 60%, #082251);
+    radial-gradient(ellipse at 75% 50%, #290b7a, transparent 65%),
+    linear-gradient(135deg, #040b1c, #12062e 60%, #1d0851);
 }
 :root[data-theme] .sf-world h2 {
   color: #fff;
 }
 :root[data-theme] .sf-world p:not(.eyebrow),
 :root[data-theme] .sf-world .feature-points {
-  color: #b9c9e6;
+  color: #c6b9e6;
 }
 :root[data-theme] .sf-world .eyebrow {
-  color: #5cc8ff;
+  color: #c3b2ff;
 }
 :root[data-theme] .sf-world .sf-steps > div {
-  color: #e8eefb;
+  color: #eee8fb;
   background: #ffffff0d;
   border-color: #ffffff1f;
 }
@@ -381,8 +381,8 @@
 @keyframes side-active {
   0%,
   24% {
-    background: #3e86ff;
-    box-shadow: 0 0 10px #3e86ff88;
+    background: #7b5cff;
+    box-shadow: 0 0 10px #7b5cff88;
   }
   25%,
   100% {
@@ -401,7 +401,7 @@
   width: 14px;
   height: 14px;
   clip-path: polygon(0 0, 0 100%, 30% 72%, 55% 100%, 68% 92%, 44% 64%, 82% 62%);
-  background: #0f1c36;
+  background: #1b0f36;
   filter: drop-shadow(0 1px 0 #fff);
   animation: cursor-move 6s ease-in-out infinite;
 }
@@ -413,7 +413,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 2px solid #3e86ff;
+  border: 2px solid #7b5cff;
   opacity: 0;
   animation: cursor-click 6s ease-out infinite;
 }

@@ -23,7 +23,7 @@ class CampusBoundary extends Component<{ children: ReactNode; onError: () => voi
 }
 
 const accents: Record<string, string> = {
-  salesforce: "#00a1e0",
+  salesforce: "#2c00e0",
   "mern-stack": "#2fbf71",
   "ui-ux": "#a259ff",
   python: "#ffb020",
@@ -135,7 +135,7 @@ export default function CoursesCampus() {
       courses.map((c, i) => ({
         slug: c.slug,
         title: c.title,
-        accent: accents[c.slug] ?? "#2e62ed",
+        accent: accents[c.slug] ?? "#5a3fe0",
         position: positions[i % positions.length],
       })),
     [],

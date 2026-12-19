@@ -1,18 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  Globe2,
-  Mail,
-  ArrowUpRight,
-} from "lucide-react";
+import { Menu as MenuIcon, X, ChevronDown, ChevronRight, ArrowRight, Globe2, Mail, ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { languages } from "../../../shared/config";
 import { courses, site, track } from "../data/site";
 import { courseIcons } from "./UI";
+import { services, serviceGroups, serviceIcon, servicePath, hire, hirePath } from "../data/services";
 import ThemeToggle from "./ThemeToggle";
 export function Logo() {
   return (
@@ -34,28 +28,173 @@ export function Logo() {
     </Link>
   );
 }
-const nav = [
-  ["/", "home"],
-  ["/courses", "courses"],
+type Menu = "services" | "hire" | "courses";
+const nav: ({ menu: Menu; label: string; match: RegExp } | { to: string; label: string })[] = [
+  { to: "/", label: "home" },
+  { menu: "services", label: "servicesNav", match: /^\/services/ },
+  { menu: "hire", label: "navHire", match: /^\/(hire|it-staffing)/ },
+  { menu: "courses", label: "courses", match: /^\/(courses|how-we-teach|projects|career-support|trainers)/ },
+  { to: "/about", label: "about" },
+  { to: "/contact", label: "contact" },
+];
+const learning = [
+  ["/courses", "allCourses"],
   ["/how-we-teach", "teaching"],
   ["/projects", "projects"],
   ["/career-support", "career"],
-  ["/about", "about"],
+  ["/trainers", "trainers"],
 ] as const;
+
+function MegaPanel({ menu }: { menu: Menu }) {
+  const { t } = useTranslation();
+  if (menu === "services")
+    return (
+      <div className="mega-x">
+        <div className="mega-x-main">
+          <Link to="/services" className="mega-x-title">
+            {t("servicesNav")} <ChevronRight size={16} />
+          </Link>
+          <div className="mega-x-cols">
+            {serviceGroups.map((g) => (
+              <div key={g}>
+                <p className="mega-x-group">{g}</p>
+                {services
+                  .filter((s) => s.group === g)
+                  .map((s) => {
+                    const Icon = serviceIcon(s.slug);
+                    return (
+                      <Link to={servicePath(s.slug)} key={s.slug}>
+                        <span className="mega-x-icon">
+                          <Icon size={17} />
+                        </span>
+                        {s.title}
+                        <ArrowRight className="mega-x-arrow" size={15} />
+                      </Link>
+                    );
+                  })}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mega-x-side">
+          <strong>{t("megaHelpTitle")}</strong>
+          <p>{t("megaHelpText")}</p>
+          <Link className="mega-x-cta" to="/contact?topic=discovery">
+            {t("introCta")} <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </div>
+    );
+  if (menu === "hire")
+    return (
+      <div className="mega-x mega-x-sm">
+        <div className="mega-x-main">
+          <Link to="/it-staffing" className="mega-x-title">
+            {t("navHire")} <ChevronRight size={16} />
+          </Link>
+          <div className="mega-x-cols is-2">
+            {hire.map((h) => {
+              const Icon = serviceIcon(h.service);
+              return (
+                <Link to={hirePath(h.slug)} key={h.slug}>
+                  <span className="mega-x-icon">
+                    <Icon size={17} />
+                  </span>
+                  {h.nav}
+                  <ArrowRight className="mega-x-arrow" size={15} />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mega-x-side">
+          <strong>{t("hireHelpTitle")}</strong>
+          <p>{t("hireHelpText")}</p>
+          <Link className="mega-x-cta" to="/contact?topic=it-staffing">
+            {t("agRequestProfiles")} <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </div>
+    );
+  return (
+    <div className="mega-x">
+      <div className="mega-x-main">
+        <Link to="/courses" className="mega-x-title">
+          {t("courses")} <ChevronRight size={16} />
+        </Link>
+        <div className="mega-x-cols">
+          <div>
+            <p className="mega-x-group">{t("coursePrograms")}</p>
+            {courses.map((c, i) => {
+              const Icon = courseIcons[i];
+              return (
+                <Link to={`/courses/${c.slug}`} key={c.slug}>
+                  <span className="mega-x-icon">
+                    <Icon size={17} />
+                  </span>
+                  {c.title}
+                  <ArrowRight className="mega-x-arrow" size={15} />
+                </Link>
+              );
+            })}
+          </div>
+          <div>
+            <p className="mega-x-group">{t("learnWithUs")}</p>
+            {learning.map(([to, k]) => (
+              <Link to={to} key={to} className="mega-x-plain">
+                {t(k)}
+                <ArrowRight className="mega-x-arrow" size={15} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="mega-x-side">
+        <strong>{t("mentor")}</strong>
+        <p>{t("courseHelpText")}</p>
+        <Link className="mega-x-cta" to="/contact?topic=course">
+          {t("enquire")} <ArrowUpRight size={15} />
+        </Link>
+      </div>
+    </div>
+  );
+}
 export function Header() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [mega, setMega] = useState(false);
+  const [mega, setMega] = useState<Menu | null>(null);
+  const closeTimer = useRef<number>(0);
+  const hoverOpen = (m: Menu) => {
+    if (!matchMedia("(hover: hover)").matches) return;
+    window.clearTimeout(closeTimer.current);
+    setMega(m);
+  };
+  const hoverClose = () => {
+    if (!matchMedia("(hover: hover)").matches) return;
+    closeTimer.current = window.setTimeout(() => setMega(null), 160);
+  };
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setOpen(false);
-    setMega(false);
-  }, [location.pathname]);
+    setMega(null);
+  }, [location.pathname, location.hash]);
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 15);
+    if (!mega) return;
+    const away = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.(".nav-drop")) setMega(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [mega]);
+  useEffect(() => {
+    const f = () => {
+      setScrolled(window.scrollY > 15);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty("--scroll-progress", String(max > 0 ? window.scrollY / max : 0));
+    };
     window.addEventListener("scroll", f);
     return () => window.removeEventListener("scroll", f);
   }, []);
@@ -96,65 +235,40 @@ export function Header() {
         Skip to content
       </a>
       <header className={`header ${scrolled ? "scrolled" : ""}`}>
+        <span className="scroll-progress" aria-hidden="true" />
         <div className="header-inner">
           <Logo />
           <nav aria-label="Main navigation" className="desktop-nav">
-            {nav.map(([path, label]) =>
-              label === "courses" ? (
+            {nav.map((item) =>
+              "menu" in item ? (
                 <div
-                  className="course-nav"
-                  key={path}
+                  className={`nav-drop ${mega === item.menu ? "is-open" : ""}`}
+                  key={item.menu}
+                  onMouseEnter={() => hoverOpen(item.menu)}
+                  onMouseLeave={hoverClose}
                   onKeyDown={(e) => {
-                    if (e.key === "Escape") setMega(false);
+                    if (e.key === "Escape") setMega(null);
                   }}
                 >
-                  <div>
-                    <NavLink to={path}>
-                      {({ isActive }) => (
-                        <>
-                          {t(label)}
-                          {isActive && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
-                        </>
-                      )}
-                    </NavLink>
-                    <button
-                      aria-label="Open course menu"
-                      aria-expanded={mega}
-                      onClick={() => setMega(!mega)}
-                    >
-                      <ChevronDown size={12} />
-                    </button>
-                  </div>
-                  {mega && (
-                    <>
-                      <button
-                        className="menu-dismiss"
-                        aria-label="Close course menu"
-                        onClick={() => setMega(false)}
-                      />
-                      <div className="mega-menu">
-                        {courses.map((c, i) => {
-                          const Icon = courseIcons[i];
-                          return (
-                            <Link to={`/courses/${c.slug}`} key={c.slug}>
-                              <Icon />
-                              <span>
-                                <strong>{c.title}</strong>
-                                <small>{c.technologies.join(" · ")}</small>
-                              </span>
-                              <ArrowUpRight size={16} />
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
+                  <button
+                    type="button"
+                    className={`nav-drop-btn ${item.match.test(location.pathname) ? "active" : ""}`}
+                    aria-expanded={mega === item.menu}
+                    onClick={() => setMega(mega === item.menu ? null : item.menu)}
+                  >
+                    {t(item.label)}
+                    <ChevronDown size={14} />
+                    {item.match.test(location.pathname) && (
+                      <motion.span layoutId="nav-indicator" className="nav-indicator" />
+                    )}
+                  </button>
+                  {mega === item.menu && <MegaPanel menu={item.menu} />}
                 </div>
               ) : (
-                <NavLink key={path} end={path === "/"} to={path}>
+                <NavLink key={item.to} end={item.to === "/"} to={item.to}>
                   {({ isActive }) => (
                     <>
-                      {t(label)}
+                      {t(item.label)}
                       {isActive && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
                     </>
                   )}
@@ -181,8 +295,8 @@ export function Header() {
                 ))}
               </select>
             </label>
-            <Link className="header-cta" to="/contact">
-              {t("mentor")}
+            <Link className="header-cta" to="/contact?topic=discovery">
+              {t("introCta")}
               <ArrowUpRight size={15} />
             </Link>
             <button
@@ -192,7 +306,7 @@ export function Header() {
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >
-              <Menu />
+              <MenuIcon />
             </button>
           </div>
         </div>
@@ -218,14 +332,42 @@ export function Header() {
               <X />
             </button>
           </div>
-          <nav>
-            {nav.map(([path, label]) => (
-              <NavLink key={path} to={path}>
-                {t(label)}
-                <ArrowUpRight size={20} />
-              </NavLink>
+          <nav className="mobile-nav-x">
+            <NavLink to="/" end>
+              {t("home")}
+              <ArrowUpRight size={20} />
+            </NavLink>
+            <p className="mobile-group">{t("servicesNav")}</p>
+            {services.map((sv) => (
+              <Link key={sv.slug} className="mobile-sub" to={servicePath(sv.slug)}>
+                {sv.title}
+              </Link>
             ))}
-            <NavLink to="/contact">{t("contact")}</NavLink>
+            <p className="mobile-group">{t("navHire")}</p>
+            {hire.map((h) => (
+              <Link key={h.slug} className="mobile-sub" to={hirePath(h.slug)}>
+                {h.nav}
+              </Link>
+            ))}
+            <p className="mobile-group">{t("courses")}</p>
+            {courses.map((c) => (
+              <Link key={c.slug} className="mobile-sub" to={`/courses/${c.slug}`}>
+                {c.title}
+              </Link>
+            ))}
+            {learning.slice(1).map(([to, k]) => (
+              <Link key={to} className="mobile-sub" to={to}>
+                {t(k)}
+              </Link>
+            ))}
+            <NavLink to="/about">
+              {t("about")}
+              <ArrowUpRight size={20} />
+            </NavLink>
+            <NavLink to="/contact">
+              {t("contact")}
+              <ArrowUpRight size={20} />
+            </NavLink>
           </nav>
           <Link className="button" to="/courses">
             {t("explore")}
@@ -241,59 +383,52 @@ export function Header() {
 }
 export function Footer() {
   const { t } = useTranslation();
+  const col = (title: string, links: [string, string][]) => (
+    <div>
+      <h3>{title}</h3>
+      {links.map(([to, label]) => (
+        <Link key={to} to={to}>
+          {label}
+        </Link>
+      ))}
+    </div>
+  );
   return (
-    <footer className="footer">
-      <div className="container footer-grid">
+    <footer className="footer footer-x">
+      <div className="container footer-cta">
+        <p>{t("footerCta")}</p>
+        <Link className="button" to="/contact?topic=discovery">
+          {t("introCta")}
+          <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="container footer-grid footer-grid-x">
         <div className="footer-brand">
           <Logo />
-          <p>{t("footer")}</p>
-          <span>{t("follow")}</span>
+          <p>{t("footerX")}</p>
+          <a className="footer-mail" href={`mailto:${site.email}`}>
+            <Mail size={16} />
+            {site.email}
+          </a>
         </div>
-        <div>
-          <h3>{t("courses")}</h3>
-          {courses.map((c) => (
-            <Link key={c.slug} to={`/courses/${c.slug}`}>
-              {c.title}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h3>{t("company")}</h3>
-          {[
-            ["about", "about"],
-            ["trainers", "trainers"],
-            ["projects", "projects"],
-            ["career-support", "career"],
-            ["testimonials", "testimonials"],
-          ].map(([path, k]) => (
-            <Link key={path} to={`/${path}`}>
-              {t(k)}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h3>{t("support")}</h3>
-          {[
-            ["faq", "faq"],
-            ["contact", "contact"],
-            ["privacy", "privacy"],
-            ["terms", "terms"],
-          ].map(([path, k]) => (
-            <Link key={path} to={`/${path}`}>
-              {t(k)}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h3>{t("contact")}</h3>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
+        {col(t("servicesNav"), [...services.map((s) => [servicePath(s.slug), s.title] as [string, string]), ["/services", t("allServices")]])}
+        {col(t("navHire"), [...hire.map((h) => [hirePath(h.slug), h.nav] as [string, string]), ["/it-staffing", t("itStaffing")]])}
+        {col(t("courses"), [...courses.map((c) => [`/courses/${c.slug}`, c.title] as [string, string]), ["/how-we-teach", t("teaching")], ["/career-support", t("career")]])}
+        {col(t("company"), [
+          ["/about", t("about")],
+          ["/trainers", t("trainers")],
+          ["/testimonials", t("testimonials")],
+          ["/faq", t("faq")],
+          ["/contact", t("contact")],
+        ])}
       </div>
       <div className="container footer-bottom">
-        <span>
-          © {new Date().getFullYear()} CloudLight Solutions. All rights reserved.
+        <span>© {new Date().getFullYear()} CloudLight Solutions. All rights reserved.</span>
+        <span className="footer-legal">
+          <Link to="/privacy">{t("privacy")}</Link>
+          <Link to="/terms">{t("terms")}</Link>
+          <a href="/sitemap.xml">Sitemap</a>
         </span>
-        <span className="footer-motto">People · Technology · Growth together</span>
       </div>
     </footer>
   );

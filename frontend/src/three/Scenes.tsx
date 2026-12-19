@@ -7,7 +7,6 @@ const WorldSceneLazy = lazy(() => import("./WorldScene"));
 const FinalSceneLazy = lazy(() =>
   import("./WorldScene").then((m) => ({ default: m.FinalScene })),
 );
-const SparklesSceneLazy = lazy(() => import("./SparklesScene"));
 const StripLazy = lazy(() => import("./Strip"));
 
 /** Soft glow shown while 3D loads (or without WebGL) — never a flat logo. */
@@ -22,20 +21,9 @@ export function Hero3D({
   onReady?: () => void;
 }) {
   return (
-    <LazyCanvas className="hero3d" fallback={brandFallback} margin="0px" eager>
+    <LazyCanvas className="hero3d" fallback={brandFallback}>
       <HeroSceneLazy progress={progress} active onReady={onReady} />
     </LazyCanvas>
-  );
-}
-
-/** Gold sparkles behind a section; mounts only near the viewport. */
-export function Sparkles3D({ className = "" }: { className?: string }) {
-  return (
-    <div className={`backdrop3d ${className}`} aria-hidden="true">
-      <LazyCanvas>
-        <SparklesSceneLazy />
-      </LazyCanvas>
-    </div>
   );
 }
 

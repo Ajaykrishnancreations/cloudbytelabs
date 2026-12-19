@@ -70,6 +70,25 @@ test("rejects invalid input, missing consent and honeypot", async () => {
     assert.equal(res.status, 400);
   }
 });
+test("business enquiries need no phone, course enquiries do", async () => {
+  const business = {
+    kind: "discovery",
+    name: "Test Buyer",
+    email: "buyer@example.com",
+    company: "Example Ltd",
+    topic: "salesforce",
+    message: "We need help with Sales Cloud.",
+    source: "test",
+    consent: true,
+    website: "",
+  };
+  assert.equal((await post("/api/contact", business)).status, 201);
+  assert.equal((await post("/api/contact", { ...lead, phone: "" })).status, 400);
+  assert.equal(
+    (await post("/api/contact", { ...business, kind: "question", message: "" })).status,
+    400,
+  );
+});
 test("blocks untrusted browser origins", async () => {
   const r = await post("/api/contact", lead, "https://untrusted.example");
   assert.equal(r.status, 403);

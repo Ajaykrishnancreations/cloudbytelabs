@@ -3,21 +3,21 @@
   --glass-bg: rgba(255, 255, 255, 0.62);
   --glass-strong: rgba(255, 255, 255, 0.82);
   --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-edge: rgba(20, 40, 80, 0.08);
-  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 40px rgba(16, 32, 74, 0.08);
+  --glass-edge: rgba(38, 20, 80, 0.08);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 40px rgba(34, 16, 74, 0.08);
   --page-wash:
-    radial-gradient(1200px 600px at 10% -10%, #e6efff 0, transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, #ede6ff 0, transparent 60%),
     radial-gradient(900px 500px at 100% 20%, #fff3dc 0, transparent 55%), #f7f9fc;
 }
 :root[data-theme="dark"] {
-  --glass-bg: rgba(16, 34, 70, 0.55);
-  --glass-strong: rgba(16, 34, 70, 0.78);
-  --glass-border: rgba(140, 180, 255, 0.16);
-  --glass-edge: rgba(140, 180, 255, 0.1);
+  --glass-bg: rgba(32, 16, 70, 0.55);
+  --glass-strong: rgba(32, 16, 70, 0.78);
+  --glass-border: rgba(174, 140, 255, 0.16);
+  --glass-edge: rgba(174, 140, 255, 0.1);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 16px 44px rgba(0, 0, 0, 0.35);
   --page-wash:
-    radial-gradient(1200px 600px at 10% -10%, #10285a 0, transparent 60%),
-    radial-gradient(900px 500px at 100% 20%, #1a2a52 0, transparent 55%), #06132e;
+    radial-gradient(1200px 600px at 10% -10%, #26105a 0, transparent 60%),
+    radial-gradient(900px 500px at 100% 20%, #2c1a52 0, transparent 55%), #12062e;
 }
 :root[data-theme] body {
   background: var(--page-wash);
@@ -59,23 +59,23 @@
 :root[data-theme] .benefit:hover,
 :root[data-theme] .project-card:hover {
   background: var(--glass-strong);
-  box-shadow: var(--glass-shadow), 0 24px 60px rgba(16, 32, 74, 0.14);
+  box-shadow: var(--glass-shadow), 0 24px 60px rgba(34, 16, 74, 0.14);
 }
 
 /* Header: one full-width frosted bar, the same colour edge to edge */
 :root[data-theme="light"] {
   --header-bg: rgba(255, 255, 255, 0.82);
-  --header-line: rgba(20, 40, 80, 0.08);
+  --header-line: rgba(38, 20, 80, 0.08);
 }
 :root[data-theme="dark"] {
-  --header-bg: rgba(6, 19, 46, 0.82);
-  --header-line: rgba(140, 180, 255, 0.12);
+  --header-bg: rgba(18, 6, 46, 0.82);
+  --header-line: rgba(174, 140, 255, 0.12);
 }
 :root[data-theme] .header,
 :root[data-theme] .header.scrolled {
   background: var(--header-bg);
   border-bottom: 1px solid var(--header-line);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 30px rgba(16, 32, 74, 0.06);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 30px rgba(34, 16, 74, 0.06);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
@@ -117,8 +117,8 @@
 }
 :root[data-theme] .audience-pill {
   border-radius: 999px;
-  background: linear-gradient(135deg, #3e86ff, #1f4fd8);
-  box-shadow: 0 6px 16px rgba(31, 79, 216, 0.35);
+  background: linear-gradient(135deg, #7b5cff, #4527b8);
+  box-shadow: 0 6px 16px rgba(90, 31, 216, 0.35);
 }
 :root[data-theme] .learning-section .audience-panel {
   margin-top: 18px;
@@ -147,7 +147,7 @@
 
 /* Reader: visible secondary button on the paper page */
 .reader-actions .button.secondary {
-  color: #1b2333;
+  color: #221b33;
   border: 1px solid #d9cfbb;
   background: #fff;
 }
@@ -207,14 +207,14 @@
   height: 48px;
   margin-bottom: 8px;
   border-radius: 14px;
-  color: #2456d6;
-  background: linear-gradient(135deg, #e6efff, #f4f8ff);
-  box-shadow: inset 0 0 0 1px #ffffff, 0 4px 12px #2456d614;
+  color: #5c24d6;
+  background: linear-gradient(135deg, #ede6ff, #f4f8ff);
+  box-shadow: inset 0 0 0 1px #ffffff, 0 4px 12px #5c24d614;
 }
 :root[data-theme="dark"] .benefit .benefit-icon {
-  color: #8fc6ff;
-  background: #2456d61f;
-  box-shadow: inset 0 0 0 1px #3e86ff33;
+  color: #ac8fff;
+  background: #5c24d61f;
+  box-shadow: inset 0 0 0 1px #7b5cff33;
 }
 .benefit h3 {
   margin: 0;
@@ -246,7 +246,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 68% 48%, #3e86ff33 0, transparent 38%),
+    radial-gradient(circle at 68% 48%, #7b5cff33 0, transparent 38%),
     radial-gradient(circle at 76% 40%, #ffc24722 0, transparent 26%);
   animation: glow-breathe-soft 4s ease-in-out infinite;
 }
