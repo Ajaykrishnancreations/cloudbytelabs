@@ -54,7 +54,7 @@ export default function ServicePage({ slug }: { slug: string }) {
               ))}
             </ul>
           </div>
-          <ArchVisual role={service.role ?? `${service.title} specialist`} chips={chips} />
+          <ArchVisual role={service.role ?? `${service.title} specialist`} chips={chips} gate={service.gate} />
         </div>
       </section>
       <Problems />

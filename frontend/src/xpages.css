@@ -512,3 +512,117 @@
 :root[data-theme="dark"] .intro-title em {
   background-image: linear-gradient(100deg, #c7b6ff, #9a7bff 55%, #e08cff);
 }
+
+/* Gate visual on small screens: pill above, steps below, nothing over the cards */
+@media (max-width: 600px) {
+  .gv { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .gv-box { position: relative; inset: auto; width: 100%; aspect-ratio: 1; }
+  .gv-pill-a { position: static; animation: none; }
+  .gv-steps { position: static; }
+}
+
+/* ---------- Gate visual v3: arch-shaped cards that sit inside the gates ----------
+   Gates are 34em x 42em with a semicircle top. Each card is the same arch, inset
+   2.2em, so it is framed by a gate whenever it stops. Three cards share one 9s loop,
+   3s apart: they step one gate forward together, front card 01 -> 02 -> 03. */
+.gv-card {
+  inset: 2.2em;
+  left: 2.2em;
+  right: 2.2em;
+  top: 2.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4.2em 2.8em 3em;
+  border-radius: 14.8em 14.8em 1.6em 1.6em;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, color-mix(in srgb, var(--gv-accent) 12%, transparent), transparent 70%),
+    var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--gv-accent) 22%, var(--line));
+  box-shadow: 0 3em 6em #24144a2e, inset 0 0 0 0.5em #ffffff66;
+  animation: gv-walk 9s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+}
+.gv-card-1 { animation-delay: -6s; }
+.gv-card-2 { animation-delay: -3s; }
+.gv-card-3 { animation-delay: 0s; }
+.gv-num {
+  display: grid;
+  place-items: center;
+  width: 6.4em;
+  height: 6.4em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8a6dff, #4a2fc9);
+  box-shadow: 0 1.2em 2.4em #5a3fe055;
+  color: #fff;
+  font-size: max(10px, 2.3em);
+  font-size: max(10px, calc(var(--e) * 2.3));
+  width: max(26px, calc(var(--e) * 6.4));
+  height: max(26px, calc(var(--e) * 6.4));
+  font-weight: 800;
+}
+.gv-card small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 1.6em;
+  font-size: max(8px, 1.55em);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+.gv-card small svg { width: 1.2em; height: 1.2em; }
+.gv-card strong {
+  margin-top: 0.7em;
+  font-size: max(11px, 2.5em);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.gv-card p {
+  display: -webkit-box;
+  margin: 0.8em 0 0;
+  font-size: max(9px, 1.75em);
+  line-height: 1.4;
+  color: var(--muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gv-card .gv-card-tags {
+  justify-content: center;
+  margin: auto 0 0;
+  padding-top: 1.4em;
+  gap: 0.8em;
+}
+.gv-card .gv-card-tags span { font-size: max(9px, 1.7em); }
+.gv-gate,
+.gv-gate-2,
+.gv-gate-1 {
+  animation: gv-gate-pulse 3s ease-in-out infinite;
+  animation-delay: 0s;
+}
+.gv-steps li:nth-child(1) { animation-delay: 0s; }
+@keyframes gv-walk {
+  0% { transform: translateZ(-50em) scale(0.94); opacity: 0; }
+  6% { opacity: 1; }
+  11%, 27% { transform: translateZ(-23em) scale(1); }
+  44%, 60% { transform: translateZ(1em); }
+  77%, 89% { transform: translateZ(25em); opacity: 1; }
+  100% { transform: translateZ(42em) scale(1.02); opacity: 0; }
+}
+@keyframes gv-gate-pulse {
+  0%, 25%, 92%, 100% { border-color: #ffffffb3; box-shadow: 0 2em 5em #2a1c4a1a, inset 0 0 3em #ffffff40; }
+  40%, 76% { border-color: color-mix(in srgb, var(--gv-accent) 55%, #fff); box-shadow: 0 0 4em color-mix(in srgb, var(--gv-accent) 35%, transparent), inset 0 0 3em #ffffff40; }
+}
+@keyframes gv-step {
+  0%, 8%, 34%, 100% { color: var(--muted); }
+  11%, 30% { color: var(--link); }
+}
+:root[data-theme="dark"] .gv-card { box-shadow: 0 3em 6em #0000004d, inset 0 0 0 0.5em #ffffff0d; }
+@container (max-width: 420px) {
+  .gv-card p,
+  .gv-card .gv-card-tags { display: none; }
+  .gv-card { padding-top: 4.6em; }
+  .gv-card small { margin-top: 2.4em; }
+}

@@ -156,7 +156,7 @@ function Screening({ role }: { role?: HireRole }) {
             ))}
           </ol>
         </div>
-        <ArchVisual role={role?.role} chips={role?.chips} task={role?.task} />
+        <ArchVisual role={role?.role} chips={role?.chips} gate={role?.gate} />
       </div>
     </section>
   );
@@ -259,7 +259,7 @@ export function HirePage({ slug }: { slug: string }) {
               ))}
             </ul>
           </div>
-          <ArchVisual role={role.role} chips={role.chips} task={role.task} />
+          <ArchVisual role={role.role} chips={role.chips} gate={role.gate} />
         </div>
       </section>
       <section className="section container">

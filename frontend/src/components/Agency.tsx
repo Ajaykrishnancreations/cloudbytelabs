@@ -8,12 +8,12 @@ import {
   GitPullRequest,
   Mail,
   MessageSquare,
-  ShieldCheck,
   UserPlus,
   BookOpen,
+  CalendarCheck,
 } from "lucide-react";
 import { Button, Reveal } from "./UI";
-import { agency, services, serviceIcon, servicePath, type Service } from "../data/services";
+import { agency, findService, services, serviceIcon, servicePath, type GateCard, type Service } from "../data/services";
 import { site } from "../data/site";
 
 /* Groviya-style agency sections, in CloudLight's theme. Plain HTML/CSS; motion is CSS-only. */
@@ -45,19 +45,22 @@ export function Head({
   );
 }
 
-/** Three glass gates in depth; the role card travels through them, 03 -> 02 -> 01, on a 9s loop.
+/** Three glass gates in depth; three arch-shaped cards (01, 02, 03) step through them every 3s.
  *  The scene tilts toward the pointer (desktop only). */
 export function ArchVisual({
-  role = "Senior Salesforce Developer",
-  chips = ["Apex", "Lightning Web Components", "Flow", "SOQL", "Sales Cloud", "Service Cloud", "Experience Cloud", "Marketing Cloud", "CPQ"],
-  task = "Pull request: case routing flow",
+  role,
+  gate,
+  chips,
 }: {
   role?: string;
+  gate?: GateCard[];
   chips?: string[];
-  task?: string;
 }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
+  const fallback = findService("it-staffing");
+  const cards = (gate ?? fallback?.gate ?? []).slice(0, 3);
+  const cloud = (chips ?? cards.flatMap((c) => c.tags)).slice(0, 9);
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
@@ -70,49 +73,47 @@ export function ArchVisual({
     ref.current?.style.setProperty("--tx", "0deg");
     ref.current?.style.setProperty("--ty", "0deg");
   };
+  const stages = ["archStep1", "archStep2", "archStep3"] as const;
+  const icons = [MessageSquare, GitPullRequest, CalendarCheck];
   return (
     <div className="gv" aria-hidden="true" ref={ref} onPointerMove={move} onPointerLeave={leave}>
       <div className="gv-box">
         <div className="gv-gates">
           <div className="gv-skills">
-            {chips.slice(0, 9).map((c) => (
+            {[...new Set(cloud)].map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
-          {[2, 1, 0].map((i) => (
-            <div key={i} className={`gv-gate gv-gate-${i + 1}`}>
-              <small>{pad(i)}</small>
-            </div>
+          {[3, 2, 1].map((n) => (
+            <div key={n} className={`gv-gate gv-gate-${n}`} />
           ))}
-          <div className="gv-card">
-            <div className="gv-card-top">
-              <span className="gv-avatar">
-                <UserPlus size={18} />
-              </span>
-              <strong>{role}</strong>
-            </div>
-            <div className="gv-card-tags">
-              {chips.slice(0, 3).map((c) => (
-                <span key={c}>{c.replace("Lightning Web Components", "LWC")}</span>
-              ))}
-            </div>
-            <p>
-              <GitPullRequest size={14} />
-              {task}
-            </p>
-          </div>
+          {cards.map((c, i) => {
+            const Icon = icons[i];
+            return (
+              <div key={c.title} className={`gv-card gv-card-${i + 1}`}>
+                <span className="gv-num">{pad(i)}</span>
+                <small>
+                  <Icon size={12} />
+                  {t(stages[i])}
+                </small>
+                <strong>{c.title}</strong>
+                <p>{c.text}</p>
+                <div className="gv-card-tags">
+                  {c.tags.slice(0, 2).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
       <span className="gv-pill gv-pill-a">
-        <ShieldCheck size={16} />
-        {t("archPillA")}
-      </span>
-      <span className="gv-pill gv-pill-b">
-        <Check size={16} />
-        {t("archPillB")}
+        <UserPlus size={16} />
+        {role ?? t("archPillA")}
       </span>
       <ol className="gv-steps">
-        {(["archStep1", "archStep2", "archStep3"] as const).map((k, i) => (
+        {stages.map((k, i) => (
           <li key={k}>
             <span>{pad(i)}</span>
             {t(k)}

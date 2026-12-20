@@ -87,6 +87,32 @@
         "q": "Can our admins learn alongside the project?",
         "a": "Yes. Our Salesforce training runs alongside delivery so your team is ready at go-live."
       }
+    ],
+    "gate": [
+      {
+        "title": "Apex and Flow deep dive",
+        "text": "Design questions from a Salesforce architect",
+        "tags": [
+          "Apex",
+          "Flow"
+        ]
+      },
+      {
+        "title": "Case routing flow",
+        "text": "Built, tested and reviewed as a pull request",
+        "tags": [
+          "LWC",
+          "SOQL"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Sales Cloud",
+          "Service Cloud"
+        ]
+      }
     ]
   },
   {
@@ -100,7 +126,33 @@
       "CMDB",
       "HRSD"
     ],
-    "group": "Enterprise platforms"
+    "group": "Enterprise platforms",
+    "gate": [
+      {
+        "title": "ITSM and CMDB walkthrough",
+        "text": "Platform questions from a ServiceNow lead",
+        "tags": [
+          "ITSM",
+          "CMDB"
+        ]
+      },
+      {
+        "title": "Incident auto-assignment",
+        "text": "Delivered as an update set and reviewed",
+        "tags": [
+          "Flow Designer",
+          "ITOM"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "HRSD",
+          "CSM"
+        ]
+      }
+    ]
   },
   {
     "slug": "servicemax",
@@ -112,7 +164,33 @@
       "Dispatch",
       "Asset 360"
     ],
-    "group": "Enterprise platforms"
+    "group": "Enterprise platforms",
+    "gate": [
+      {
+        "title": "Field service scenarios",
+        "text": "Work order and dispatch questions from a consultant",
+        "tags": [
+          "Work orders",
+          "Dispatch"
+        ]
+      },
+      {
+        "title": "Preventive maintenance plan",
+        "text": "Configured and tested on a technician device",
+        "tags": [
+          "Asset 360",
+          "Mobile"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Installed base",
+          "Contracts"
+        ]
+      }
+    ]
   },
   {
     "slug": "crm-erp-advisory",
@@ -124,7 +202,33 @@
       "Evaluation",
       "Proof of concept"
     ],
-    "group": "Enterprise platforms"
+    "group": "Enterprise platforms",
+    "gate": [
+      {
+        "title": "Requirements discovery",
+        "text": "How they map processes and gather needs",
+        "tags": [
+          "Discovery",
+          "Workshops"
+        ]
+      },
+      {
+        "title": "Platform scorecard",
+        "text": "Two options compared against your criteria",
+        "tags": [
+          "Evaluation",
+          "Costing"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Proof of concept",
+          "Roadmap"
+        ]
+      }
+    ]
   },
   {
     "slug": "full-stack",
@@ -137,7 +241,33 @@
       "Java",
       ".NET"
     ],
-    "group": "Engineering"
+    "group": "Engineering",
+    "gate": [
+      {
+        "title": "System design round",
+        "text": "APIs, data and front end with a senior engineer",
+        "tags": [
+          "React",
+          "Node.js"
+        ]
+      },
+      {
+        "title": "Checkout API v2",
+        "text": "Shipped with tests as a pull request",
+        "tags": [
+          "TypeScript",
+          "SQL"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Java",
+          ".NET"
+        ]
+      }
+    ]
   },
   {
     "slug": "quality-engineering",
@@ -149,7 +279,33 @@
       "Performance",
       "CI gates"
     ],
-    "group": "Engineering"
+    "group": "Engineering",
+    "gate": [
+      {
+        "title": "Test strategy round",
+        "text": "Risk-based planning with a QA lead",
+        "tags": [
+          "Strategy",
+          "Automation"
+        ]
+      },
+      {
+        "title": "Regression suite",
+        "text": "Automated and wired into a CI gate",
+        "tags": [
+          "Playwright",
+          "CI gates"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Performance",
+          "Reporting"
+        ]
+      }
+    ]
   },
   {
     "slug": "it-staffing",
@@ -162,7 +318,33 @@
       "Full stack",
       "Testing"
     ],
-    "group": "Talent and skills"
+    "group": "Talent and skills",
+    "gate": [
+      {
+        "title": "Practitioner interview",
+        "text": "Run by an engineer from the matching practice",
+        "tags": [
+          "Salesforce",
+          "ServiceNow"
+        ]
+      },
+      {
+        "title": "Role-based exercise",
+        "text": "A real task scored against a written rubric",
+        "tags": [
+          "Full stack",
+          "Testing"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Contract",
+          "Permanent"
+        ]
+      }
+    ]
   },
   {
     "slug": "corporate-training",
@@ -174,6 +356,32 @@
       "Workshops",
       "Labs"
     ],
-    "group": "Talent and skills"
+    "group": "Talent and skills",
+    "gate": [
+      {
+        "title": "Trainer assessment",
+        "text": "Subject depth and teaching checked live",
+        "tags": [
+          "Bootcamps",
+          "Workshops"
+        ]
+      },
+      {
+        "title": "Sample lab session",
+        "text": "A hands-on lab on your team's stack",
+        "tags": [
+          "Labs",
+          "Projects"
+        ]
+      },
+      {
+        "title": "Ready for your kickoff",
+        "text": "Learning plan agreed before day one",
+        "tags": [
+          "Assessments",
+          "Reports"
+        ]
+      }
+    ]
   }
 ]

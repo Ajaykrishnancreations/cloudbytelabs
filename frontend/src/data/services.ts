@@ -14,6 +14,8 @@ import servicesJson from "../../../shared/services.json";
 import agencyJson from "../../../shared/agency.json";
 
 type QA = { q: string; a: string };
+/** One card in the three-gate screening visual (ArchVisual). */
+export type GateCard = { title: string; text: string; tags: string[] };
 export type Service = {
   slug: string;
   title: string;
@@ -26,6 +28,7 @@ export type Service = {
   chips?: string[];
   offers?: { title: string; text: string; tags: string[] }[];
   faqs?: QA[];
+  gate?: GateCard[];
 };
 export const services = servicesJson as Service[];
 export const findService = (slug: string) => services.find((s) => s.slug === slug);

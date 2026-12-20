@@ -5,16 +5,67 @@
     "nav": "Salesforce Developers",
     "title": "Salesforce developers",
     "short": "Admins, developers, consultants and architects.",
-    "headline": ["Salesforce people who", "ship from week one."],
+    "headline": [
+      "Salesforce people who",
+      "ship from week one."
+    ],
     "intro": "Admins, developers, consultants and architects for Sales, Service, Experience and Marketing Cloud, on contract, permanent or dedicated-team terms.",
     "role": "Senior Salesforce Developer",
     "task": "Pull request: case routing flow",
-    "chips": ["Apex", "LWC", "Flow", "SOQL", "Sales Cloud", "Service Cloud", "Experience Cloud", "CPQ", "MuleSoft"],
+    "chips": [
+      "Apex",
+      "LWC",
+      "Flow",
+      "SOQL",
+      "Sales Cloud",
+      "Service Cloud",
+      "Experience Cloud",
+      "CPQ",
+      "MuleSoft"
+    ],
     "roles": [
-      { "title": "Salesforce administrator", "text": "Users, security, automation and the daily health of your org." },
-      { "title": "Salesforce developer", "text": "Apex, Lightning Web Components, integrations and tests." },
-      { "title": "Functional consultant", "text": "Turns business process into a clean, supportable design." },
-      { "title": "Technical architect", "text": "Data model, integration patterns and multi-org strategy." }
+      {
+        "title": "Salesforce administrator",
+        "text": "Users, security, automation and the daily health of your org."
+      },
+      {
+        "title": "Salesforce developer",
+        "text": "Apex, Lightning Web Components, integrations and tests."
+      },
+      {
+        "title": "Functional consultant",
+        "text": "Turns business process into a clean, supportable design."
+      },
+      {
+        "title": "Technical architect",
+        "text": "Data model, integration patterns and multi-org strategy."
+      }
+    ],
+    "gate": [
+      {
+        "title": "Apex and Flow deep dive",
+        "text": "Design questions from a Salesforce architect",
+        "tags": [
+          "Apex",
+          "Flow"
+        ]
+      },
+      {
+        "title": "Case routing flow",
+        "text": "Built, tested and reviewed as a pull request",
+        "tags": [
+          "LWC",
+          "SOQL"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Sales Cloud",
+          "Service Cloud"
+        ]
+      }
     ]
   },
   {
@@ -23,16 +74,67 @@
     "nav": "ServiceNow Developers",
     "title": "ServiceNow developers",
     "short": "Admins, developers and ITSM, ITOM or HRSD specialists.",
-    "headline": ["ServiceNow specialists who", "keep upgrades routine."],
+    "headline": [
+      "ServiceNow specialists who",
+      "keep upgrades routine."
+    ],
     "intro": "Administrators, developers and module specialists for ITSM, ITOM, CMDB, HRSD and CSM, screened by people who build on the platform every day.",
     "role": "ServiceNow Developer",
     "task": "Update set: incident auto-assignment",
-    "chips": ["ITSM", "ITOM", "CMDB", "HRSD", "CSM", "Flow Designer", "Service Portal", "Integration Hub", "ATF"],
+    "chips": [
+      "ITSM",
+      "ITOM",
+      "CMDB",
+      "HRSD",
+      "CSM",
+      "Flow Designer",
+      "Service Portal",
+      "Integration Hub",
+      "ATF"
+    ],
     "roles": [
-      { "title": "ServiceNow administrator", "text": "Platform health, access, catalogue items and upgrades." },
-      { "title": "ServiceNow developer", "text": "Scripting, Flow Designer, portals and integrations." },
-      { "title": "ITOM / CMDB specialist", "text": "Discovery, service mapping and a CMDB you can trust." },
-      { "title": "HRSD / CSM consultant", "text": "Employee and customer workflows on one platform." }
+      {
+        "title": "ServiceNow administrator",
+        "text": "Platform health, access, catalogue items and upgrades."
+      },
+      {
+        "title": "ServiceNow developer",
+        "text": "Scripting, Flow Designer, portals and integrations."
+      },
+      {
+        "title": "ITOM / CMDB specialist",
+        "text": "Discovery, service mapping and a CMDB you can trust."
+      },
+      {
+        "title": "HRSD / CSM consultant",
+        "text": "Employee and customer workflows on one platform."
+      }
+    ],
+    "gate": [
+      {
+        "title": "ITSM and CMDB walkthrough",
+        "text": "Platform questions from a ServiceNow lead",
+        "tags": [
+          "ITSM",
+          "CMDB"
+        ]
+      },
+      {
+        "title": "Incident auto-assignment",
+        "text": "Delivered as an update set and reviewed",
+        "tags": [
+          "Flow Designer",
+          "ITOM"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "HRSD",
+          "CSM"
+        ]
+      }
     ]
   },
   {
@@ -41,16 +143,67 @@
     "nav": "ServiceMax Consultants",
     "title": "ServiceMax consultants",
     "short": "Functional consultants, developers and mobile specialists.",
-    "headline": ["ServiceMax consultants who", "understand field service."],
+    "headline": [
+      "ServiceMax consultants who",
+      "understand field service."
+    ],
     "intro": "Functional consultants, developers and mobile specialists for work orders, dispatch, installed base and the technician app.",
     "role": "ServiceMax Consultant",
     "task": "Config: preventive maintenance plan",
-    "chips": ["Work orders", "Dispatch", "Asset 360", "Field Service Mobile", "Installed base", "Contracts", "SFM", "Entitlements", "ERP sync"],
+    "chips": [
+      "Work orders",
+      "Dispatch",
+      "Asset 360",
+      "Field Service Mobile",
+      "Installed base",
+      "Contracts",
+      "SFM",
+      "Entitlements",
+      "ERP sync"
+    ],
     "roles": [
-      { "title": "Functional consultant", "text": "Maps your service process onto ServiceMax the right way." },
-      { "title": "ServiceMax developer", "text": "SFM transactions, custom logic and integrations." },
-      { "title": "Mobile specialist", "text": "Offline-ready technician app, configured and tested." },
-      { "title": "Integration engineer", "text": "Parts, contracts and billing kept in step with your ERP." }
+      {
+        "title": "Functional consultant",
+        "text": "Maps your service process onto ServiceMax the right way."
+      },
+      {
+        "title": "ServiceMax developer",
+        "text": "SFM transactions, custom logic and integrations."
+      },
+      {
+        "title": "Mobile specialist",
+        "text": "Offline-ready technician app, configured and tested."
+      },
+      {
+        "title": "Integration engineer",
+        "text": "Parts, contracts and billing kept in step with your ERP."
+      }
+    ],
+    "gate": [
+      {
+        "title": "Field service scenarios",
+        "text": "Work order and dispatch questions from a consultant",
+        "tags": [
+          "Work orders",
+          "Dispatch"
+        ]
+      },
+      {
+        "title": "Preventive maintenance plan",
+        "text": "Configured and tested on a technician device",
+        "tags": [
+          "Asset 360",
+          "Mobile"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Installed base",
+          "Contracts"
+        ]
+      }
     ]
   },
   {
@@ -59,16 +212,67 @@
     "nav": "Full Stack Developers",
     "title": "Full stack developers",
     "short": "Front end, back end and API engineers.",
-    "headline": ["Full stack engineers who", "own the whole feature."],
+    "headline": [
+      "Full stack engineers who",
+      "own the whole feature."
+    ],
     "intro": "React, Angular, Node.js, Java, .NET and Python engineers who build web apps, APIs and integrations with tests and documentation.",
     "role": "Senior Full Stack Engineer",
     "task": "Pull request: checkout API v2",
-    "chips": ["React", "Node.js", "TypeScript", "Java", ".NET", "Python", "PostgreSQL", "REST", "Testing"],
+    "chips": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Java",
+      ".NET",
+      "Python",
+      "PostgreSQL",
+      "REST",
+      "Testing"
+    ],
     "roles": [
-      { "title": "Front-end engineer", "text": "Accessible, fast interfaces in React or Angular." },
-      { "title": "Back-end engineer", "text": "APIs, data and integrations in Node.js, Java or .NET." },
-      { "title": "Full stack engineer", "text": "Owns a feature from database to screen." },
-      { "title": "QA automation engineer", "text": "Test suites wired into your pipeline." }
+      {
+        "title": "Front-end engineer",
+        "text": "Accessible, fast interfaces in React or Angular."
+      },
+      {
+        "title": "Back-end engineer",
+        "text": "APIs, data and integrations in Node.js, Java or .NET."
+      },
+      {
+        "title": "Full stack engineer",
+        "text": "Owns a feature from database to screen."
+      },
+      {
+        "title": "QA automation engineer",
+        "text": "Test suites wired into your pipeline."
+      }
+    ],
+    "gate": [
+      {
+        "title": "System design round",
+        "text": "APIs, data and front end with a senior engineer",
+        "tags": [
+          "React",
+          "Node.js"
+        ]
+      },
+      {
+        "title": "Checkout API v2",
+        "text": "Shipped with tests as a pull request",
+        "tags": [
+          "TypeScript",
+          "SQL"
+        ]
+      },
+      {
+        "title": "Ready for your interview",
+        "text": "Written screen notes shared before you meet",
+        "tags": [
+          "Java",
+          ".NET"
+        ]
+      }
     ]
   }
 ]

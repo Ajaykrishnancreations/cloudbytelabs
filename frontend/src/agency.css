@@ -932,7 +932,7 @@ a.ag-card:hover .ag-card-arrow {
   width: 34em;
   height: 42em;
   transform-style: preserve-3d;
-  transform: translateX(-3em) rotateY(calc(-26deg + var(--tx))) rotateX(calc(6deg + var(--ty)));
+  transform: translateX(-6em) rotateY(calc(26deg + var(--tx))) rotateX(calc(6deg + var(--ty)));
   transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .gv-gate {
@@ -945,12 +945,12 @@ a.ag-card:hover .ag-card-arrow {
   animation: gv-gate 9s ease-in-out infinite;
 }
 .gv-gate-3 { transform: translateZ(-24em); }
-.gv-gate-2 { transform: translateZ(0); animation-delay: 2.45s; }
-.gv-gate-1 { transform: translateZ(24em); animation-delay: 4.9s; }
+.gv-gate-2 { transform: translateZ(0); animation-delay: 3s; }
+.gv-gate-1 { transform: translateZ(24em); animation-delay: 6s; }
 .gv-gate small {
   position: absolute;
   left: 50%;
-  bottom: -3.4em;
+  bottom: -4.4em;
   translate: -50% 0;
   display: grid;
   place-items: center;
@@ -988,18 +988,29 @@ a.ag-card:hover .ag-card-arrow {
   position: absolute;
   left: -3em;
   right: -3em;
-  top: 11em;
-  padding: 2.4em;
+  top: 7em;
+  padding: 2.2em 2.4em;
   border-radius: 2.4em;
   background: var(--surface-raised);
   border: 1px solid var(--line);
   box-shadow: 0 3em 6em #24144a26;
   animation: gv-pass 9s cubic-bezier(0.55, 0, 0.3, 1) infinite;
 }
+.gv-card-2 { animation-delay: -3s; }
+.gv-card-3 { animation-delay: -6s; }
 .gv-card-top {
   display: flex;
   align-items: center;
   gap: 1.6em;
+}
+.gv-card-top small {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: max(9px, 1.8em);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--link);
 }
 .gv-card-top strong {
   font-size: max(11px, 2.8em);
@@ -1037,6 +1048,13 @@ a.ag-card:hover .ag-card-arrow {
   margin: 0;
   color: var(--muted);
   font-size: max(10px, 2.2em);
+}
+.gv-card p svg { flex: none; }
+.gv-card p span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .gv-pill {
   position: absolute;
@@ -1079,8 +1097,8 @@ a.ag-card:hover .ag-card-arrow {
   color: var(--muted);
   animation: gv-step 9s ease-in-out infinite;
 }
-.gv-steps li:nth-child(2) { animation-delay: 2.45s; }
-.gv-steps li:nth-child(3) { animation-delay: 4.9s; }
+.gv-steps li:nth-child(2) { animation-delay: 3s; }
+.gv-steps li:nth-child(3) { animation-delay: 6s; }
 .gv-steps span {
   display: grid;
   place-items: center;
@@ -1096,22 +1114,23 @@ a.ag-card:hover .ag-card-arrow {
   box-shadow: 0 2em 5em #0000004d, inset 0 0 3em #ffffff14;
 }
 @keyframes gv-in { from { opacity: 0; transform: translateY(12px); } }
+/* Three cards share this loop, 3s apart: every 3s they all step one gate forward
+   together and the front card leaves while a new one enters at the back. */
 @keyframes gv-pass {
-  0% { transform: translateZ(-46em); opacity: 0; }
-  8% { opacity: 1; }
-  24%, 32% { transform: translateZ(-19em); }
-  51%, 59% { transform: translateZ(5em); }
-  78%, 88% { transform: translateZ(29em); }
-  96% { opacity: 1; }
-  100% { transform: translateZ(38em); opacity: 0; }
+  0% { transform: translateZ(-46em) scale(0.94); opacity: 0; }
+  6% { opacity: 1; }
+  11%, 27% { transform: translateZ(-19em) scale(1); }
+  44%, 60% { transform: translateZ(5em); }
+  77%, 89% { transform: translateZ(29em); opacity: 1; }
+  100% { transform: translateZ(40em) scale(1.02); opacity: 0; }
 }
 @keyframes gv-gate {
-  0%, 18%, 42%, 100% { border-color: #ffffffb3; }
-  26%, 34% { border-color: var(--gv-accent); box-shadow: 0 0 4em color-mix(in srgb, var(--gv-accent) 45%, transparent); }
+  0%, 36%, 100% { border-color: #ffffffb3; }
+  8%, 28% { border-color: var(--gv-accent); box-shadow: 0 0 4em color-mix(in srgb, var(--gv-accent) 45%, transparent); }
 }
 @keyframes gv-step {
-  0%, 18%, 42%, 100% { color: var(--muted); }
-  24%, 36% { color: var(--link); }
+  0%, 36%, 100% { color: var(--muted); }
+  6%, 30% { color: var(--link); }
 }
 @keyframes gv-float { 50% { translate: 0 -10px; } }
 @media (prefers-reduced-motion: reduce) {
