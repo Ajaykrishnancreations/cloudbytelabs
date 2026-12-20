@@ -1,15 +1,19 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "./UI";
-import { services, serviceIcon } from "../data/services";
+import { services, serviceIcon, servicePath } from "../data/services";
 
 /**
  * Home's first screen: what CloudLight does, with every service on one ring.
  * Plain HTML + CSS (no WebGL, no animation library) so it paints instantly.
+ * The ring drifts round slowly (CSS --spin), tilts towards the pointer and
+ * pauses while hovered so the items stay easy to click.
  * scripts/seo.mjs pre-renders the same markup into index.html.
  */
 const step = 360 / services.length;
+const INTERVAL = 3200;
 
 export default function HomeIntro() {
   const { t } = useTranslation();
@@ -21,10 +25,24 @@ export default function HomeIntro() {
   useEffect(() => {
     if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
-    const id = window.setInterval(() => setTurn((x) => x + 1), 3200);
+    const id = window.setInterval(() => setTurn((x) => x + 1), INTERVAL);
     return () => window.clearInterval(id);
   }, [held]);
   const focus = services[active];
+  const FocusIcon = serviceIcon(focus.slug);
+  const stage = useRef<HTMLDivElement>(null);
+  const tilt = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !stage.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    stage.current.style.setProperty("--ry", `${(x * 14).toFixed(2)}deg`);
+    stage.current.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
+  };
+  const untilt = () => {
+    stage.current?.style.setProperty("--ry", "0deg");
+    stage.current?.style.setProperty("--rx", "0deg");
+  };
   return (
     <section className="intro" aria-labelledby="intro-title">
       <div className="intro-grid container">
@@ -56,12 +74,17 @@ export default function HomeIntro() {
         <div
           className="intro-orbit"
           onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
+          onMouseLeave={() => {
+            setHeld(false);
+            untilt();
+          }}
+          onPointerMove={tilt}
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
         >
           <div
-            className="orbit-stage"
+            ref={stage}
+            className={`orbit-stage${held ? " is-held" : ""}`}
             style={{ "--beam": `${turn * step}deg` } as CSSProperties}
           >
             <span className="orbit-ring" aria-hidden="true" />
@@ -104,9 +127,35 @@ export default function HomeIntro() {
             </ul>
           </div>
           <div className="orbit-focus" aria-live="polite">
-            <p>{t("introFocus")}</p>
-            <h2>{focus.title}</h2>
-            <p className="orbit-focus-text">{focus.tagline}</p>
+            <div className="orbit-focus-head">
+              <p>{t("introFocus")}</p>
+              <span className="orbit-focus-count">
+                {String(active + 1).padStart(2, "0")} /{" "}
+                {String(n).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="orbit-focus-body" key={focus.slug}>
+              <span className="orbit-focus-icon" aria-hidden="true">
+                <FocusIcon size={22} strokeWidth={1.8} />
+              </span>
+              <div>
+                <h2>{focus.title}</h2>
+                <p className="orbit-focus-text">{focus.tagline}</p>
+              </div>
+              <Link
+                className="orbit-focus-link"
+                to={servicePath(focus.slug)}
+                aria-label={focus.title}
+              >
+                <ArrowUpRight size={18} />
+              </Link>
+            </div>
+            <span
+              className={`orbit-focus-progress${held ? " is-held" : ""}`}
+              key={`p${turn}`}
+              style={{ "--dur": `${INTERVAL}ms` } as CSSProperties}
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
