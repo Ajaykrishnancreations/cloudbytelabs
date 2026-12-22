@@ -60,7 +60,7 @@
 a.ag-card:hover,
 .ag-card:hover {
   transform: translateY(-4px);
-  border-color: #5a3fe066;
+  border-color: #1d5bb766;
   box-shadow: var(--shadow);
 }
 .ag-card h3 {
@@ -94,10 +94,10 @@ a.ag-card:hover,
   font-size: 13px;
   font-weight: 700;
   color: #fff;
-  background: #1b0f36;
+  background: #0b1729;
 }
 :root[data-theme="dark"] .ag-num {
-  background: #5a3fe0;
+  background: #1d5bb7;
 }
 .ag-icon {
   display: grid;
@@ -107,8 +107,8 @@ a.ag-card:hover,
   margin-bottom: 18px;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(135deg, #8a6dff, #4a2fc9);
-  box-shadow: 0 10px 22px #5a3fe033;
+  background: linear-gradient(135deg, #2d81ff, #224d8f);
+  box-shadow: 0 10px 22px #1d5bb733;
 }
 .ag-service ul,
 .ag-mini-tags {
@@ -199,7 +199,7 @@ a.ag-card:hover .ag-card-arrow {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 60% at 85% 30%, #5a3fe01f, transparent 70%),
+    radial-gradient(ellipse 55% 60% at 85% 30%, #1d5bb71f, transparent 70%),
     var(--surface);
   border-block: 1px solid var(--line);
 }
@@ -397,21 +397,21 @@ a.ag-card:hover .ag-card-arrow {
   align-items: center;
   padding: 52px;
   border-radius: 28px;
-  color: #f0eaff;
+  color: #e3eeff;
   background:
-    radial-gradient(ellipse 60% 80% at 90% 10%, #7b5cff55, transparent 70%),
-    linear-gradient(135deg, #1d0b45, #170a33);
-  box-shadow: 0 30px 70px #170a3340;
+    radial-gradient(ellipse 60% 80% at 90% 10%, #1271ff55, transparent 70%),
+    linear-gradient(135deg, #081831, #071324);
+  box-shadow: 0 30px 70px #07132440;
 }
 .ag-cta .eyebrow {
-  color: #b18fff;
+  color: #66a3ff;
 }
 .ag-cta h2 {
   color: #fff;
   font-size: clamp(28px, 3vw, 40px);
 }
 .ag-cta .intro-points {
-  color: #b6a9d6;
+  color: #9db1d0;
 }
 .ag-cta-paths {
   display: grid;
@@ -436,7 +436,7 @@ a.ag-card:hover .ag-card-arrow {
   transform: translateX(4px);
 }
 .ag-cta-paths a > svg:first-child {
-  color: #c3b2ff;
+  color: #94bfff;
 }
 .ag-cta-paths strong {
   display: block;
@@ -446,7 +446,7 @@ a.ag-card:hover .ag-card-arrow {
   display: block;
   margin-top: 2px;
   font-size: 13px;
-  color: #b6a9d6;
+  color: #9db1d0;
   overflow-wrap: anywhere;
 }
 
@@ -456,13 +456,13 @@ a.ag-card:hover .ag-card-arrow {
   overflow: hidden;
   padding: 44px 0 70px;
   background:
-    radial-gradient(ellipse 60% 70% at 80% 40%, #ddcfff, transparent 70%),
-    linear-gradient(180deg, #f6f9ff, #f0eaff);
+    radial-gradient(ellipse 60% 70% at 80% 40%, #bed8ff, transparent 70%),
+    linear-gradient(180deg, #f6f9ff, #e3eeff);
 }
 :root[data-theme="dark"] .ag-hero {
   background:
-    radial-gradient(ellipse 60% 70% at 80% 40%, #4a1bb855, transparent 70%),
-    linear-gradient(180deg, #140733, #0f0526);
+    radial-gradient(ellipse 60% 70% at 80% 40%, #14418655, transparent 70%),
+    linear-gradient(180deg, #051123, #030c19);
 }
 .ag-hero:before {
   content: "";
@@ -470,8 +470,8 @@ a.ag-card:hover .ag-card-arrow {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(#5a3fe00d 1px, transparent 1px),
-    linear-gradient(90deg, #5a3fe00d 1px, transparent 1px);
+    linear-gradient(#1d5bb70d 1px, transparent 1px),
+    linear-gradient(90deg, #1d5bb70d 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 70% at 70% 45%, #000, transparent 75%);
 }
@@ -552,9 +552,9 @@ a.ag-card:hover .ag-card-arrow {
   height: 92%;
   border-radius: 999px 999px 18px 18px;
   border: 2px solid #ffffffcc;
-  background: linear-gradient(180deg, #ffffff66, #e6dbff40);
+  background: linear-gradient(180deg, #ffffff66, #cee2ff40);
   box-shadow:
-    0 30px 60px #5a3fe01f,
+    0 30px 60px #1d5bb71f,
     inset 0 0 0 8px #ffffff40;
   animation: arch-float 7s ease-in-out infinite;
 }
@@ -565,8 +565,8 @@ a.ag-card:hover .ag-card-arrow {
 .arch-2 {
   left: 27%;
   height: 90%;
-  border: 9px solid #9d7af2b3;
-  background: linear-gradient(180deg, #e2d6ff70, #d5c4ff30);
+  border: 9px solid #508feeb3;
+  background: linear-gradient(180deg, #c7deff70, #afcfff30);
   animation-delay: -2.3s;
 }
 .arch-1 {
@@ -588,8 +588,8 @@ a.ag-card:hover .ag-card-arrow {
   font-size: 15px;
   font-weight: 800;
   color: #fff;
-  background: #1b0f36;
-  box-shadow: 0 8px 18px #1b0f3640;
+  background: #0b1729;
+  box-shadow: 0 8px 18px #0b172940;
 }
 .arch-chips {
   position: absolute;
@@ -606,10 +606,10 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 650;
-  color: #5a3fe0;
+  color: #1d5bb7;
   background: #ffffffb3;
   border: 1px solid #ffffff;
-  box-shadow: 0 6px 16px #5a3fe014;
+  box-shadow: 0 6px 16px #1d5bb714;
   animation: chip-drift 6s ease-in-out infinite;
 }
 .arch-chips span:nth-child(2n) {
@@ -627,7 +627,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 16px;
   background: #ffffffeb;
   border: 1px solid #ffffff;
-  box-shadow: 0 24px 50px #5a3fe02b;
+  box-shadow: 0 24px 50px #1d5bb72b;
   transform: translateZ(70px);
   animation: card-float 6s ease-in-out infinite;
 }
@@ -640,7 +640,7 @@ a.ag-card:hover .ag-card-arrow {
   font-family: Manrope, sans-serif;
   font-size: 17px;
   line-height: 1.2;
-  color: #1b0f36;
+  color: #0b1729;
 }
 .arch-avatar {
   flex: none;
@@ -650,7 +650,7 @@ a.ag-card:hover .ag-card-arrow {
   height: 44px;
   border-radius: 50%;
   color: #fff;
-  background: linear-gradient(135deg, #8a6dff, #4a2fc9);
+  background: linear-gradient(135deg, #2d81ff, #224d8f);
 }
 .arch-card-tags {
   display: flex;
@@ -663,8 +663,8 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #5a3fe0;
-  background: #5a3fe014;
+  color: #1d5bb7;
+  background: #1d5bb714;
 }
 .arch-card p {
   display: flex;
@@ -678,7 +678,7 @@ a.ag-card:hover .ag-card-arrow {
 .arch-card p svg {
   flex: none;
   margin-top: 2px;
-  color: #5a3fe0;
+  color: #1d5bb7;
 }
 .arch-pill {
   position: absolute;
@@ -689,14 +689,14 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 14px;
   font-size: 15px;
   font-weight: 750;
-  color: #1b0f36;
+  color: #0b1729;
   background: #ffffffe6;
-  border: 1px solid #e5dbfb;
-  box-shadow: 0 14px 34px #5a3fe01f;
+  border: 1px solid #d1e1fa;
+  box-shadow: 0 14px 34px #1d5bb71f;
   animation: pill-float 5s ease-in-out infinite;
 }
 .arch-pill svg {
-  color: #5a3fe0;
+  color: #1d5bb7;
 }
 .arch-pill-a {
   left: 2%;
@@ -718,8 +718,8 @@ a.ag-card:hover .ag-card-arrow {
   list-style: none;
   border-radius: 16px;
   background: #ffffffeb;
-  border: 1px solid #e5dbfb;
-  box-shadow: 0 18px 40px #5a3fe024;
+  border: 1px solid #d1e1fa;
+  box-shadow: 0 18px 40px #1d5bb724;
 }
 .arch-steps li {
   display: flex;
@@ -727,7 +727,7 @@ a.ag-card:hover .ag-card-arrow {
   gap: 12px;
   font-size: 14.5px;
   font-weight: 700;
-  color: #1b0f36;
+  color: #0b1729;
   animation: step-on 6s ease-in-out infinite;
 }
 .arch-steps li:nth-child(2) {
@@ -744,8 +744,8 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 50%;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 12px;
-  color: #5a3fe0;
-  background: #5a3fe014;
+  color: #1d5bb7;
+  background: #1d5bb714;
 }
 @keyframes arch-float {
   50% {
@@ -770,59 +770,59 @@ a.ag-card:hover .ag-card-arrow {
 @keyframes step-on {
   0%,
   100% {
-    color: var(--step-ink, #1b0f36);
+    color: var(--step-ink, #0b1729);
   }
   12%,
   30% {
-    color: var(--step-hi, #5a3fe0);
+    color: var(--step-hi, #1d5bb7);
   }
 }
 :root[data-theme="dark"] .arch-steps {
-  --step-ink: #f0eaff;
-  --step-hi: #c3b2ff;
+  --step-ink: #e3eeff;
+  --step-hi: #94bfff;
 }
 
 /* Arch visual: dark theme */
 :root[data-theme="dark"] .arch {
-  border-color: #b18fff40;
-  background: linear-gradient(180deg, #381b7a55, #1e0d4530);
+  border-color: #66a3ff40;
+  background: linear-gradient(180deg, #14305b55, #09193130);
   box-shadow:
     0 30px 60px #00000040,
     inset 0 0 0 8px #ffffff08;
 }
 :root[data-theme="dark"] .arch-2 {
-  border-color: #7b5cffaa;
+  border-color: #1271ffaa;
 }
 :root[data-theme="dark"] .arch-num {
-  background: #5a3fe0;
+  background: #1d5bb7;
 }
 :root[data-theme="dark"] .arch-chips span {
-  color: #ceb9ff;
-  background: #200f48cc;
+  color: #a0c6ff;
+  background: #0b1b34cc;
   border-color: #ffffff1a;
 }
 :root[data-theme="dark"] .arch-card,
 :root[data-theme="dark"] .arch-pill,
 :root[data-theme="dark"] .arch-steps {
-  background: #200f48f0;
+  background: #0b1b34f0;
   border-color: #ffffff1f;
   box-shadow: 0 20px 44px #00000055;
 }
 :root[data-theme="dark"] .arch-card-top strong,
 :root[data-theme="dark"] .arch-pill,
 :root[data-theme="dark"] .arch-steps li {
-  color: #f0eaff;
+  color: #e3eeff;
 }
 :root[data-theme="dark"] .arch-card p {
-  color: #b6a9d6;
+  color: #9db1d0;
 }
 :root[data-theme="dark"] .arch-card-tags span,
 :root[data-theme="dark"] .arch-steps span {
-  color: #ceb9ff;
-  background: #7b5cff26;
+  color: #a0c6ff;
+  background: #1271ff26;
 }
 :root[data-theme="dark"] .arch-pill svg {
-  color: #c3b2ff;
+  color: #94bfff;
 }
 
 /* ---------- Responsive ---------- */
@@ -941,7 +941,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 17em 17em 2em 2em;
   border: 0.7em solid #ffffffb3;
   background: linear-gradient(180deg, color-mix(in srgb, var(--gv-accent) 10%, transparent), transparent 70%);
-  box-shadow: 0 2em 5em #2a1c4a1a, inset 0 0 3em #ffffff40;
+  box-shadow: 0 2em 5em #16253b1a, inset 0 0 3em #ffffff40;
   animation: gv-gate 9s ease-in-out infinite;
 }
 .gv-gate-3 { transform: translateZ(-24em); }
@@ -957,7 +957,7 @@ a.ag-card:hover .ag-card-arrow {
   width: 5.4em;
   height: 5.4em;
   border-radius: 50%;
-  background: #1a0f33;
+  background: #0b1627;
   color: #fff;
   font-size: 2.6em;
   font-weight: 700;
@@ -993,7 +993,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 2.4em;
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: 0 3em 6em #24144a26;
+  box-shadow: 0 3em 6em #0f1f3726;
   animation: gv-pass 9s cubic-bezier(0.55, 0, 0.3, 1) infinite;
 }
 .gv-card-2 { animation-delay: -3s; }

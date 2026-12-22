@@ -18,12 +18,12 @@
   max-width: 280px;
   padding: 12px 16px 12px 12px;
   border-radius: 16px;
-  color: var(--ink, #251943);
+  color: var(--ink, #142135);
   background: color-mix(in srgb, var(--surface-raised, #fff) 92%, transparent);
   backdrop-filter: blur(12px);
   box-shadow:
-    0 18px 40px #22104a2e,
-    inset 0 0 0 1px var(--line, #e3def2);
+    0 18px 40px #0c1d362e,
+    inset 0 0 0 1px var(--line, #d8e1f0);
   opacity: 0;
   pointer-events: none;
   transform: translate(10px, -50%) scale(0.92) rotateY(-14deg);
@@ -58,7 +58,7 @@
   flex: none;
   border-radius: 12px;
   color: #fff;
-  background: linear-gradient(135deg, #7b5cff, #4527b8);
+  background: linear-gradient(135deg, #1271ff, #1c4583);
 }
 .fab:hover .fab-art.ring svg {
   animation: ring 0.9s ease-in-out infinite;
@@ -118,12 +118,12 @@
 }
 .fab-greeter-actions button {
   color: #fff;
-  background: var(--blue, #5a3fe0);
+  background: var(--blue, #1d5bb7);
 }
 .fab-greeter-actions a {
-  color: var(--ink, #251943);
-  background: var(--surface, #f7f5ff);
-  box-shadow: inset 0 0 0 1px var(--line, #e3def2);
+  color: var(--ink, #142135);
+  background: var(--surface, #f1f7ff);
+  box-shadow: inset 0 0 0 1px var(--line, #d8e1f0);
 }
 .fab-close {
   position: absolute;
@@ -163,7 +163,7 @@
   width: calc(2px * var(--s));
   height: calc(5px * var(--s));
   margin-left: calc(-1px * var(--s));
-  background: #ddcfff;
+  background: #bed8ff;
 }
 .bot3d-antenna:after {
   content: "";
@@ -185,10 +185,10 @@
   width: 100%;
   height: calc(16px * var(--s));
   border-radius: calc(6px * var(--s));
-  background: linear-gradient(160deg, #ffffff, #dacff5);
+  background: linear-gradient(160deg, #ffffff, #c3d6f2);
   box-shadow:
-    inset 0 calc(-2px * var(--s)) 0 #baa9e3,
-    0 calc(2px * var(--s)) calc(4px * var(--s)) #1f0b4a44;
+    inset 0 calc(-2px * var(--s)) 0 #98b4dd,
+    0 calc(2px * var(--s)) calc(4px * var(--s)) #081a3444;
 }
 .bot3d-visor {
   position: absolute;
@@ -197,7 +197,7 @@
   align-items: center;
   justify-content: space-around;
   border-radius: calc(4px * var(--s));
-  background: linear-gradient(180deg, #1f0b4a, #3b1f7a);
+  background: linear-gradient(180deg, #081a34, #17335c);
 }
 .bot3d-visor i {
   width: calc(3.5px * var(--s));
@@ -215,7 +215,7 @@
   height: calc(2px * var(--s));
   margin-left: calc(-3px * var(--s));
   border-radius: 0 0 calc(3px * var(--s)) calc(3px * var(--s));
-  background: #5a3fe0;
+  background: #1d5bb7;
 }
 .bot3d-body {
   position: absolute;
@@ -224,7 +224,7 @@
   width: 60%;
   height: calc(7px * var(--s));
   border-radius: calc(3px * var(--s)) calc(3px * var(--s)) calc(2px * var(--s)) calc(2px * var(--s));
-  background: linear-gradient(160deg, #efe8ff, #c7b6ee);
+  background: linear-gradient(160deg, #e0ecff, #a5c0ea);
 }
 .bot3d-arm {
   position: absolute;
@@ -232,7 +232,7 @@
   width: calc(3px * var(--s));
   height: calc(6px * var(--s));
   border-radius: calc(2px * var(--s));
-  background: #dacff5;
+  background: #c3d6f2;
   transform-origin: 50% 0;
 }
 .bot3d-arm.left {
@@ -285,7 +285,7 @@
   height: 40px;
   flex: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4527b8, #12062e);
+  background: linear-gradient(135deg, #1c4583, #040f1f);
 }
 .chat-panel {
   backdrop-filter: blur(16px);

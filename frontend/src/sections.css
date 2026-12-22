@@ -3,7 +3,7 @@
 /* Manifesto (pinned) */
 .manifesto {
   position: relative;
-  background: linear-gradient(180deg, #18083d, #10042a);
+  background: linear-gradient(180deg, #05142a, #030c1b);
   color: #fff;
 }
 .manifesto-stage {
@@ -124,8 +124,8 @@
   border-radius: 24px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 75% 50%, #290b7a, transparent 65%),
-    linear-gradient(135deg, #040b1c, #12062e 60%, #1d0851);
+    radial-gradient(ellipse at 75% 50%, #082655, transparent 65%),
+    linear-gradient(135deg, #040b1c, #040f1f 60%, #051937);
 }
 .sf-world-scene {
   position: absolute;
@@ -137,7 +137,7 @@
   padding: 56px;
 }
 .sf-world-copy p:not(.eyebrow) {
-  color: #c6b9e6;
+  color: #acc1e1;
 }
 .sf-world .sf-steps {
   margin: 22px 0;
@@ -165,23 +165,6 @@
   }
   .sf-world-copy {
     padding: 28px 22px;
-  }
-}
-
-/* Course page heroes with their own world */
-.page-hero.course-hero {
-  min-height: 560px;
-}
-.course-world {
-  z-index: 0;
-}
-@media (max-width: 767px) {
-  .page-hero.course-hero {
-    padding-top: 300px;
-  }
-  .course-world {
-    bottom: auto;
-    height: 320px;
   }
 }
 
@@ -241,7 +224,7 @@
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: var(--blue, #5a3fe0);
+  background: var(--blue, #1d5bb7);
 }
 .audience-tabs button[aria-selected="true"] {
   background: transparent !important;
@@ -250,19 +233,19 @@
 .audience-panel {
   transform-origin: top center;
   padding: 4px 0 0 18px;
-  border-left: 3px solid var(--tone, #5a3fe0);
+  border-left: 3px solid var(--tone, #1d5bb7);
 }
 .tone-blue {
-  --tone: #5a3fe0;
+  --tone: #1d5bb7;
 }
 .tone-gold {
   --tone: #e09a12;
 }
 .tone-cyan {
-  --tone: #4112f5;
+  --tone: #074bb0;
 }
 .learning-photo {
-  box-shadow: 0 30px 60px color-mix(in srgb, var(--tone, #5a3fe0) 30%, transparent);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--tone, #1d5bb7) 30%, transparent);
   transition: box-shadow 0.6s;
 }
 .illustrative-note {
@@ -291,24 +274,24 @@
 /* Flagship world wins over the older light card styles in both themes */
 :root[data-theme] .salesforce-feature.sf-world {
   padding: 0;
-  border: 1px solid #512ca866;
+  border: 1px solid #21477f66;
   color: #fff;
   background:
-    radial-gradient(ellipse at 75% 50%, #290b7a, transparent 65%),
-    linear-gradient(135deg, #040b1c, #12062e 60%, #1d0851);
+    radial-gradient(ellipse at 75% 50%, #082655, transparent 65%),
+    linear-gradient(135deg, #040b1c, #040f1f 60%, #051937);
 }
 :root[data-theme] .sf-world h2 {
   color: #fff;
 }
 :root[data-theme] .sf-world p:not(.eyebrow),
 :root[data-theme] .sf-world .feature-points {
-  color: #c6b9e6;
+  color: #acc1e1;
 }
 :root[data-theme] .sf-world .eyebrow {
-  color: #c3b2ff;
+  color: #94bfff;
 }
 :root[data-theme] .sf-world .sf-steps > div {
-  color: #eee8fb;
+  color: #e2ecfa;
   background: #ffffff0d;
   border-color: #ffffff1f;
 }
@@ -381,8 +364,8 @@
 @keyframes side-active {
   0%,
   24% {
-    background: #7b5cff;
-    box-shadow: 0 0 10px #7b5cff88;
+    background: #1271ff;
+    box-shadow: 0 0 10px #1271ff88;
   }
   25%,
   100% {
@@ -401,7 +384,7 @@
   width: 14px;
   height: 14px;
   clip-path: polygon(0 0, 0 100%, 30% 72%, 55% 100%, 68% 92%, 44% 64%, 82% 62%);
-  background: #1b0f36;
+  background: #0b1729;
   filter: drop-shadow(0 1px 0 #fff);
   animation: cursor-move 6s ease-in-out infinite;
 }
@@ -413,7 +396,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 2px solid #7b5cff;
+  border: 2px solid #1271ff;
   opacity: 0;
   animation: cursor-click 6s ease-out infinite;
 }

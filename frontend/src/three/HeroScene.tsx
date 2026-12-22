@@ -13,13 +13,13 @@ export function Studio({ lite = false }: { lite?: boolean }) {
   return (
     <>
       <ambientLight intensity={0.35} />
-      <directionalLight position={[4, 5, 5]} intensity={1.3} color="#e5dbff" />
-      <directionalLight position={[-5, -2, 2]} intensity={0.7} color="#a08aff" />
+      <directionalLight position={[4, 5, 5]} intensity={1.3} color="#cee2ff" />
+      <directionalLight position={[-5, -2, 2]} intensity={0.7} color="#599bff" />
       <Environment resolution={lite ? 128 : 256} frames={1}>
-        <Lightformer form="rect" intensity={3} color="#946fff" position={[0, 4, -5]} scale={[10, 2, 1]} />
-        <Lightformer form="ring" intensity={2} color="#bb9fff" position={[-5, 1, -1]} scale={3} />
+        <Lightformer form="rect" intensity={3} color="#3586ff" position={[0, 4, -5]} scale={[10, 2, 1]} />
+        <Lightformer form="ring" intensity={2} color="#7cb0ff" position={[-5, 1, -1]} scale={3} />
         <Lightformer form="rect" intensity={2} color="#ffd38a" position={[5, -1, 2]} scale={[3, 3, 1]} />
-        <Lightformer form="rect" intensity={1.4} color="#d08cff" position={[0, -4, 3]} scale={[8, 1, 1]} />
+        <Lightformer form="rect" intensity={1.4} color="#71aaff" position={[0, -4, 3]} scale={[8, 1, 1]} />
       </Environment>
     </>
   );
@@ -47,7 +47,7 @@ function Trails({ count }: { count: number }) {
       {curves.current.map((g, i) => (
         <line key={i}>
           <primitive object={g} attach="geometry" />
-          <lineBasicMaterial color={i % 2 ? "#ffc247" : "#c3b2ff"} transparent opacity={0.35} />
+          <lineBasicMaterial color={i % 2 ? "#ffc247" : "#94bfff"} transparent opacity={0.35} />
         </line>
       ))}
     </group>
@@ -112,7 +112,7 @@ function Rig({
     <group ref={group}>
       <mesh ref={glow}>
         <sphereGeometry args={[1, 24, 24]} />
-        <meshBasicMaterial color="#dccfff" transparent opacity={0} toneMapped={false} />
+        <meshBasicMaterial color="#bed8ff" transparent opacity={0} toneMapped={false} />
       </mesh>
       <Float speed={reduced ? 0 : 1.3} rotationIntensity={0.22} floatIntensity={0.5}>
         <LogoMark lite={narrow} intro={intro} />
@@ -142,14 +142,14 @@ export default function HeroScene({
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
         // Depth fog only suits the dark theme; on light pages it would look muddy.
-        if (document.documentElement.dataset.theme === "dark") scene.fog = new THREE.Fog("#12062e", 6, 18);
+        if (document.documentElement.dataset.theme === "dark") scene.fog = new THREE.Fog("#040f1f", 6, 18);
         onReady?.();
       }}
     >
       <Studio lite={lite} />
       <Rig progress={progress} reduced={reduced} />
       {!lite && <Trails count={3} />}
-      <Particles count={lite ? 55 : 160} scale={[14, 8, 6]} size={2.2} speed={reduced ? 0 : 0.3} opacity={0.7} color="#9b7cff" />
+      <Particles count={lite ? 55 : 160} scale={[14, 8, 6]} size={2.2} speed={reduced ? 0 : 0.3} opacity={0.7} color="#4790ff" />
       <Particles count={lite ? 20 : 50} scale={[12, 7, 5]} size={3.2} speed={reduced ? 0 : 0.25} opacity={0.65} color="#ffc247" />
     </Canvas>
   );

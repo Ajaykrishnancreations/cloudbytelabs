@@ -64,9 +64,9 @@
   border-radius: 999px;
   white-space: nowrap;
   font: 600 14px/1 Inter, system-ui, sans-serif;
-  color: #4527b8;
+  color: #1c4583;
   background: #ffffffee;
-  box-shadow: 0 8px 24px #22104a26;
+  box-shadow: 0 8px 24px #0c1d3626;
   cursor: pointer;
   pointer-events: auto;
   visibility: hidden;
@@ -76,18 +76,18 @@
   border-radius: 999px;
   font-size: 11px;
   color: #fff;
-  background: #5a3fe0;
+  background: #1d5bb7;
 }
 .campus-pill.is-active b {
   background: #ffb020;
   color: #3a2600;
 }
 :root[data-theme="dark"] .campus-pill {
-  color: #ddcfff;
-  background: #200f48ee;
+  color: #bed8ff;
+  background: #0b1b34ee;
   box-shadow:
     0 8px 24px #00000066,
-    inset 0 0 0 1px #512ca8;
+    inset 0 0 0 1px #21477f;
 }
 .campus-controls {
   position: absolute;
@@ -175,7 +175,7 @@
   background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
   backdrop-filter: blur(14px);
   box-shadow:
-    0 24px 60px #22104a33,
+    0 24px 60px #0c1d3633,
     inset 0 0 0 1px var(--line);
 }
 .campus-panel header {

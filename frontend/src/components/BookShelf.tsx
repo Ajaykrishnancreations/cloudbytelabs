@@ -8,10 +8,10 @@ import { courses, track } from "../data/site";
 type Course = (typeof courses)[number];
 /** Visual identity of each course "book". */
 const looks: Record<string, { cover: string; ink: string; accent: string; art: string }> = {
-  salesforce: { cover: "#290b7a", ink: "#efe9ff", accent: "#c3b2ff", art: "clouds" },
+  salesforce: { cover: "#082655", ink: "#e1edff", accent: "#94bfff", art: "clouds" },
   "mern-stack": { cover: "#123a2a", ink: "#e8fff3", accent: "#2fd36b", art: "blocks" },
-  "ui-ux": { cover: "#3a1f6b", ink: "#f4edff", accent: "#ffb020", art: "grid" },
-  python: { cover: "#2d1f4f", ink: "#fff7e0", accent: "#ffc247", art: "rings" },
+  "ui-ux": { cover: "#183054", ink: "#e7f1ff", accent: "#ffb020", art: "grid" },
+  python: { cover: "#19283f", ink: "#fff7e0", accent: "#ffc247", art: "rings" },
 };
 
 function CoverArt({ kind, accent }: { kind: string; accent: string }) {
@@ -39,13 +39,13 @@ function CoverArt({ kind, accent }: { kind: string; accent: string }) {
         {[0, 1, 2, 3].map((i) => (
           <rect key={i} x="68" y={50 + i * 30} width={i === 0 ? 64 : 50} height="16" rx="5" fill={i === 0 ? accent : "#ffffff33"} />
         ))}
-        <circle cx="160" cy="60" r="18" fill="none" stroke="#c5a3ff" strokeWidth="2" />
+        <circle cx="160" cy="60" r="18" fill="none" stroke="#84b5ff" strokeWidth="2" />
       </svg>
     );
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true">
       {[0, 1, 2, 3].map((i) => (
-        <circle key={i} cx={80 + (i % 2) * 40} cy={80 + Math.floor(i / 2) * 40} r="34" fill="none" stroke={i % 2 ? "#8a5cff" : accent} strokeWidth="2.5" />
+        <circle key={i} cx={80 + (i % 2) * 40} cy={80 + Math.floor(i / 2) * 40} r="34" fill="none" stroke={i % 2 ? "#1a76ff" : accent} strokeWidth="2.5" />
       ))}
     </svg>
   );

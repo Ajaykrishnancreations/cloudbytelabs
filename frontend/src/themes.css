@@ -1,51 +1,51 @@
 /* Every page uses one selected palette, including the hero, forms and assistant. */
 :root[data-theme="light"] {
   --page: #ffffff;
-  --surface: #f7f5ff;
+  --surface: #f1f7ff;
   --surface-raised: #ffffff;
-  --surface-hover: #efeaff;
-  --surface-accent: #f2eeff;
-  --ink: #251943;
+  --surface-hover: #e2eeff;
+  --surface-accent: #e8f1ff;
+  --ink: #142135;
   --muted: #586b86;
-  --line: #e3def2;
-  --blue: #5a3fe0;
-  --link: #4b33b5;
-  --icon: #5d4ca6;
+  --line: #d8e1f0;
+  --blue: #1d5bb7;
+  --link: #254c85;
+  --icon: #3e5b87;
   --nav-bg: #fffffff2;
   --hero-bg:
-    radial-gradient(ellipse at 80% 45%, #ebe4ff 0, transparent 62%), #fbfaff;
-  --heading-gradient: linear-gradient(100deg, #5136c9, #b2368f);
+    radial-gradient(ellipse at 80% 45%, #dae9ff 0, transparent 62%), #f8fbff;
+  --heading-gradient: linear-gradient(100deg, #275293, #2c7090);
   --code-bg: #ffffff;
-  --code-head: #f1edfb;
-  --code-text: #423466;
+  --code-head: #e9f0fa;
+  --code-text: #2c3d57;
   --code-muted: #62758f;
-  --code-keyword: #7a3fb2;
+  --code-keyword: #365d98;
   --code-string: #2d7552;
-  --shadow: 0 18px 55px #39237314;
+  --shadow: 0 18px 55px #1b335814;
   --success-bg: #eef9f3;
   --success-text: #286448;
 }
 :root[data-theme="dark"] {
-  --page: #110e26;
-  --surface: #17142f;
-  --surface-raised: #1d1a3a;
-  --surface-hover: #28234d;
-  --surface-accent: #251f4b;
-  --ink: #f2eefc;
-  --muted: #b9aed5;
-  --line: #3a3460;
-  --blue: #5a3fe0;
-  --link: #c2b2ff;
-  --icon: #b1a5e6;
-  --nav-bg: #110e26f2;
+  --page: #0a121c;
+  --surface: #101825;
+  --surface-raised: #141f2e;
+  --surface-hover: #1c293d;
+  --surface-accent: #18263a;
+  --ink: #eaf1fb;
+  --muted: #a3b5cf;
+  --line: #2c3b51;
+  --blue: #1d5bb7;
+  --link: #94bfff;
+  --icon: #8fafe0;
+  --nav-bg: #0a121cf2;
   --hero-bg:
-    radial-gradient(ellipse at 80% 45%, #34206477 0, transparent 62%), #110e26;
-  --heading-gradient: linear-gradient(100deg, #c6b6ff, #ffc0e0);
-  --code-bg: #1a1031;
-  --code-head: #261b40;
-  --code-text: #d9d2eb;
-  --code-muted: #aea2ce;
-  --code-keyword: #d2a2fa;
+    radial-gradient(ellipse at 80% 45%, #192e4d77 0, transparent 62%), #0a121c;
+  --heading-gradient: linear-gradient(100deg, #9ac2ff, #90dcff);
+  --code-bg: #0c1626;
+  --code-head: #162234;
+  --code-text: #cbd6e8;
+  --code-muted: #96aac8;
+  --code-keyword: #8cb7f9;
   --code-string: #a1d7ad;
   --shadow: 0 18px 55px #00000033;
   --success-bg: #14352c;
@@ -106,8 +106,8 @@
 }
 :root[data-theme] .hero:before {
   background-image:
-    linear-gradient(#8570bd08 1px, transparent 1px),
-    linear-gradient(90deg, #8570bd08 1px, transparent 1px);
+    linear-gradient(#5a7eb308 1px, transparent 1px),
+    linear-gradient(90deg, #5a7eb308 1px, transparent 1px);
 }
 :root[data-theme] .hero .hero-title > span {
   background-image: var(--heading-gradient);
@@ -136,16 +136,16 @@
   box-shadow: var(--shadow);
 }
 :root[data-theme="light"] .tech-salesforce {
-  color: #4926af;
+  color: #1c4480;
 }
 :root[data-theme="light"] .tech-react {
-  color: #291489;
+  color: #0e2d5d;
 }
 :root[data-theme="light"] .tech-python {
   color: #8c6211;
 }
 :root[data-theme="light"] .tech-figma {
-  color: #7850af;
+  color: #456596;
 }
 :root[data-theme] .review-badge {
   color: var(--ink);
@@ -200,13 +200,13 @@
 }
 :root[data-theme] .button {
   color: #ffffff;
-  background: #5a3fe0;
-  border-color: #5a3fe0;
+  background: #1d5bb7;
+  border-color: #1d5bb7;
 }
 :root[data-theme] .button:hover {
   color: #ffffff;
-  background: #5720ce;
-  border-color: #5720ce;
+  background: #184b98;
+  border-color: #184b98;
 }
 :root[data-theme] .button.secondary {
   color: var(--ink);
@@ -252,16 +252,16 @@
   border-color: var(--line);
 }
 :root[data-theme="dark"] .course-icon {
-  color: #af93fd;
-  background: #281954;
+  color: #6ba5fc;
+  background: #13243f;
 }
 :root[data-theme="dark"] .course-1 .course-icon {
   color: #94d5b7;
   background: #1a3b38;
 }
 :root[data-theme="dark"] .course-2 .course-icon {
-  color: #c9b0fa;
-  background: #352d4f;
+  color: #97bef8;
+  background: #273344;
 }
 :root[data-theme="dark"] .course-3 .course-icon {
   color: #edce83;
@@ -343,13 +343,13 @@
   border-color: var(--line);
 }
 :root[data-theme="dark"] .project-preview {
-  background: #2b1b53;
+  background: #152640;
 }
 :root[data-theme="dark"] .preview-1 {
   background: #1c3538;
 }
 :root[data-theme="dark"] .preview-2 {
-  background: #2a2948;
+  background: #222d3c;
 }
 :root[data-theme="dark"] .preview-3 {
   background: #393528;
@@ -373,7 +373,7 @@
   color: var(--muted);
 }
 :root[data-theme="dark"] .mock-chart > span {
-  background: #664da6;
+  background: #405e8a;
 }
 :root[data-theme="dark"] .preview-1 .mock-chart > span {
   background: #4b8073;

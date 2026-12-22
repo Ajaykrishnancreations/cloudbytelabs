@@ -9,7 +9,7 @@ import { worldBySlug } from "./worlds";
 import { isNarrow, prefersReduced } from "./LazyCanvas";
 
 const damp = THREE.MathUtils.damp;
-const BLUE = "#6c2fff";
+const BLUE = "#0059de";
 const glass = { color: BLUE, roughness: 0.12, clearcoat: 1, metalness: 0.15, iridescence: 0.3 };
 
 /* ---------- Seven service objects ---------- */
@@ -41,7 +41,7 @@ function CloudPuff() {
       {[[-0.35, -0.05, 0.38], [0.05, 0.15, 0.5], [0.42, -0.05, 0.36], [0.05, -0.18, 0.42]].map(([x, y, r], i) => (
         <mesh key={i} position={[x, y, 0]}>
           <sphereGeometry args={[r, 32, 24]} />
-          <meshPhysicalMaterial {...glass} color="#835cff" />
+          <meshPhysicalMaterial {...glass} color="#1673ff" />
         </mesh>
       ))}
     </group>

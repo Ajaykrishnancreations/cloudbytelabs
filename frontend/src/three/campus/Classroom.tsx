@@ -62,7 +62,7 @@ function Person({
   );
 }
 
-const studentColors = ["#ff7a59", "#2fd36b", "#a259ff", "#ffb020", "#4e1fff", "#ff5fae"];
+const studentColors = ["#ff7a59", "#2fd36b", "#257cff", "#ffb020", "#0050c7", "#00a3ef"];
 const skins = ["#f1c7a5", "#c68863", "#e0ac7e", "#8d5a3b", "#f6d3b8", "#b97a56"];
 
 export default function Classroom({
@@ -91,8 +91,8 @@ export default function Classroom({
       m.opacity = damp(m.opacity, on * (0.45 + Math.sin(state.clock.elapsedTime * 3) * 0.15), 6, dt);
     }
   });
-  const wall = dark ? "#311b63" : "#f6f8fc";
-  const floor = dark ? "#3e2a6b" : "#e8dccb";
+  const wall = dark ? "#142a4b" : "#f6f8fc";
+  const floor = dark ? "#223756" : "#e8dccb";
   const World = worldBySlug[slug];
   return (
     <group ref={group}>
@@ -103,7 +103,7 @@ export default function Classroom({
       </mesh>
       <mesh position={[0, -0.04, 0]} receiveShadow>
         <boxGeometry args={[W + 1.2, 0.08, D + 1.2]} />
-        <meshStandardMaterial color={dark ? "#251352" : "#ffffff"} />
+        <meshStandardMaterial color={dark ? "#0e203c" : "#ffffff"} />
       </mesh>
       <mesh position={[0, 0.03, 0]} receiveShadow>
         <boxGeometry args={[W, 0.06, D]} />
@@ -138,7 +138,7 @@ export default function Classroom({
       {[-1, 0, 1].map((i) => (
         <mesh key={i} position={[-W / 2 + 0.08, 0.95, i * 1.1]}>
           <boxGeometry args={[0.04, 0.5, 0.7]} />
-          <meshStandardMaterial color="#b69fff" emissive="#835cff" emissiveIntensity={dark ? 0.6 : 0.15} />
+          <meshStandardMaterial color="#7aafff" emissive="#1673ff" emissiveIntensity={dark ? 0.6 : 0.15} />
         </mesh>
       ))}
       {/* Whiteboard with course-coloured "notes" */}
@@ -147,7 +147,7 @@ export default function Classroom({
           <boxGeometry args={[2.4, 0.95, 0.04]} />
           <meshStandardMaterial color="#ffffff" />
         </mesh>
-        {[accent, "#31264a", accent, "#9aa8c0", "#31264a"].map((c, i) => (
+        {[accent, "#202d3f", accent, "#9aa8c0", "#202d3f"].map((c, i) => (
           <mesh key={i} position={[-0.9 + (i % 2) * 0.25 + ((i * 0.37) % 0.6), 0.3 - i * 0.15, 0.03]}>
             <boxGeometry args={[0.7 + (i % 3) * 0.25, 0.05, 0.01]} />
             <meshBasicMaterial color={c} />
@@ -172,7 +172,7 @@ export default function Classroom({
               </mesh>
               <mesh position={[0.08, 0.35, -0.2]}>
                 <boxGeometry args={[0.3, 0.02, 0.2]} />
-                <meshStandardMaterial color="#31264a" emissive={accent} emissiveIntensity={0.35} />
+                <meshStandardMaterial color="#202d3f" emissive={accent} emissiveIntensity={0.35} />
               </mesh>
               <group position={[0, 0, 0.18]}>
                 <Person color={studentColors[i]} skin={skins[i]} seated phase={i * 1.3} raiseHand={i === 4} />
@@ -191,7 +191,7 @@ export default function Classroom({
       )}
       <mesh position={[-1.9, 0.01, D / 2 + 0.45]} receiveShadow>
         <boxGeometry args={[0.8, 0.02, 0.9]} />
-        <meshStandardMaterial color={dark ? "#452a85" : "#e5dff2"} />
+        <meshStandardMaterial color={dark ? "#213d67" : "#dae3f0"} />
       </mesh>
     </group>
   );

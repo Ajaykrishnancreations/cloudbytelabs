@@ -96,7 +96,7 @@ function Link3D({ from, to, color, bend = 0.4 }: { from: [number, number, number
   );
 }
 
-const SF = "#2c00e0";
+const SF = "#003f9c";
 export function SalesforceWorld({ hot }: WorldProps) {
   const records: [number, number, number][] = [
     [-1.3, 0.5, 0.2],
@@ -116,13 +116,13 @@ export function SalesforceWorld({ hot }: WorldProps) {
       {records.map((p, i) => (
         <group key={i}>
           <Panel position={p} rotation={[0, -p[0] * 0.35, 0]} size={[0.95, 0.6]} accent={i % 2 ? "#ffb627" : SF} />
-          <Link3D from={[0, 0, 0]} to={p} color={i % 2 ? "#ffc247" : "#c3b2ff"} bend={0.2} />
+          <Link3D from={[0, 0, 0]} to={p} color={i % 2 ? "#ffc247" : "#94bfff"} bend={0.2} />
         </group>
       ))}
       {/* Automation flow ring */}
       <mesh rotation={[Math.PI / 2.4, 0, 0]}>
         <torusGeometry args={[1.9, 0.015, 8, 120]} />
-        <meshBasicMaterial color="#c3b2ff" transparent opacity={0.6} />
+        <meshBasicMaterial color="#94bfff" transparent opacity={0.6} />
       </mesh>
     </HoverGroup>
   );
@@ -134,7 +134,7 @@ export function MernWorld({ hot }: WorldProps) {
     <HoverGroup hot={hot} spin={0.2}>
       {/* Frontend: a browser window */}
       <group position={[-1.2, 0.55, 0]} rotation={[0, 0.35, 0]}>
-        <Panel position={[0, 0, 0]} size={[1.4, 0.95]} accent="#7d61fb" lines={4} />
+        <Panel position={[0, 0, 0]} size={[1.4, 0.95]} accent="#1d75f9" lines={4} />
         {[0, 1, 2].map((i) => (
           <mesh key={i} position={[-0.6 + i * 0.09, 0.4, 0.04]}>
             <circleGeometry args={[0.025, 12]} />
@@ -145,7 +145,7 @@ export function MernWorld({ hot }: WorldProps) {
       {/* Backend: API cube */}
       <group position={[1.2, 0.5, 0]}>
         <RoundedBox args={[0.75, 0.75, 0.75]} radius={0.12} smoothness={4}>
-          <meshPhysicalMaterial color="#271f3d" metalness={0.5} roughness={0.25} clearcoat={1} emissive={MERN} emissiveIntensity={hot ? 0.3 : 0.08} />
+          <meshPhysicalMaterial color="#1a2434" metalness={0.5} roughness={0.25} clearcoat={1} emissive={MERN} emissiveIntensity={hot ? 0.3 : 0.08} />
         </RoundedBox>
         <mesh position={[0, 0, 0.39]}>
           <ringGeometry args={[0.14, 0.2, 6]} />
@@ -161,29 +161,29 @@ export function MernWorld({ hot }: WorldProps) {
           </mesh>
         ))}
       </group>
-      <Link3D from={[-0.6, 0.3, 0.1]} to={[0.85, 0.45, 0.1]} color="#7d61fb" bend={0.45} />
+      <Link3D from={[-0.6, 0.3, 0.1]} to={[0.85, 0.45, 0.1]} color="#1d75f9" bend={0.45} />
       <Link3D from={[1.15, 0.1, 0.1]} to={[0.35, -0.5, 0.1]} color={MERN} bend={-0.2} />
     </HoverGroup>
   );
 }
 
-const UX = "#a259ff";
+const UX = "#257cff";
 export function UiuxWorld({ hot }: WorldProps) {
   return (
     <HoverGroup hot={hot} spin={0.18}>
       {/* Phone */}
       <group position={[0, 0, 0.3]}>
         <RoundedBox args={[0.95, 1.85, 0.08]} radius={0.12} smoothness={4}>
-          <meshPhysicalMaterial color="#1c142e" metalness={0.6} roughness={0.2} clearcoat={1} />
+          <meshPhysicalMaterial color="#101926" metalness={0.6} roughness={0.2} clearcoat={1} />
         </RoundedBox>
         <mesh position={[0, 0, 0.045]}>
           <planeGeometry args={[0.82, 1.68]} />
-          <meshBasicMaterial color="#f4f1ff" />
+          <meshBasicMaterial color="#ecf3ff" />
         </mesh>
         {[0, 1, 2, 3].map((i) => (
           <mesh key={i} position={[0, 0.55 - i * 0.36, 0.05]}>
             <planeGeometry args={[0.68, i === 0 ? 0.3 : 0.22]} />
-            <meshBasicMaterial color={i === 0 ? UX : i % 2 ? "#d9cffc" : "#ffd7a3"} />
+            <meshBasicMaterial color={i === 0 ? UX : i % 2 ? "#bed7fb" : "#ffd7a3"} />
           </mesh>
         ))}
       </group>
@@ -221,20 +221,20 @@ export function PythonWorld({ hot }: WorldProps) {
         <mesh key={i} position={p}>
           <icosahedronGeometry args={[i === 0 ? 0.42 : 0.2, i === 0 ? 1 : 0]} />
           <meshPhysicalMaterial
-            color={i === 0 ? "#5337ab" : i % 2 ? PY : "#5337ab"}
+            color={i === 0 ? "#2a4e83" : i % 2 ? PY : "#2a4e83"}
             roughness={0.2}
             clearcoat={1}
-            emissive={i === 0 ? "#5337ab" : PY}
+            emissive={i === 0 ? "#2a4e83" : PY}
             emissiveIntensity={hot ? 0.4 : 0.1}
           />
         </mesh>
       ))}
       {nodes.slice(1).map((p, i) => (
-        <Link3D key={i} from={[0, 0, 0]} to={p} color={i % 2 ? "#c3b2ff" : "#ffd36b"} bend={0.15} />
+        <Link3D key={i} from={[0, 0, 0]} to={p} color={i % 2 ? "#94bfff" : "#ffd36b"} bend={0.15} />
       ))}
       {/* Code panels */}
-      <Panel position={[-1.5, -0.05, -0.5]} rotation={[0, 0.6, 0]} size={[0.8, 0.55]} color="#21163a" accent={PY} />
-      <Panel position={[1.55, 0.05, -0.5]} rotation={[0, -0.6, 0]} size={[0.8, 0.55]} color="#21163a" accent="#c3b2ff" />
+      <Panel position={[-1.5, -0.05, -0.5]} rotation={[0, 0.6, 0]} size={[0.8, 0.55]} color="#121d2e" accent={PY} />
+      <Panel position={[1.55, 0.05, -0.5]} rotation={[0, -0.6, 0]} size={[0.8, 0.55]} color="#121d2e" accent="#94bfff" />
     </HoverGroup>
   );
 }

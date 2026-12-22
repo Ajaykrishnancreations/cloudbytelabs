@@ -69,7 +69,7 @@ export function CloudRing({ lite = false }: { lite?: boolean }) {
   return (
     <mesh geometry={geometry}>
       <meshPhysicalMaterial
-        color="#6c2fff"
+        color="#0059de"
         metalness={0.25}
         roughness={0.12}
         clearcoat={1}
@@ -144,8 +144,8 @@ export function LogoMark({
       {rays.map((g, i) => (
         <mesh key={i} geometry={g}>
           <meshStandardMaterial
-            color={i % 2 ? "#eee8ff" : "#9d7cff"}
-            emissive="#703eff"
+            color={i % 2 ? "#e0ecff" : "#4891ff"}
+            emissive="#005eec"
             emissiveIntensity={0.9}
             metalness={0.2}
             roughness={0.25}
@@ -161,18 +161,18 @@ export function LogoMark({
         {/* Star-shaped flare: two crossed thin beams plus a soft halo. */}
         <mesh scale={[0.05, 1.1, 1]}>
           <planeGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#dccfff" transparent opacity={0.85} toneMapped={false} depthWrite={false} />
+          <meshBasicMaterial color="#bed8ff" transparent opacity={0.85} toneMapped={false} depthWrite={false} />
         </mesh>
         <mesh scale={[0.7, 0.035, 1]}>
           <planeGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#dccfff" transparent opacity={0.7} toneMapped={false} depthWrite={false} />
+          <meshBasicMaterial color="#bed8ff" transparent opacity={0.7} toneMapped={false} depthWrite={false} />
         </mesh>
         <mesh>
           <circleGeometry args={[0.26, 32]} />
-          <meshBasicMaterial color="#703eff" transparent opacity={0.14} toneMapped={false} depthWrite={false} />
+          <meshBasicMaterial color="#005eec" transparent opacity={0.14} toneMapped={false} depthWrite={false} />
         </mesh>
-        <pointLight color="#ac8fff" intensity={6} distance={4} />
-        <Particles count={lite ? 10 : 18} scale={0.9} size={4} speed={0.6} color="#9b7cff" />
+        <pointLight color="#63a2ff" intensity={6} distance={4} />
+        <Particles count={lite ? 10 : 18} scale={0.9} size={4} speed={0.6} color="#4790ff" />
       </group>
     </group>
   );

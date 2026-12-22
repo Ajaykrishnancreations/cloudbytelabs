@@ -20,7 +20,7 @@ export default function ThemeToggle() {
     document.documentElement.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#110e26" : "#ffffff");
+      ?.setAttribute("content", theme === "dark" ? "#0a121c" : "#ffffff");
     try {
       localStorage.setItem("cloudbyte-theme", theme);
     } catch {}

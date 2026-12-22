@@ -18,7 +18,7 @@
 .scene-fallback img {
   width: min(320px, 60%);
   height: auto;
-  filter: drop-shadow(0 0 50px #6c2fff66);
+  filter: drop-shadow(0 0 50px #0059de66);
 }
 
 /* Hero */
@@ -29,15 +29,15 @@
   min-height: calc(100svh - 83px);
   color: #fff;
   background:
-    radial-gradient(ellipse 60% 70% at 72% 45%, #3c1a8a88, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 90% 90%, #4527b833, transparent 70%),
-    linear-gradient(160deg, #040b1c, #12062e 55%, #18083d);
+    radial-gradient(ellipse 60% 70% at 72% 45%, #13346588, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, #1c458333, transparent 70%),
+    linear-gradient(160deg, #040b1c, #040f1f 55%, #05142a);
 }
 :root[data-theme] .hero.hero-cinematic:before {
   z-index: 1;
   background-image:
-    linear-gradient(#a37fff0a 1px, transparent 1px),
-    linear-gradient(90deg, #a37fff0a 1px, transparent 1px);
+    linear-gradient(#4e95ff0a 1px, transparent 1px),
+    linear-gradient(90deg, #4e95ff0a 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 75%);
 }
@@ -67,7 +67,7 @@
 :root[data-theme] .hero-cinematic .hero-eyebrow,
 :root[data-theme] .hero-cinematic .hero-description,
 :root[data-theme] .hero-cinematic .hero-points {
-  color: #c6b9e6;
+  color: #acc1e1;
 }
 .hero-cinematic .hero-title {
   font-size: clamp(44px, 6.6vw, 96px);
@@ -95,7 +95,7 @@
   transform-origin: 0 100%;
 }
 :root[data-theme] .hero-cinematic .split-line.accent .split-word {
-  background: linear-gradient(100deg, #c3b2ff, #7b5cff 40%, #ffc247 55%, #7b5cff 70%, #c3b2ff);
+  background: linear-gradient(100deg, #94bfff, #1271ff 40%, #ffc247 55%, #1271ff 70%, #94bfff);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -114,7 +114,7 @@
   backdrop-filter: blur(8px);
 }
 .hero-cinematic .button:not(.secondary) {
-  box-shadow: 0 10px 30px #5a3fe066;
+  box-shadow: 0 10px 30px #1d5bb766;
 }
 .scroll-cue {
   position: absolute;
@@ -128,13 +128,13 @@
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #a18fcc;
+  color: #7e9ac4;
 }
 .scroll-cue span {
   position: relative;
   width: 22px;
   height: 36px;
-  border: 1.5px solid #a18fcc88;
+  border: 1.5px solid #7e9ac488;
   border-radius: 12px;
 }
 .scroll-cue span:after {
@@ -146,7 +146,7 @@
   height: 7px;
   margin-left: -1.5px;
   border-radius: 2px;
-  background: #c3b2ff;
+  background: #94bfff;
   animation: cue 1.8s ease-in-out infinite;
 }
 @keyframes cue {
@@ -163,10 +163,10 @@
 }
 :root[data-theme] .hero-cinematic .hero-bottom > span,
 :root[data-theme] .hero-cinematic .hero-bottom > span strong {
-  color: #a18fcc;
+  color: #7e9ac4;
 }
 :root[data-theme] .hero-cinematic .sf-technology-strip > div {
-  color: #d3c7f0;
+  color: #bacfed;
 }
 
 /* Brand loader */
@@ -178,7 +178,7 @@
   place-content: center;
   justify-items: center;
   gap: 16px;
-  background: radial-gradient(circle at 50% 45%, #290f66, #040b1c 65%);
+  background: radial-gradient(circle at 50% 45%, #0b2349, #040b1c 65%);
   color: #fff;
 }
 .brand-loader-mark {
@@ -187,10 +187,10 @@
   width: 108px;
   height: 108px;
   border-radius: 28px;
-  background: #12062e;
+  background: #040f1f;
   box-shadow:
-    0 0 0 1px #512ca8aa,
-    0 0 80px #6c2fff55;
+    0 0 0 1px #21477faa,
+    0 0 80px #0059de55;
 }
 .brand-loader-mark img {
   width: 82px;
@@ -203,7 +203,7 @@
   font-weight: 800;
 }
 .brand-loader p span {
-  background: linear-gradient(100deg, #d08cff, #7b5cff);
+  background: linear-gradient(100deg, #71aaff, #1271ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -212,7 +212,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.5em;
-  color: #a18fcc;
+  color: #7e9ac4;
 }
 .brand-loader-bar {
   width: 140px;
@@ -225,7 +225,7 @@
   display: block;
   height: 100%;
   transform-origin: left;
-  background: linear-gradient(90deg, #7b5cff, #ffc247);
+  background: linear-gradient(90deg, #1271ff, #ffc247);
   transition: transform 0.25s ease;
 }
 
@@ -330,7 +330,7 @@
   min-height: 32px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line, #dfd7f2);
+  border: 1px solid var(--line, #cfdcef);
   background: transparent;
   color: inherit;
   font-size: 13px;
@@ -342,8 +342,8 @@
   opacity: 1;
 }
 .hero-courses button.is-active {
-  background: #5a3fe0;
-  border-color: #5a3fe0;
+  background: #1d5bb7;
+  border-color: #1d5bb7;
   color: #fff;
   opacity: 1;
 }

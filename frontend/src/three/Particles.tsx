@@ -29,8 +29,8 @@ export function useDarkTheme() {
 const lightColor: Record<string, string> = {
   "#ffc247": "#c98612",
   "#ffd36b": "#c98612",
-  "#9b7cff": "#632fe0",
-  "#a98bff": "#5b46c9",
+  "#4790ff": "#1a56b0",
+  "#5e9eff": "#2f5ca0",
 };
 
 let dotTexture: THREE.Texture | null = null;

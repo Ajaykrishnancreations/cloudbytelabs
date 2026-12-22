@@ -38,9 +38,9 @@ export function Grounds({
     }
     return out;
   }, [blocked, lite]);
-  const ground = dark ? "#180a38" : "#f1eef9";
-  const road = dark ? "#261255" : "#e3ddf2";
-  const line = dark ? "#7b5cff" : "#ffffff";
+  const ground = dark ? "#071428" : "#ebf0f8";
+  const road = dark ? "#0d213e" : "#d7e1f0";
+  const line = dark ? "#1271ff" : "#ffffff";
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 0]} receiveShadow>
@@ -90,10 +90,10 @@ function Shuttles({ dark }: { dark: boolean }) {
   const refs = useRef<(THREE.Group | null)[]>([]);
   const routes = useMemo(
     () => [
-      { axis: "z" as const, at: 12.5, speed: 2.2, offset: 0, color: "#5a3fe0" },
+      { axis: "z" as const, at: 12.5, speed: 2.2, offset: 0, color: "#1d5bb7" },
       { axis: "z" as const, at: -0.5, speed: -1.8, offset: 9, color: "#ffffff" },
       { axis: "x" as const, at: 1, speed: 2, offset: 4, color: "#ffb020" },
-      { axis: "x" as const, at: -11.5, speed: -2.4, offset: 14, color: "#5a3fe0" },
+      { axis: "x" as const, at: -11.5, speed: -2.4, offset: 14, color: "#1d5bb7" },
     ],
     [],
   );
@@ -123,7 +123,7 @@ function Shuttles({ dark }: { dark: boolean }) {
           </mesh>
           <mesh position={[0, 0.04, 0.42]}>
             <boxGeometry args={[0.42, 0.18, 0.16]} />
-            <meshStandardMaterial color="#b69fff" emissive="#835cff" emissiveIntensity={dark ? 0.8 : 0.2} />
+            <meshStandardMaterial color="#7aafff" emissive="#1673ff" emissiveIntensity={dark ? 0.8 : 0.2} />
           </mesh>
         </group>
       ))}

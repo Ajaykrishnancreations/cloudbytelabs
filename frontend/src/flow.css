@@ -5,7 +5,7 @@
   --flow-line: #d6dbe3;
   --flow-accent: #e8811a;
   --flow-pill: #ffffff;
-  --flow-ink: #221b33;
+  --flow-ink: #171f2c;
   position: relative;
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) 1.4fr;
@@ -18,12 +18,12 @@
   border: 1px solid var(--line);
 }
 :root[data-theme="dark"] .flow {
-  --flow-bg: #140830;
-  --flow-dot: #311d60;
-  --flow-line: #3a246f;
+  --flow-bg: #061121;
+  --flow-dot: #162b4a;
+  --flow-line: #1c3356;
   --flow-accent: #ffb020;
-  --flow-pill: #200f48;
-  --flow-ink: #eee8fb;
+  --flow-pill: #0b1b34;
+  --flow-ink: #e2ecfa;
 }
 .flow-panel {
   position: sticky;
@@ -34,7 +34,7 @@
   padding: 26px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--flow-pill) 85%, transparent);
-  box-shadow: 0 1px 0 var(--flow-line), 0 20px 50px #22104a14;
+  box-shadow: 0 1px 0 var(--flow-line), 0 20px 50px #0c1d3614;
   backdrop-filter: blur(8px);
 }
 .flow-eyebrow,
@@ -150,7 +150,7 @@
   white-space: nowrap;
   color: var(--flow-ink);
   background: var(--flow-pill);
-  box-shadow: 0 6px 18px #22104a10;
+  box-shadow: 0 6px 18px #0c1d3610;
   cursor: pointer;
   transition:
     border-color 0.35s,
@@ -255,10 +255,10 @@
 
 /* Brand-blue progress; gold reserved for the two milestone stars, no orange glow */
 .flow {
-  --flow-accent: #5a3fe0;
+  --flow-accent: #1d5bb7;
 }
 :root[data-theme="dark"] .flow {
-  --flow-accent: #8a5cff;
+  --flow-accent: #1a76ff;
 }
 .flow-progress {
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--flow-accent) 35%, transparent));
@@ -298,7 +298,7 @@
     background: #ffffff;
   }
   :root[data-theme="dark"] .flow .flow-panel {
-    background: #190b3a;
+    background: #081529;
   }
 }
 :root[data-theme="light"] .flow-tag {

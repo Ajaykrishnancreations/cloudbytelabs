@@ -86,20 +86,20 @@
 }
 .road-asphalt {
   fill: none;
-  stroke: #423566;
+  stroke: #2d3e57;
   stroke-width: 36;
   stroke-linecap: round;
 }
 .road-dashes {
   fill: none;
-  stroke: #efe8ff;
+  stroke: #e0ecff;
   stroke-width: 2;
   stroke-dasharray: 10 10;
   stroke-linecap: round;
 }
 .road-travelled {
   fill: none;
-  stroke: #7c51ff;
+  stroke: #0569ff;
   stroke-width: 5;
   stroke-linecap: round;
 }
@@ -115,17 +115,17 @@
   font-size: 17px;
 }
 .road-node.current circle {
-  fill: #5a3fe0;
-  stroke: #bba1ff;
+  fill: #1d5bb7;
+  stroke: #7eb1ff;
   stroke-width: 6;
-  filter: drop-shadow(0 0 12px #7439ff70);
+  filter: drop-shadow(0 0 12px #005eea70);
 }
 .road-node.current > text:first-of-type {
   fill: white;
 }
 .road-node.passed circle {
   fill: var(--surface-accent);
-  stroke: #7c51ff;
+  stroke: #0569ff;
 }
 .road-node text.road-node-label {
   font-size: 12px;
@@ -474,12 +474,12 @@
 }
 .sf-bars > span {
   flex: 1;
-  background: #7c52ed;
+  background: #186be7;
   border-radius: 3px 3px 0 0;
   opacity: 0.85;
 }
 .sf-bars > span:nth-child(3n) {
-  background: #a589f2;
+  background: #649bee;
 }
 .sf-chart-days {
   display: flex;
@@ -921,7 +921,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, #12062e33, transparent 70%);
+  background: radial-gradient(circle at 50% 45%, #040f1f33, transparent 70%);
   animation: celebration-fade 2s ease-out forwards;
 }
 .celebration-confetti {
@@ -942,7 +942,7 @@
   color: var(--ink);
   background: var(--surface-raised);
   box-shadow:
-    0 30px 80px #12062e55,
+    0 30px 80px #040f1f55,
     inset 0 0 0 1px var(--line);
 }
 .celebration-card svg {
@@ -953,7 +953,7 @@
   font-family: Manrope, sans-serif;
   font-size: 28px;
   letter-spacing: -0.8px;
-  background: linear-gradient(100deg, #5e1ff0, #e09a12);
+  background: linear-gradient(100deg, #0c52ba, #e09a12);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

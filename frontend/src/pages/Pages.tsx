@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import CoursesCampus from "../three/campus/CoursesCampus";
 import BookShelf from "../components/BookShelf";
 import CourseRoadmap from "../components/CourseRoadmap";
-import { World3D } from "../three/Scenes";
 import { roadmapSteps } from "../data/roadmaps";
 import {
   Plus,
@@ -109,7 +108,6 @@ function Course({ slug }: { slug: string }) {
   return (
     <>
       <section className="page-hero course-hero">
-        <World3D slug={c.slug} className="course-world" />
         <div className="container">
           <div className="breadcrumbs">
             <Link to="/">{t("home")}</Link>
