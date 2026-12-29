@@ -49,20 +49,27 @@ const mostSpecific = (found: Entry[]) => found.find((e) => !isService(e, "")) ??
 /** Entries that share their name with one of our services. */
 const isService = (e: Entry, typed: string) => /^(Salesforce|ServiceNow|ServiceMax|ERP|CRM and ERP advisory|Full stack|Quality engineering|IT staffing|Corporate training|MERN|Python|UI\/UX)$/.test(e.name) && !/^(crm)$/.test(typed);
 
+/** The first two sentences; the rest waits for "tell me more". */
+const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-Z"])/);
+const brief = (text: string) => sentences(text).slice(0, 2).join(" ");
+export function restOf(name: string) {
+  const e = entries.find((x) => x.name === name);
+  return e ? sentences(e.about).slice(2).join(" ") : "";
+}
 function result(found: Entry[], exact: boolean) {
   const first = found[0];
   if (found.length > 1)
-    return { id: found.map((e) => e.name).join("+"), topic: first.topic, exact, reply: `They're easy to mix up. ${found.map((e) => e.about).join("\n\n")}\n\nWhich one matters more for you?` };
+    return { id: found.map((e) => e.name).join("+"), topic: first.topic, exact, reply: `They're easy to mix up. ${found.map((e) => brief(e.about)).join("\n\n")}\n\nWhich one matters more for you?` };
   const t = readTopic(first.topic);
   const link =
     first.name === "CRM"
-      ? `${crmPrice} Shall I tell you how to get started?`
+      ? `${crmPrice} What kind of business do you have?`
       : !t
         ? "Anything else you'd like me to explain?"
         : t.kind === "course"
-          ? `You can learn this with us in the ${topicName(t)}. Shall I tell you more about it?`
+          ? `We teach this in the ${topicName(t)}. Want to know more?`
           : t.kind === "hire"
             ? "We can help you find one. Are you hiring, or just curious?"
-            : `This is part of our ${topicName(t)} work. Is it something you need help with, or just curious?`;
-  return { id: first.name, topic: first.topic, exact, reply: `${first.about}\n\n${link}` };
+            : `We work with this. Do you need help with it, or are you just curious?`;
+  return { id: first.name, topic: first.topic, exact, reply: `${brief(first.about)}\n\n${link}` };
 }

@@ -18,31 +18,26 @@ const about = (t?: Topic) => (t ? ` for ${topicName(t)}` : "");
 export function describe(t: Topic): string[] {
   if (t.kind === "service") {
     const s = service(t.slug);
-    const items = s.slug === "it-staffing" ? hire.map((h) => h.title) : "offers" in s && s.offers ? s.offers.map((o) => o.title) : s.tags;
-    const opener = [
-      `Yes, ${s.title} is something we do.`,
-      `Good choice. Here's the short version of our ${s.title} work.`,
-      `Happy to help with ${s.title}.`,
-    ];
+    const opener = [`Yes, we do ${s.title}.`, `Yes, that's one of our main services.`, `Sure, we can help with ${s.title}.`];
     const ask: Record<string, string> = {
       "it-staffing": "Which role are you trying to fill?",
       "corporate-training": "What would you like your team to learn?",
       "crm-erp-advisory": "Are you choosing a new system, or replacing one you already have?",
     };
     if (s.slug === "crm-erp-advisory")
-      return opener.map((o) => `${o} ${s.tagline}\n\n${crmPrice} And if you're still comparing systems, or need an ERP, we can help you choose the right one.\n\n${ask[s.slug]}`);
+      return opener.map((o) => `${o} ${s.tagline}\n\n${crmPrice}\n\n${ask[s.slug]}`);
     const question = ask[s.slug] ?? "Is this a new project, or something you already have running?";
-    return opener.map((o) => `${o} ${s.tagline}\n\n${bullets(items)}\n\n${question}`);
+    return opener.map((o) => `${o} ${s.tagline}\n\n${question}`);
   }
   if (t.kind === "course") {
     const c = course(t.slug);
     return ["Nice pick.", "Good one to learn.", "Sure, let me tell you about it."].map(
-      (o) => `${o} ${c.description}\n\nYou'll work with ${list(c.technologies)}, across ${c.modules.length} modules, and finish with a project: ${c.project.title}.\n\nAre you starting fresh, or do you know some of it already?`,
+      (o) => `${o} ${c.description}\n\nAre you starting fresh, or do you know some of it already?`,
     );
   }
   const h = role(t.slug);
   return ["Yes, we can help you find them.", "Sure, that's one of our main roles."].map(
-    (o) => `${o} ${h.intro}\n\n${bullets(h.roles.map((r) => `${r.title}: ${r.text}`))}\n\nHow many people do you need, and roughly when?`,
+    (o) => `${o} We have ${list(h.roles.map((r) => r.title.toLowerCase()))}, on contract, permanent or as a team.\n\nHow many people do you need?`,
   );
 }
 /** "Tell me more" about the same thing. */
@@ -51,7 +46,7 @@ export function more(t: Topic): string[] {
     const s = service(t.slug);
     if ("offers" in s && s.offers) return [`Of course. In a bit more detail:\n\n${bullets(s.offers.map((o) => `${o.title}: ${o.text}`))}\n\nDoes any of that sound like what you need?`];
     if (s.slug === "it-staffing") return [`Of course. You can bring people in three ways:\n\n${bullets(["Contract: they join your team for a set period", "Permanent hire: we shortlist, you hire them onto your payroll", "Dedicated team: a small team run by a CloudLight delivery lead"])}\n\nWhich of those sounds closest?`];
-    return [`Of course. For ${s.title} we'd normally work like this:\n\n${agency.approach.map((a, i) => `${i + 1}. ${a.title}: ${a.text}`).join("\n")}\n\nWant to tell me a little about your situation?`];
+    return [`Of course. It covers ${list(s.tags)}. We listen first, agree the plan and cost, then build in two-week steps so you see progress all the way.\n\nWhat's your situation today?`];
   }
   if (t.kind === "course") {
     const c = course(t.slug);
@@ -117,6 +112,13 @@ export const siteIntents: Intent[] = [
     withTopic: true,
   },
   {
+    id: "course-fees",
+    match: whole("(course|courses|class|classes|training) (fees?|costs?|prices?|charges?|payment)|(fees?|costs?|prices?|charges?|how much)( is| are| for| of| does)*( the| a| your| each)? ?(course|courses|class|classes)( cost)?"),
+    say: (t) => [`The fee for ${isCourse(t) ? `the ${topicName(t!)}` : "our courses"} isn't on the website yet, so I don't want to guess and give you a wrong number. Email ${EMAIL} and the team will send you the current fee and payment options.`],
+    chips: ["Class timings", "Can beginners join?", "Contact the team"],
+    withTopic: true,
+  },
+  {
     id: "price",
     match: whole("prices?|pricing|costs?|costing|fees?|charges?|how much( price)?( is it| does it cost| do you charge)?|budget|quotes?|quotation|estimates?|rates?|rate card|(monthly|yearly|annual)( basis| plan| payment)?|subscriptions?|plans?|499|expensive|cheap|cheaper|affordable|discounts?|payments?|pay|emi|installments?|money|free of cost|is it free"),
     say: (t) =>
@@ -137,12 +139,10 @@ export const siteIntents: Intent[] = [
     withTopic: true,
   },
   {
-    id: "crm-more",
-    match: whole("(does |do |is |can |will |what |which )?(your |the |our )?crm( .*)? (features?|functions?|whatsapp|mobile|app|email|sms|reports?|invoice|invoicing|users?|trial|free|include|included|support|integrate|integration|customi[sz]e\\w*)( .*)?|(features?|free trial|trial|benefits) (of|in|for) (your |the )?crm|crm (features?|trial|demo)|(your|the) crm|demo of (your |the )?crm|crm available|(which|what) crm( .*)?"),
-    say: [
-      `${crmPrice} I don't have the full feature list here, and I'd rather not guess. Email ${EMAIL} with the two or three things you need most, and the team will tell you what it covers and how you can see it.`,
-    ],
-    chips: ["What does it cost?", "How do we start?", "Contact the team"],
+    id: "one-person",
+    match: whole("(only |just )?(one|single|1) (developer|person|engineer|consultant|tester|specialist|resource)( only)?|individual (developer|person|specialist)s?|remote(ly)?( .*)?|work from (home|anywhere)|time ?zone|overlap"),
+    say: ["Yes, even one person is fine. They work with your team and your tools, and we agree the working hours with you before they start.\n\nWhich skill do you need?"],
+    chips: ["How do you screen people?", "How fast can I see profiles?", "What does it cost?"],
     withTopic: true,
   },
   {
@@ -343,7 +343,7 @@ export const siteIntents: Intent[] = [
   },
   {
     id: "contact",
-    match: whole("contact( .*)?|(your |the |official )?(email|mail)( id| address)?|e mail|get in touch|reach (you|out|the team|someone)|how (can|do) i (contact|reach|talk to|email|call|message) .*|(talk|speak|connect|chat) (to|with) (a |an |the |your |some )?(human|person|someone|team|agent|representative|real person|manager|support|executive|sales|expert|people|staff)( .*)?|(real|actual) (human|person)|customer (care|support|service)|call me( back)?|call back|callback|support team|sales team|manager|owner|ceo|founder|boss"),
+    match: whole("contact( .*)?|(your |the |official )?(email|mail)( id| address)?|e mail|get in touch|reach (you|out|the team|someone)|how (can|do) i (contact|reach|talk to|email|call|message) .*|(talk|speak|connect|chat) (to|with) (a |an |the |your |some )?(human|person|someone|team|agent|representative|real person|manager|support|executive|sales|expert|people|staff)( .*)?|(real|actual) (human|person)|customer (care|support|service)|call me( back)?|call back|callback|support team|your sales team|manager|owner|ceo|founder|boss"),
     say: [
       `Sure. The best way is to email ${EMAIL}. A real person reads every message, and usually replies within one working day. You can also use the form on our Contact page.`,
       `Of course. Write to ${EMAIL} and tell them in a line or two what you need. Someone from the team will get back to you, usually within one working day.`,

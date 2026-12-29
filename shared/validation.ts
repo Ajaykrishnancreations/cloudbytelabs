@@ -39,3 +39,17 @@ export const leadSchema = z
       ctx.addIssue({ code: "custom", path: ["message"], message: "Please type your question." });
   });
 export type Lead = z.infer<typeof leadSchema>;
+
+/** A website chat. Sent again as it grows, always under the same id. */
+export const chatLogSchema = z.object({
+  id: z.uuid(),
+  startedAt: z.iso.datetime(),
+  name: z.string().trim().max(60).default(""),
+  phone: z.string().trim().max(25).default(""),
+  email: z.union([z.literal(""), z.email().max(254)]).default(""),
+  topic: z.string().max(60).default(""),
+  page: z.string().max(200).default(""),
+  language: z.string().max(5).default("en"),
+  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4000) })).min(1).max(80),
+});
+export type ChatLog = z.infer<typeof chatLogSchema>;

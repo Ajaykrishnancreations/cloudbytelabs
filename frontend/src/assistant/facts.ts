@@ -7,8 +7,7 @@ import agency from "../../../shared/agency.json";
 import crm from "../../../shared/crm.json";
 
 export { courses, services, hire, agency, crm };
-/** The price is what the owner confirmed; the plan details are not published yet. */
-export const crmPrice = `We offer ${crm.name} as a ${crm.per}ly subscription, starting from ${crm.from} per ${crm.per}.`;
+export const crmPrice = `Our own ${crm.name} is a subscription, from ${crm.from} per person per month.`;
 export const EMAIL = "info@cloudlightsolutions.com";
 export type Topic = { kind: "service" | "course" | "hire"; slug: string };
 export const topicKey = (t: Topic) => `${t.kind}:${t.slug}`;
@@ -33,11 +32,11 @@ export const bullets = (items: string[]) => items.map((x) => `• ${x}`).join("\
 const learning = /\b(courses?|learn|learning|learner|study|studying|syllabus|curriculum|modules?|class|classes|bootcamp|teach me|become|students?|trainer|tutorial|academy)\b/;
 const hiring = /\b(hire|hiring|recruit|recruiting|recruitment|staffing|contractors?|freelancers?|resources?|staff|talent|manpower|augmentation)\b/;
 const people = /\b(developers?|engineers?|consultants?|admins?|administrators?|architects?|testers?|specialists?|programmers?|experts?)\b/;
-const wanting = /\b(need|want|looking for|find|get|provide|have|supply|require|give)\b/;
+const wanting = /\b(needs?|wants?|looking for|find|get|provide|have|supply|require|give)\b/;
 
 /** Names, most specific first. */
 const names: [string, RegExp][] = [
-  ["corporate-training", /\b(corporate training|(team|staff|employees?|company|corporate|workforce) (training|workshops?|bootcamps?)|train (my|our|the) (team|staff|employees|people|company)|training for (my|our) (team|staff|employees|company)|workshops?)\b/],
+  ["corporate-training", /\b(corporate training|(team|staff|employees?|company|corporate|workforce) (training|workshops?|bootcamps?)|train (my |our |the |your )?(own )?(team|staff|employees|people|company|workers|freshers)|training for (my|our) (team|staff|employees|company)|workshops?)\b/],
   ["corporate-training", /\b(sap|mulesoft) (training|course|class|classes)\b/],
   ["servicenow", /\b(servicenow|itsm|itom|cmdb|hrsd|csm)\b/],
   ["servicemax", /\b(servicemax|field service|asset 360|work orders?|dispatch|technicians?)\b/],

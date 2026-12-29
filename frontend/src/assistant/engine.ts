@@ -1,13 +1,33 @@
+import { crmAnswer, crmNext, crmRules, withDashboard, type CrmReply, type Link, type Picture } from "./crm";
 import { courses, EMAIL, findTopic, readTopic, services, topicKey, topicName, type Topic } from "./facts";
-import { explain, knownNames } from "./knowledge";
-import { copy, localChips, localTopic, nativeCourse, nativeKey, scriptOf, translatedKey, type Lang } from "./local";
+import { customise, customWords, forTheirWork, peopleWords } from "./people";
+import { explain, knownNames, restOf } from "./knowledge";
+import { inTheirWords, isLang, nativeName, otherLanguages, packs, pressed, fromRoman, scriptOf, toEnglish, wantsLanguage, type Lang } from "./local";
 import { describe, MAIN, more, siteIntents, topicChips, type Intent } from "./site";
 import { chatter, manners, type Talk } from "./talk";
 import { makeUnderstand } from "./understand";
 
-export type Context = { topic?: string; misses: number; extras: number };
-export type Ask = { message: string; language: string; history: { role: string; content: string }[]; context?: Partial<Context> };
-export type Answer = { reply: string; suggestions: string[]; context: Context; intent: string; mode: "guide" };
+export type { Link, Picture };
+export type Context = {
+  topic?: string;
+  last?: string;
+  misses: number;
+  extras: number;
+  /** Visitor messages so far, and how asking for their contact details has gone. */
+  turns?: number;
+  name?: string;
+  asked?: number;
+  askedAt?: number;
+  contact?: "given" | "declined";
+  /** The language they chose in the chat, by asking for it or by writing in it. */
+  lang?: Lang | "en";
+  /** Our last reply in English, which the engine reasons with. */
+  heard?: string;
+};
+/** What a reply is about, for saying it in another language. */
+export type Note = { more?: boolean; rest?: boolean; question?: boolean; greeted?: boolean; aside?: boolean; plans?: boolean; people?: number; sum?: string; who?: string; about?: string };
+export type Ask = { message: string; language: string; history: { role: string; content: string }[]; context?: Partial<Context>; /** Nothing in the message could be read. */ unread?: boolean };
+export type Answer = { reply: string; images?: Picture[]; link?: Link; suggestions: string[]; context: Context; intent: string; mode: "guide"; contact?: { phone?: string; email?: string }; note?: Note };
 
 /** Words worth correcting a typo into: our own names plus every plain word in the patterns. */
 const vocabulary = new Set<string>();
@@ -17,7 +37,9 @@ const learnWords = (text: string) => {
 };
 for (const s of services) learnWords(`${s.title} ${s.tags.join(" ")}`);
 for (const c of courses) learnWords(`${c.title} ${c.technologies.join(" ")}`);
-learnWords("salesforce servicenow servicemax mulesoft agentforce staffing developer developers engineer engineers consultant consultants administrator architect tester hiring recruit recruitment website application implementation integration support maintenance company cloudlight angular javascript typescript selenium playwright");
+learnWords("salesforce servicenow servicemax mulesoft agentforce staffing developer developers engineer engineers consultant consultants administrator architect tester hiring recruit recruitment website application implementation integration support maintenance company cloudlight angular javascript typescript selenium playwright cogniz quotation quotations quote invoice invoices invoicing billing sample customised customized customisation");
+learnWords(peopleWords);
+for (const r of crmRules) for (const re of [r.match, r.within]) if (re) learnWords(re.source.replace(/\\[bwd]/g, " "));
 for (const n of knownNames) learnWords(n);
 for (const i of [...siteIntents, ...manners, ...chatter]) learnWords(i.match.source.replace(/\\[bwd]/g, " "));
 export const understand = makeUnderstand(vocabulary);
@@ -70,7 +92,80 @@ function sum(raw: string) {
   return value === undefined ? "Dividing by zero? Even robots aren't allowed to do that!" : `That's ${Number(value.toFixed(4))}. Sums I can do! Anything else?`;
 }
 
+const emailIn = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+/** A phone number typed any usual way: 98765 43210, +91-98765-43210. */
+function phoneIn(text: string) {
+  for (const m of text.match(/\+?\d[\d ()-]{7,20}\d/g) ?? []) {
+    const digits = m.replace(/\D/g, "");
+    if (digits.length >= 10 && digits.length <= 15) return m.trim();
+  }
+}
+const askFor = [
+  "By the way, could you share your phone number or email? Our team can then get back to you properly.",
+  "If you'd like our team to follow up, just type your phone number or email here.",
+];
+/** Moments when nobody wants to be asked for a phone number. */
+const badMoment = /^(distress|abuse|sad|angry|criticism|stress|tired|bye|night|wait|contact|phone|location|privacy|paid|language|translate|joke|name|your-name|contact-|maths|emoji)/;
+
+/** One reply, plus the running notes: who they are, and when to ask how to reach them. */
 export function answer(ask: Ask): Answer {
+  const before = ask.context ?? {};
+  const turns = (before.turns ?? 0) + 1;
+  const asking = wantsLanguage(ask.message);
+  const lang: Lang | "en" = (asking !== "ask" ? asking : undefined) ?? scriptOf(ask.message) ?? before.lang ?? (isLang(ask.language) ? ask.language : "en");
+  const a = asking ? language(ask, asking, lang) : lang === "en" ? respond(ask) : translated(ask, lang);
+  // The site's own language needs no note; a language picked in the chat does.
+  const chosen = before.lang ?? (lang === (isLang(ask.language) ? ask.language : "en") ? undefined : lang);
+  const context: Context = { turns, name: before.name, asked: before.asked, askedAt: before.askedAt, contact: before.contact, ...a.context, lang: chosen && lang };
+  const asked = context.asked ?? 0;
+  const business = /^(crm:|service:|hire:|course:|know:|price|start|details|duration|profiles|course-fees|work|customise|fees|handoff)/.test(a.intent);
+  // Early on, after a real question. Once more later, never a third time, and never after a "no".
+  const due = asked === 0 ? (turns >= 2 && business) || turns >= 4 : asked === 1 && business && turns - (context.askedAt ?? 0) >= 6;
+  if (!context.contact && due && !badMoment.test(a.intent)) {
+    // Two questions in one breath is one too many: ours replaces the closing one.
+    const body = a.reply.replace(/(^|\n+|(?<=[.!।]) )[^.!?।\n]*\?$/, "").trim();
+    a.reply = `${body}${body ? "\n\n" : ""}${lang === "en" ? askFor[Math.min(asked, 1)] : packs[lang].say["ask-contact"][0]}`;
+    context.asked = asked + 1;
+    context.askedAt = turns;
+  }
+  return { ...a, context };
+}
+/** Something we haven't just said, if there is a choice. */
+function choose(options: string[], said: string[]) {
+  const fresh = options.filter((o) => !said.some((s) => s.includes(o)));
+  const pool = fresh.length ? fresh : options;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+const spoken = (ask: Ask) => ask.history.filter((m) => m.role === "assistant").map((m) => m.content);
+/** "Can we talk in Tamil?" is answered in Tamil, with the other languages one tap away. */
+function language(ask: Ask, asking: Lang | "en" | "ask", lang: Lang | "en"): Answer {
+  const key = asking === "ask" ? "languages" : "language";
+  const reply =
+    lang !== "en" ? packs[lang].say[key][0]
+    : asking === "ask" ? "I can chat in five languages: English, தமிழ், हिंदी, മലയാളം and ಕನ್ನಡ. Which one is easiest for you?"
+    : "Sure, let's talk in English! What can I help you with?";
+  return { reply, suggestions: otherLanguages(lang), context: { misses: 0, extras: 0, topic: ask.context?.topic, last: ask.context?.last, heard: ask.context?.heard }, intent: "language", mode: "guide" };
+}
+/** Works the answer out in English, then says it in their language. */
+function translated(ask: Ask, lang: Lang): Answer {
+  const said = spoken(ask);
+  const heard = ask.context?.heard;
+  const button = pressed(ask.message, lang);
+  const native = !button && scriptOf(ask.message) !== undefined;
+  const read = native ? toEnglish(ask.message, scriptOf(ask.message)!) : { text: button ?? fromRoman(ask.message, lang), found: 1 };
+  const name = native ? nativeName(ask.message, !read.text && /(What should I call you|And you are)\?/.test(heard ?? "")) : undefined;
+  const english = respond({
+    ...ask,
+    message: name ? "my name is friend" : read.text,
+    language: "en",
+    history: heard ? [{ role: "assistant", content: heard }] : [],
+    unread: !name && !read.text,
+  });
+  if (name) english.context.name = name;
+  const a = inTheirWords(english, lang, (options) => choose(options, said));
+  return { ...a, context: { ...a.context, heard: english.reply } };
+}
+function respond(ask: Ask): Answer {
   const said = ask.history.filter((m) => m.role === "assistant").map((m) => m.content);
   const previous = readTopic(ask.context?.topic);
   const context: Context = { topic: previous && topicKey(previous), misses: ask.context?.misses ?? 0, extras: ask.context?.extras ?? 0 };
@@ -80,44 +175,65 @@ export function answer(ask: Ask): Answer {
     const pool = from.length ? from : options;
     return pool[Math.floor(Math.random() * pool.length)];
   };
+  const note: Note = {};
   const done = (intent: string, reply: string, suggestions: string[] = MAIN, change: Partial<Context> = {}): Answer => ({
     reply,
     suggestions: suggestions.slice(0, 4),
-    context: { ...context, misses: 0, extras: 0, ...change },
+    context: { ...context, misses: 0, extras: 0, last: intent, ...change },
     intent,
     mode: "guide",
+    note,
   });
 
   const raw = ask.message.trim();
-  const script = scriptOf(raw);
-  const lang = script ?? (ask.language === "en" ? undefined : (ask.language as Lang));
   const q = understand(raw);
   if (distress.test(q))
     return done("distress", "I'm really glad you told me. I'm only an automated assistant, so I can't give you the help you deserve, but please don't stay alone with this. If you are in danger right now, call your local emergency number. In India you can call Tele-MANAS on 14416, free, day or night. Elsewhere, findahelpline.com lists people you can talk to. Is there someone near you that you could call right now?", []);
-  if (lang) {
-    const local = localAnswer(raw, script ? q.replace(/[^a-z0-9 ]/g, "").trim() : q, lang, context, done, script !== undefined);
-    if (local) return local;
+  if (ask.unread) return miss();
+
+  // Their phone number or email, wherever it turns up in the message.
+  const askedJustNow = ask.context?.askedAt !== undefined && ask.context.askedAt === ask.context.turns;
+  const email = emailIn.exec(raw)?.[0].replace(/[.,]+$/, "");
+  const phone = phoneIn(raw.replace(emailIn, " "));
+  if ((email || phone) && !(email && email.toLowerCase() === EMAIL)) {
+    const thanks = `Thank you${ask.context?.name ? `, ${ask.context.name}` : ""}! I've passed on ${[phone, email].filter(Boolean).join(" and ")} to our team${previous ? `, with a note about ${previous.slug === "crm-erp-advisory" ? "the CRM" : topicName(previous)}` : ""}.`;
+    const next = ask.context?.name ? "\n\nAnything else you'd like to know?" : "\n\nWhat should I call you?";
+    return { ...done("contact-given", thanks + next, MAIN, { contact: "given" }), contact: { phone, email } };
+  }
+  if (askedJustNow) {
+    if (/^\+?[\d ()-]{4,}$/.test(raw)) return done("contact-check", "That number looks a bit short. Could you check it and send it again?", [], { askedAt: (ask.context?.turns ?? 0) + 1 });
+    if (/^(yes|ok|sure|alright|why not|of course|yes sure|sure yes)$/.test(q)) return done("contact-yes", "Great! Just type your phone number or email here.", [], { askedAt: (ask.context?.turns ?? 0) + 1 });
+    if (/^(no|no thanks?( you)?|not now|later|maybe later|i do not want( .*)?|not interested|skip|no need)$/.test(q)) return done("contact-no", "No problem at all! We can carry on here. What else would you like to know?", MAIN, { contact: "declined" });
+    if (/^why( .*)?$|\bwhy do you (need|want|ask)/.test(q)) return done("contact-why", "Only so our team can reply to you about this. You don't have to share it, and you can keep asking me questions either way.");
   }
 
   const maths = sum(raw);
-  if (maths) return done("maths", maths);
+  if (maths) note.sum = /-?[\d.]+\d|\d/.exec(maths)?.[0];
+  if (maths && note.sum) return done("maths", maths);
+  if (maths) return done("joke", maths);
   if (!q) return done("emoji", /[\u{1F44B}]/u.test(raw) ? "Hello! How are you? How can I help you today?" : /[\u{1F622}\u{1F62D}\u{1F61E}\u{1F614}\u{1F494}]/u.test(raw) ? "Oh no, what happened? I hope your day gets better. Can I help with anything?" : /\p{Extended_Pictographic}/u.test(raw) ? "That made me smile! What can I do for you?" : "I'm here! What would you like to know?");
   if (abuse.test(q)) return done("abuse", pick(["Let's keep it friendly, please. I'm happy to help if there's something you need.", `I'd rather not go there. If something has upset you, tell me what it is, or write to ${EMAIL}.`]), ["Our services", "Contact the team"]);
 
   const name = /\b(?:my\s+na?me?\s*(?:is|s|'s)?|call\s+me|myself)\s+([\p{L}]{2,20})\b/iu.exec(raw)?.[1];
   if (name && !/^(is|a|an|the|not|back|later|when|if|and|or|please)$/i.test(name) && !/^what/i.test(q))
-    return done("name", `Nice to meet you, ${name[0].toUpperCase()}${name.slice(1)}! How can I help you today?`);
+    return done("name", `Nice to meet you, ${name[0].toUpperCase()}${name.slice(1)}! How can I help you today?`, MAIN, { name: `${name[0].toUpperCase()}${name.slice(1)}` });
 
   // We asked for a name last time, and got a word or two back.
   if (/(What should I call you|And you are)\?/.test(said.at(-1) ?? "") && /^(i am |it is |this is )?[\p{L}]{2,20}$/iu.test(raw) && !best(q, [...manners, ...chatter, ...siteIntents]).hit && !findTopic(q)) {
     const given = raw.replace(/^(i am |it is |this is )/i, "");
-    return done("name", `Nice to meet you, ${given[0].toUpperCase()}${given.slice(1)}! How can I help you today?`);
+    return done("name", `Nice to meet you, ${given[0].toUpperCase()}${given.slice(1)}! How can I help you today?`, MAIN, { name: `${given[0].toUpperCase()}${given.slice(1)}` });
   }
 
   // "hi, do you do salesforce?" is a greeting and a question: answer the question.
   const rest = q.replace(openers, "");
   const greeted = rest !== q && /^(hi|hey|hello|good)\b/.test(q);
   const body = rest || q;
+  const last = ask.context?.last ?? "";
+  note.greeted = greeted;
+  const crmTalk = /^(crm:|know:CRM$|work:crm$)/.test(last);
+  if (crmTalk && (moreWords.test(body) || moreWords.test(q))) return showCrm(crmAnswer(crmNext(last), pick, true, last)!);
+  if (last.startsWith("know:") && moreWords.test(q) && restOf(last.slice(5)) && !said.at(-1)?.includes(restOf(last.slice(5))))
+    return (note.rest = true), done("more", restOf(last.slice(5)), previous ? topicChips(previous) : MAIN);
   if (moreWords.test(body) || moreWords.test(q)) {
     const asked = said.at(-1) ?? "";
     if (previous && (!/^(ok|yes|sure)$/.test(q) || asked.trimEnd().endsWith("?")))
@@ -125,9 +241,26 @@ export function answer(ask: Ask): Answer {
   }
 
   const known = explain(body, understand, learned);
+  const defines = known?.exact && known.id !== "CRM";
+  const site = best(body, siteIntents);
+  // Can it be changed to suit me, and is it for someone like me?
+  const topicNow = findTopic(body, /course|class|learn/.test(body));
+  const aboutCrm = /\b(crm|cogniz)\b/.test(body) || (!topicNow && (crmTalk || previous?.slug === "crm-erp-advisory"));
+  if (!defines && customWords.test(body) && (topicNow || previous || aboutCrm || /^(can|is|do|will|could)\b/.test(body)))
+    return (note.about = aboutCrm ? "crm" : (topicNow ?? previous)?.kind), done("customise", (greeted ? "Hi! " : "") + customise(topicNow ?? previous, aboutCrm), ["What does it cost?", "How do we start?", "Contact the team"], aboutCrm ? { topic: "service:crm-erp-advisory" } : topicNow ? { topic: topicKey(topicNow) } : {});
+  const work = defines || site.hit?.withTopic || /\b(price|cost|how much|\d+ (people|users))\b/.test(body) ? undefined : forTheirWork(body, topicNow ?? (previous?.slug === "crm-erp-advisory" ? undefined : previous), aboutCrm);
+  if (work) {
+    const said = (greeted ? "Hi! " : "") + work.reply;
+    Object.assign(note, { who: work.who, about: work.about });
+    if (work.crm) return showCrm({ id: "work:crm", reply: said.replace(/^Hi! /, ""), ...withDashboard, chips: work.chips });
+    return done("work", said, work.chips, topicNow ? { topic: topicKey(topicNow) } : {});
+  }
+
+  const crm = crmAnswer(body, pick, crmTalk || previous?.slug === "crm-erp-advisory", last);
+  // "what is a CRM" gets the plain explanation; every other CRM question gets the product.
+  if (crm && !(known?.exact && crm.id === "crm:overview" && body !== "crm")) return showCrm(crm);
   if (known?.exact) return knowledge(known);
 
-  const site = best(body, siteIntents);
   const small = best(body, [...manners, ...chatter]);
   const topic = findTopic(body, /course|class|learn/.test(body));
   const siteHit = site.hit;
@@ -138,7 +271,9 @@ export function answer(ask: Ask): Answer {
   if (useSmall) return smallTalk(small.hit!);
   if (topic && !(siteHit && (siteHit.withTopic || siteHit.id === "not-offered") && !isPlainMention(siteHit, topic))) {
     // Saying a name again means "tell me more", not the same speech twice.
-    const text = previous && topicKey(previous) === topicKey(topic) && said.some((s) => describe(topic).some((d) => s.includes(d))) ? more(topic) : describe(topic);
+    note.more = !!previous && topicKey(previous) === topicKey(topic) && said.some((s) => describe(topic).some((d) => s.includes(d)));
+    const text = note.more ? more(topic) : describe(topic);
+    if (topic.slug === "crm-erp-advisory" && !/\b(erp|sap)\b(?! advisory)/.test(body)) return showCrm({ id: topicKey(topic), reply: pick(text), ...withDashboard });
     return done(topicKey(topic), (greeted ? "Hi! " : "") + pick(text), topicChips(topic), { topic: topicKey(topic) });
   }
   if (siteHit) {
@@ -153,13 +288,19 @@ export function answer(ask: Ask): Answer {
   if (greeted && !rest) return smallTalk(manners[0]);
   return miss();
 
+  function showCrm(c: CrmReply): Answer {
+    Object.assign(note, { people: c.people, plans: c.plans });
+    return { ...done(c.id, (greeted ? "Hi! " : "") + c.reply, c.chips, { topic: "service:crm-erp-advisory" }), images: c.images, link: c.link };
+  }
   function knowledge(k: NonNullable<ReturnType<typeof explain>>): Answer {
     const about = readTopic(k.topic);
+    if (k.id === "CRM") return showCrm({ id: "know:CRM", reply: k.reply, ...withDashboard });
     const chips = about ? topicChips(about).filter((c) => c !== "Tell me more").slice(0, 2) : MAIN.slice(0, 2);
     const next = about ? [about.kind === "service" ? services.find((s) => s.slug === about.slug)!.title : topicName(about)] : [];
     return done(`know:${k.id}`, (greeted ? "Hi! " : "") + k.reply, [...next, ...chips, "Contact the team"], about ? { topic: topicKey(about) } : {});
   }
   function smallTalk(hit: Talk): Answer {
+    note.greeted = false;
     const extras = hit.polite ? context.extras : context.extras + 1;
     // "Hi again" only makes sense once we have already spoken.
     let reply = pick(said.length ? hit.say : hit.say.filter((s, i) => i === 0 || !/\b(again|still|last joke)\b/i.test(s)));
@@ -167,12 +308,15 @@ export function answer(ask: Ask): Answer {
     // Happy to chat, but after a while remind them who can really help.
     if (extras >= 4) {
       const aside = `By the way, if there's something you need from our team, you can always write to ${EMAIL}.`;
+      note.aside = true;
       return done(hit.id, `${reply}\n\n${aside}`, hit.chips ?? MAIN, { extras: 0 });
     }
     return done(hit.id, reply, hit.chips ?? MAIN, { extras });
   }
   function miss(): Answer {
     const misses = context.misses + 1;
+    note.greeted = false;
+    note.question = curious.test(q);
     const options = misses === 1 ? (curious.test(q) ? missQuestion : missOnce) : misses === 2 ? missTwice : handOff;
     const chips = misses < 3 ? (previous ? [...topicChips(previous).slice(0, 2), "Our services", "Contact the team"] : MAIN) : ["Contact the team", "Our services"];
     return done(misses < 3 ? "miss" : "handoff", pick(options), chips, { misses, extras: context.extras });
@@ -181,23 +325,4 @@ export function answer(ask: Ask): Answer {
 /** "hire salesforce developers" matches a site phrase only through words the topic already explains. */
 function isPlainMention(hit: Intent, topic: Topic) {
   return topic.kind === "hire" ? hit.id === "work-here" || hit.id === "courses" : topic.kind === "course" && (hit.id === "courses" || hit.id === "trainers");
-}
-function localAnswer(raw: string, q: string, lang: Lang, context: Context, done: (i: string, r: string, s?: string[], c?: Partial<Context>) => Answer, native: boolean): Answer | undefined {
-  const c = copy[lang];
-  const topic = q ? findTopic(q, nativeCourse.test(raw)) : undefined;
-  let key = native ? nativeKey(raw) : undefined;
-  let english: Answer | undefined;
-  if (!key && q) {
-    english = answer({ message: q, language: "en", history: [], context });
-    key = translatedKey(english.intent);
-  }
-  if (topic && (!key || key === "courses" || key === "services" || key === "hello"))
-    return done(topicKey(topic), localTopic(topic, lang), localChips(lang), { topic: topicKey(topic) });
-  if (key === "fees" && (topic?.slug ?? readTopic(context.topic)?.slug) === "crm-erp-advisory")
-    return done(key, `${c.crm}\n\n${c.contact}`, localChips(lang), { topic: "service:crm-erp-advisory" });
-  if (key) return done(key, c[key], localChips(lang, key), topic ? { topic: topicKey(topic) } : {});
-  // No translation for this one: the English answer is still better than "I don't know".
-  if (!native && english && !/^(miss|handoff)$/.test(english.intent)) return { ...english, suggestions: localChips(lang) };
-  const misses = context.misses + 1;
-  return done(misses < 3 ? "miss" : "handoff", misses < 3 ? c.unknown : c.handoff, localChips(lang), { misses });
 }

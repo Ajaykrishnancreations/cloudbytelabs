@@ -1,5 +1,42 @@
 {
-  "name": "our CRM",
-  "from": "499",
-  "per": "month"
+  "name": "Cogniz CRM",
+  "url": "https://cogniz-crm.vercel.app/",
+  "from": "₹499",
+  "plans": [
+    {
+      "months": 1,
+      "price": 499
+    },
+    {
+      "months": 3,
+      "price": 1399
+    },
+    {
+      "months": 6,
+      "price": 2599
+    },
+    {
+      "months": 12,
+      "price": 4799
+    }
+  ],
+  "industries": [
+    "Retail",
+    "Wholesale and distribution",
+    "Automotive",
+    "Manufacturing",
+    "Agriculture",
+    "Transport and logistics",
+    "Services",
+    "Real estate",
+    "Construction",
+    "Education",
+    "Healthcare",
+    "Hospitality",
+    "Technology",
+    "Finance",
+    "Insurance",
+    "Legal services",
+    "Beauty and salon"
+  ]
 }

@@ -158,6 +158,8 @@ const en = {
   assistant: "CloudLight Assistant",
   chatHello: "Hey there, I'm here to assist you with any doubts you might have.",
   assistantWelcome: "Hi! How are you? How can I help you today?",
+  chatSaved: "Chats are saved so our team can help you.",
+  chatSaveFailed: "Thank you, but I couldn't pass that on just now. Please email info@cloudlightsolutions.com directly, and our team will get back to you.",
   chatIdeas: "Suggested replies",
   chatPlaceholder: "Type a message…",
   chatSend: "Send message",
@@ -197,7 +199,6 @@ const en = {
   projectBrief: "Project brief",
   skills: "Skills you will practise",
   sampleProject: "Curriculum project • illustrative preview",
-  fees: "For pricing and timelines, email our team.",
   chatOffline: "Services, staffing and training",
 };
 const ta = {
@@ -272,7 +273,9 @@ const ta = {
   contactDescription:
     "உங்கள் இலக்குகளைப் பகிருங்கள். உங்களுக்கு ஏற்ற படிப்பைத் தேர்ந்தெடுக்க உதவுகிறோம்.",
   assistant: "CloudLight உதவியாளர்",
-  assistantWelcome: "வணக்கம்! எப்படி இருக்கீங்க? உங்களுக்கு நான் எப்படி உதவலாம்?",
+  assistantWelcome: "வணக்கம்! எப்படி இருக்கீங்க? என்ன உதவி வேணும், சொல்லுங்க?",
+  chatSaved: "எங்க டீம் உங்களுக்கு உதவ, இந்த chat சேமிக்கப்படும்.",
+  chatSaveFailed: "நன்றி, ஆனால் இப்போது அனுப்ப முடியவில்லை. info@cloudlightsolutions.com என்ற முகவரிக்கு நேரடியாக எழுதுங்கள்.",
   chatIdeas: "பரிந்துரைகள்",
   chatPlaceholder: "செய்தியை எழுதுங்கள்…",
   chatSend: "செய்தி அனுப்புங்கள்",
@@ -311,7 +314,6 @@ const ta = {
   projectBrief: "திட்ட விவரம்",
   skills: "நீங்கள் பயிற்சி செய்யும் திறன்கள்",
   sampleProject: "பாடத்திட்டத் திட்டம் • விளக்க முன்னோட்டம்",
-  fees: "கட்டணம் மற்றும் காலக்கெடு குறித்து எங்கள் குழுவுக்கு மின்னஞ்சல் அனுப்புங்கள்.",
   chatOffline: "சேவைகள், பணியாளர்கள், பயிற்சி",
 };
 const hi = {
@@ -383,7 +385,9 @@ const hi = {
   contactTitle: "अपने अगले अध्याय की शुरुआत करें।",
   contactDescription: "अपने लक्ष्य बताएँ। हम सही कोर्स चुनने में मदद करेंगे।",
   assistant: "CloudLight सहायक",
-  assistantWelcome: "नमस्ते! आप कैसे हैं? मैं आपकी क्या मदद कर सकता हूँ?",
+  assistantWelcome: "नमस्ते! कैसे हैं आप? बताइए, क्या मदद करूँ?",
+  chatSaved: "हमारी टीम की मदद के लिए बातचीत सेव होती है।",
+  chatSaveFailed: "धन्यवाद, लेकिन अभी भेज नहीं पाया। कृपया सीधे info@cloudlightsolutions.com पर लिखें।",
   chatIdeas: "सुझाव",
   chatPlaceholder: "संदेश लिखें…",
   chatSend: "संदेश भेजें",
@@ -421,7 +425,6 @@ const hi = {
   projectBrief: "प्रोजेक्ट विवरण",
   skills: "अभ्यास के कौशल",
   sampleProject: "पाठ्यक्रम प्रोजेक्ट • उदाहरण",
-  fees: "कीमत और समयसीमा के लिए हमारी टीम को ईमेल करें।",
   chatOffline: "सेवाएँ, स्टाफिंग और प्रशिक्षण",
 };
 const ml = {
@@ -495,7 +498,9 @@ const ml = {
   contactDescription:
     "നിങ്ങളുടെ ലക്ഷ്യങ്ങൾ പറയൂ. അനുയോജ്യമായ പഠനപാത കണ്ടെത്താം.",
   assistant: "CloudLight സഹായി",
-  assistantWelcome: "നമസ്കാരം! സുഖമാണോ? ഞാൻ എങ്ങനെ സഹായിക്കണം?",
+  assistantWelcome: "നമസ്കാരം! സുഖമാണോ? പറയൂ, എന്ത് സഹായമാണ് വേണ്ടത്?",
+  chatSaved: "ഞങ്ങളുടെ ടീമിന് സഹായിക്കാൻ സംഭാഷണം സൂക്ഷിക്കുന്നു.",
+  chatSaveFailed: "നന്ദി, പക്ഷേ ഇപ്പോൾ അയയ്ക്കാനായില്ല. ദയവായി info@cloudlightsolutions.com എന്ന വിലാസത്തിൽ നേരിട്ട് എഴുതൂ.",
   chatIdeas: "നിർദ്ദേശങ്ങൾ",
   chatPlaceholder: "സന്ദേശം എഴുതൂ…",
   chatSend: "സന്ദേശം അയക്കൂ",
@@ -533,7 +538,6 @@ const ml = {
   projectBrief: "പ്രോജക്റ്റ് വിവരങ്ങൾ",
   skills: "പരിശീലിക്കുന്ന കഴിവുകൾ",
   sampleProject: "പാഠ്യപദ്ധതി പ്രോജക്റ്റ് • ഉദാഹരണം",
-  fees: "വിലയ്ക്കും സമയക്രമത്തിനും ഞങ്ങളുടെ ടീമിന് ഇമെയിൽ അയയ്ക്കൂ.",
   chatOffline: "സേവനങ്ങൾ, സ്റ്റാഫിംഗ്, പരിശീലനം",
 };
 const kn = {
@@ -605,7 +609,9 @@ const kn = {
   contactDescription:
     "ನಿಮ್ಮ ಗುರಿಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಸೂಕ್ತ ಕಲಿಕೆಯ ಮಾರ್ಗ ಕಂಡುಕೊಳ್ಳೋಣ.",
   assistant: "CloudLight ಸಹಾಯಕ",
-  assistantWelcome: "ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಾ? ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
+  assistantWelcome: "ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಾ? ಹೇಳಿ, ಏನು ಸಹಾಯ ಬೇಕು?",
+  chatSaved: "ನಮ್ಮ ತಂಡ ಸಹಾಯ ಮಾಡಲು ಸಂಭಾಷಣೆಯನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ.",
+  chatSaveFailed: "ಧನ್ಯವಾದ, ಆದರೆ ಈಗ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು info@cloudlightsolutions.com ಗೆ ನೇರವಾಗಿ ಬರೆಯಿರಿ.",
   chatIdeas: "ಸಲಹೆಗಳು",
   chatPlaceholder: "ಸಂದೇಶ ಬರೆಯಿರಿ…",
   chatSend: "ಸಂದೇಶ ಕಳುಹಿಸಿ",
@@ -643,7 +649,6 @@ const kn = {
   projectBrief: "ಪ್ರಾಜೆಕ್ಟ್ ವಿವರ",
   skills: "ಅಭ್ಯಾಸ ಮಾಡುವ ಕೌಶಲ್ಯಗಳು",
   sampleProject: "ಪಠ್ಯಕ್ರಮ ಪ್ರಾಜೆಕ್ಟ್ • ಉದಾಹರಣೆ",
-  fees: "ಬೆಲೆ ಮತ್ತು ಸಮಯದ ಬಗ್ಗೆ ನಮ್ಮ ತಂಡಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಿ.",
   chatOffline: "ಸೇವೆಗಳು, ಸಿಬ್ಬಂದಿ ಮತ್ತು ತರಬೇತಿ",
 };
 let stored = "en";

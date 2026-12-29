@@ -1,140 +1,196 @@
-/** Tamil, Hindi, Malayalam and Kannada replies. English lives in site.ts and talk.ts. */
-import { bullets, course, courses, crm, EMAIL, hire, role, service, type Topic } from "./facts";
+/**
+ * Tamil, Hindi, Malayalam and Kannada. The thinking happens once, in English (engine.ts); this file turns
+ * what the visitor typed into English words, and says the answer the way people speak in their language.
+ * All wording lives in languages/*.json.
+ */
+import { bullets, course, crm, EMAIL, readTopic, role, service, services, topicName, type Topic } from "./facts";
+import type { Answer } from "./engine";
+import hi from "./languages/hi.json";
+import kn from "./languages/kn.json";
+import ml from "./languages/ml.json";
+import ta from "./languages/ta.json";
 
 export type Lang = "ta" | "hi" | "ml" | "kn";
-type Key = "hello" | "howAreYou" | "fine" | "thanks" | "bye" | "bot" | "services" | "courses" | "beginner" | "career" | "fees" | "timing" | "contact" | "unknown" | "handoff";
-type Copy = Record<Key, string> & { covers: string; learn: string; crm: string; chips: { services: string; courses: string; fees: string; contact: string } };
+type Pack = { say: Record<string, string[]>; ui: Record<string, string>; chips: Record<string, string>; who: Record<string, string>; terms: Record<string, string>; words: Record<string, string[]>; /** The same words typed in English letters. */ roman: Record<string, string> };
+export const packs: Record<Lang, Pack> = { ta, hi, ml, kn };
+export const isLang = (code?: string): code is Lang => !!code && Object.hasOwn(packs, code);
 
-const eight = "Salesforce, ServiceNow, ServiceMax, CRM & ERP Advisory, Full Stack Development, Quality Engineering, IT Staffing, Corporate Training";
-export const copy: Record<Lang, Copy> = {
-  ta: {
-    hello: "வணக்கம்! எப்படி இருக்கீங்க? உங்களுக்கு நான் எப்படி உதவலாம்?",
-    howAreYou: "நான் நல்லா இருக்கேன், கேட்டதுக்கு நன்றி! நீங்க எப்படி இருக்கீங்க?",
-    fine: "ரொம்ப சந்தோஷம்! சொல்லுங்க, உங்களுக்கு என்ன உதவி வேணும்?",
-    thanks: "பரவாயில்லை! வேற ஏதாவது தெரிஞ்சுக்கணுமா?",
-    bye: "சரி, பிறகு பார்க்கலாம்! எப்போ வேணும்னாலும் வாங்க.",
-    bot: "நான் CloudLight உதவியாளர், ஒரு தானியங்கி ரோபோ. மனிதரிடம் பேச வேண்டுமென்றால் " + EMAIL + " என்ற முகவரிக்கு எழுதுங்கள்.",
-    services: `நாங்கள் வழங்கும் சேவைகள்: ${eight}.\n\nஉங்களுக்கு எது தேவை?`,
-    courses: "Salesforce, MERN Stack, UI/UX Design, Python ஆகிய படிப்புகள் உள்ளன. எதில் ஆர்வம்?",
-    beginner: "ஆமாம், புதியவர்களும் சேரலாம்! எல்லாப் படிப்பும் அடிப்படையிலிருந்து தொடங்கும். ஒரு மடிக்கணினி, நல்ல இணையம், பயிற்சிக்கு நேரம் இருந்தால் போதும்.",
-    career: "சுயவிவரம், போர்ட்ஃபோலியோ, மாதிரி நேர்காணல் ஆகியவற்றில் உதவுகிறோம். ஆனால் வேலைக்கோ சம்பளத்துக்கோ உத்தரவாதம் தருவதில்லை.",
-    fees: `செலவு வேலையைப் பொறுத்தது, அதனால் இங்கே சரியான தொகை சொல்ல முடியாது. முதல் அழைப்பு இலவசம். ${EMAIL} என்ற முகவரிக்கு எழுதுங்கள்.`,
-    timing: `காலை, மாலை, வசதியான நேரங்களில் வகுப்புகள் திட்டமிடப்பட்டுள்ளன. அடுத்த வகுப்புத் தேதிக்கு ${EMAIL} என்ற முகவரியில் கேளுங்கள்.`,
-    contact: `${EMAIL} என்ற முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள். எங்கள் குழுவில் ஒருவர் பதில் அளிப்பார்.`,
-    unknown: "மன்னிக்கவும், எனக்குச் சரியாகப் புரியவில்லை. வேறு விதமாகச் சொல்ல முடியுமா?",
-    handoff: `இதற்கு என்னிடம் சரியான பதில் இல்லை. ${EMAIL} என்ற முகவரிக்கு எழுதுங்கள், எங்கள் குழு உங்களுக்கு உதவும்.`,
-    covers: "இதில் உள்ளவை",
-    crm: `எங்கள் CRM மாத சந்தாவில் கிடைக்கும்; மாதம் ${crm.from} முதல் தொடங்குகிறது.`,
-    learn: "இந்தப் படிப்பில் உள்ளவை",
-    chips: { services: "சேவைகள்", courses: "படிப்புகள்", fees: "கட்டணம்", contact: "தொடர்பு" },
-  },
-  hi: {
-    hello: "नमस्ते! आप कैसे हैं? मैं आपकी क्या मदद कर सकता हूँ?",
-    howAreYou: "मैं बढ़िया हूँ, पूछने के लिए शुक्रिया! आप कैसे हैं?",
-    fine: "यह सुनकर अच्छा लगा! बताइए, आपको किस चीज़ में मदद चाहिए?",
-    thanks: "कोई बात नहीं! कुछ और जानना है?",
-    bye: "ठीक है, फिर मिलेंगे! जब चाहें वापस आइए।",
-    bot: `मैं CloudLight का सहायक हूँ, एक ऑटोमैटिक रोबोट। किसी इंसान से बात करनी हो तो ${EMAIL} पर लिखें।`,
-    services: `हमारी सेवाएँ: ${eight}.\n\nआपको किसकी ज़रूरत है?`,
-    courses: "हम Salesforce, MERN Stack, UI/UX Design और Python सिखाते हैं। आपकी रुचि किसमें है?",
-    beginner: "हाँ, बिल्कुल नए लोग भी जुड़ सकते हैं! हर कोर्स बुनियाद से शुरू होता है। बस एक लैपटॉप, अच्छा इंटरनेट और अभ्यास का समय चाहिए।",
-    career: "हम रेज़्यूमे, पोर्टफोलियो और मॉक इंटरव्यू में मदद करते हैं। लेकिन नौकरी या वेतन की गारंटी नहीं देते।",
-    fees: `खर्च काम पर निर्भर करता है, इसलिए यहाँ सही रकम नहीं बता सकता। पहली कॉल मुफ़्त है। ${EMAIL} पर लिखें।`,
-    timing: `सुबह, शाम और सुविधाजनक समय की कक्षाएँ योजना में हैं। अगले बैच की तारीख के लिए ${EMAIL} पर पूछें।`,
-    contact: `${EMAIL} पर ईमेल करें। हमारी टीम में से कोई आपको जवाब देगा।`,
-    unknown: "माफ़ कीजिए, मैं ठीक से समझ नहीं पाया। क्या आप इसे दूसरे शब्दों में बता सकते हैं?",
-    handoff: `इसका सही जवाब मेरे पास नहीं है। ${EMAIL} पर लिखें, हमारी टीम आपकी मदद करेगी।`,
-    covers: "इसमें शामिल है",
-    crm: `हमारा CRM मासिक सब्सक्रिप्शन पर मिलता है, जो ${crm.from} प्रति माह से शुरू होता है।`,
-    learn: "इस कोर्स में आप सीखेंगे",
-    chips: { services: "सेवाएँ", courses: "कोर्स", fees: "शुल्क", contact: "संपर्क" },
-  },
-  ml: {
-    hello: "നമസ്കാരം! സുഖമാണോ? ഞാൻ എങ്ങനെ സഹായിക്കണം?",
-    howAreYou: "എനിക്ക് സുഖമാണ്, ചോദിച്ചതിന് നന്ദി! നിങ്ങൾക്ക് സുഖമാണോ?",
-    fine: "സന്തോഷം! പറയൂ, എന്ത് സഹായമാണ് വേണ്ടത്?",
-    thanks: "സന്തോഷം! വേറെ എന്തെങ്കിലും അറിയണോ?",
-    bye: "ശരി, പിന്നെ കാണാം! എപ്പോൾ വേണമെങ്കിലും വരൂ.",
-    bot: `ഞാൻ CloudLight സഹായി, ഒരു ഓട്ടോമാറ്റിക് റോബോട്ട് ആണ്. ഒരാളോട് സംസാരിക്കണമെങ്കിൽ ${EMAIL} എന്ന വിലാസത്തിൽ എഴുതൂ.`,
-    services: `ഞങ്ങളുടെ സേവനങ്ങൾ: ${eight}.\n\nഏതാണ് നിങ്ങൾക്ക് വേണ്ടത്?`,
-    courses: "Salesforce, MERN Stack, UI/UX Design, Python കോഴ്‌സുകൾ ഉണ്ട്. ഏതിലാണ് താൽപര്യം?",
-    beginner: "അതെ, തുടക്കക്കാർക്കും ചേരാം! എല്ലാ കോഴ്‌സും അടിസ്ഥാനത്തിൽ നിന്ന് തുടങ്ങുന്നു. ഒരു ലാപ്ടോപ്പും നല്ല ഇന്റർനെറ്റും പരിശീലനത്തിന് സമയവും മതി.",
-    career: "റെസ്യൂമെ, പോർട്ട്ഫോളിയോ, മാതൃകാ അഭിമുഖം എന്നിവയിൽ സഹായിക്കും. പക്ഷേ ജോലിയോ ശമ്പളമോ ഉറപ്പുനൽകുന്നില്ല.",
-    fees: `ചെലവ് ജോലിയെ ആശ്രയിച്ചിരിക്കും, അതിനാൽ കൃത്യമായ തുക ഇവിടെ പറയാനാവില്ല. ആദ്യ കോൾ സൗജന്യമാണ്. ${EMAIL} എന്ന വിലാസത്തിൽ എഴുതൂ.`,
-    timing: `രാവിലെയും വൈകുന്നേരവും സൗകര്യപ്രദമായ സമയത്തും ക്ലാസുകൾ പദ്ധതിയിലുണ്ട്. അടുത്ത ബാച്ചിന്റെ തീയതി ${EMAIL} എന്ന വിലാസത്തിൽ ചോദിക്കൂ.`,
-    contact: `${EMAIL} എന്ന വിലാസത്തിൽ ഇമെയിൽ അയയ്ക്കൂ. ഞങ്ങളുടെ ടീമിൽ നിന്ന് മറുപടി ലഭിക്കും.`,
-    unknown: "ക്ഷമിക്കണം, എനിക്ക് ശരിക്ക് മനസ്സിലായില്ല. മറ്റൊരു രീതിയിൽ പറയാമോ?",
-    handoff: `ഇതിന് ശരിയായ ഉത്തരം എന്റെ കൈയിലില്ല. ${EMAIL} എന്ന വിലാസത്തിൽ എഴുതൂ, ഞങ്ങളുടെ ടീം സഹായിക്കും.`,
-    covers: "ഇതിൽ ഉൾപ്പെടുന്നത്",
-    crm: `ഞങ്ങളുടെ CRM മാസവരിയായി ലഭിക്കും; മാസം ${crm.from} മുതൽ തുടങ്ങുന്നു.`,
-    learn: "ഈ കോഴ്‌സിൽ ഉൾപ്പെടുന്നത്",
-    chips: { services: "സേവനങ്ങൾ", courses: "കോഴ്‌സുകൾ", fees: "ഫീസ്", contact: "ബന്ധപ്പെടുക" },
-  },
-  kn: {
-    hello: "ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಾ? ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
-    howAreYou: "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ, ಕೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ! ನೀವು ಹೇಗಿದ್ದೀರಾ?",
-    fine: "ಸಂತೋಷ! ಹೇಳಿ, ನಿಮಗೆ ಏನು ಸಹಾಯ ಬೇಕು?",
-    thanks: "ಪರವಾಗಿಲ್ಲ! ಬೇರೆ ಏನಾದರೂ ತಿಳಿಯಬೇಕೇ?",
-    bye: "ಸರಿ, ಮತ್ತೆ ಸಿಗೋಣ! ಯಾವಾಗ ಬೇಕಾದರೂ ಬನ್ನಿ.",
-    bot: `ನಾನು CloudLight ಸಹಾಯಕ, ಒಂದು ಸ್ವಯಂಚಾಲಿತ ರೋಬೋಟ್. ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಬೇಕಿದ್ದರೆ ${EMAIL} ಗೆ ಬರೆಯಿರಿ.`,
-    services: `ನಮ್ಮ ಸೇವೆಗಳು: ${eight}.\n\nನಿಮಗೆ ಯಾವುದು ಬೇಕು?`,
-    courses: "Salesforce, MERN Stack, UI/UX Design ಮತ್ತು Python ಕೋರ್ಸ್‌ಗಳಿವೆ. ಯಾವುದರಲ್ಲಿ ಆಸಕ್ತಿ?",
-    beginner: "ಹೌದು, ಹೊಸಬರೂ ಸೇರಬಹುದು! ಎಲ್ಲಾ ಕೋರ್ಸ್‌ಗಳು ಮೂಲಭೂತಗಳಿಂದ ಆರಂಭವಾಗುತ್ತವೆ. ಒಂದು ಲ್ಯಾಪ್‌ಟಾಪ್, ಉತ್ತಮ ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಅಭ್ಯಾಸಕ್ಕೆ ಸಮಯ ಸಾಕು.",
-    career: "ರೆಸ್ಯೂಮೆ, ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಮತ್ತು ಮಾದರಿ ಸಂದರ್ಶನಗಳಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ. ಆದರೆ ಉದ್ಯೋಗ ಅಥವಾ ವೇತನದ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ.",
-    fees: `ವೆಚ್ಚ ಕೆಲಸವನ್ನು ಅವಲಂಬಿಸಿದೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ನಿಖರ ಮೊತ್ತ ಹೇಳಲಾಗದು. ಮೊದಲ ಕರೆ ಉಚಿತ. ${EMAIL} ಗೆ ಬರೆಯಿರಿ.`,
-    timing: `ಬೆಳಿಗ್ಗೆ, ಸಂಜೆ ಮತ್ತು ಅನುಕೂಲಕರ ಸಮಯದ ತರಗತಿಗಳು ಯೋಜನೆಯಲ್ಲಿವೆ. ಮುಂದಿನ ಬ್ಯಾಚ್ ದಿನಾಂಕಕ್ಕೆ ${EMAIL} ಗೆ ಕೇಳಿ.`,
-    contact: `${EMAIL} ಗೆ ಇಮೇಲ್ ಮಾಡಿ. ನಮ್ಮ ತಂಡದವರು ಉತ್ತರಿಸುತ್ತಾರೆ.`,
-    unknown: "ಕ್ಷಮಿಸಿ, ನನಗೆ ಸರಿಯಾಗಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಹೇಳುತ್ತೀರಾ?",
-    handoff: `ಇದಕ್ಕೆ ಸರಿಯಾದ ಉತ್ತರ ನನ್ನ ಬಳಿ ಇಲ್ಲ. ${EMAIL} ಗೆ ಬರೆಯಿರಿ, ನಮ್ಮ ತಂಡ ಸಹಾಯ ಮಾಡುತ್ತದೆ.`,
-    covers: "ಇದರಲ್ಲಿ ಒಳಗೊಂಡಿರುವುದು",
-    crm: `ನಮ್ಮ CRM ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆಯಲ್ಲಿ ಲಭ್ಯ; ತಿಂಗಳಿಗೆ ${crm.from} ರಿಂದ ಆರಂಭ.`,
-    learn: "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ ಒಳಗೊಂಡಿರುವುದು",
-    chips: { services: "ಸೇವೆಗಳು", courses: "ಕೋರ್ಸ್‌ಗಳು", fees: "ಶುಲ್ಕ", contact: "ಸಂಪರ್ಕ" },
-  },
-};
+const scripts: [Lang, string][] = [["ta", "\\u0B80-\\u0BFF"], ["hi", "\\u0900-\\u097F"], ["ml", "\\u0D00-\\u0D7F"], ["kn", "\\u0C80-\\u0CFF"]];
+export const scriptOf = (text: string) => scripts.find(([, range]) => new RegExp(`[${range}]`).test(text))?.[0];
 
-export function scriptOf(text: string): Lang | undefined {
-  if (/[\u0B80-\u0BFF]/.test(text)) return "ta";
-  if (/[\u0900-\u097F]/.test(text)) return "hi";
-  if (/[\u0D00-\u0D7F]/.test(text)) return "ml";
-  if (/[\u0C80-\u0CFF]/.test(text)) return "kn";
-}
-export const nativeCourse = /படிப்ப|பாட|கற்க|கற்று|பயிற்சி|कोर्स|पाठ्य|सीख|പഠ|കോഴ്|പാഠ്യ|ಕೋರ್ಸ್|ಪಠ್ಯ|ಕಲಿ/;
-/** Native-script words, checked in order. */
-const native: [Key, RegExp][] = [
-  ["howAreYou", /எப்படி (இரு|உள்)|நலமா|कैसे (हैं|हो)|क्या हाल|സുഖമാണോ|എങ്ങനെയുണ്ട്|ಹೇಗಿದ್ದ|ಹೇಗಿದೀ/],
-  ["fees", /கட்டண|விலை|செலவு|எவ்வளவு|शुल्क|फीस|फ़ीस|कीमत|कितन|खर्च|ഫീസ്|വില|ചെലവ്|എത്ര|ಶುಲ್ಕ|ಬೆಲೆ|ವೆಚ್ಚ|ಎಷ್ಟು/],
-  ["career", /வேலை|சம்பள|नौकरी|करियर|जॉब|वेतन|ജോലി|കരിയർ|ശമ്പള|ಉದ್ಯೋಗ|ವೃತ್ತಿ|ಕೆಲಸ/],
-  ["timing", /நேரம்|எப்போது|தேதி|समय|कब|तारीख|സമയം|എപ്പോൾ|തീയതി|ಸಮಯ|ಯಾವಾಗ|ದಿನಾಂಕ/],
-  ["beginner", /புதிய|தொடக்க|शुरुआत|नए|തുടക്ക|ಆರಂಭ|ಹೊಸ/],
-  ["contact", /தொடர்பு|மின்னஞ்சல்|முகவரி|संपर्क|सम्पर्क|ईमेल|पता|ബന്ധപ്പെ|ഇമെയിൽ|വിലാസ|ಸಂಪರ್ಕ|ಇಮೇಲ್|ವಿಳಾಸ/],
-  ["courses", nativeCourse],
-  ["services", /சேவை|सेवा|സേവന|ಸೇವೆ/],
-  ["thanks", /நன்றி|धन्यवाद|शुक्रिया|നന്ദി|ಧನ್ಯವಾದ/],
-  ["bot", /நீங்கள் யார்|நீ யார்|आप कौन|तुम कौन|നിങ്ങൾ ആര|ನೀವು ಯಾರು/],
-  ["fine", /நல்லா இரு|நலம்|ठीक हूँ|ठीक हूं|अच्छा हूँ|बढ़िया|സുഖമാണ്|ಚೆನ್ನಾಗಿ/],
-  ["bye", /போய்|பிறகு பார்|अलविदा|फिर मिल|പിന്നെ കാണാം|ವಿದಾಯ|ಹೋಗಿ ಬರ/],
-  ["hello", /வணக்கம்|ஹாய்|ஹலோ|नमस्ते|नमस्कार|हाय|हेलो|हैलो|നമസ്കാരം|ഹായ്|ഹലോ|ನಮಸ್ಕಾರ|ನಮಸ್ತೆ|ಹಾಯ್|ಹಲೋ/],
+/* ---------- "Can we talk in Tamil?" ---------- */
+export const ownName: Record<Lang | "en", string> = { en: "English", ta: "தமிழ்", hi: "हिंदी", ml: "മലയാളം", kn: "ಕನ್ನಡ" };
+const named: [Lang | "en", RegExp][] = [
+  ["en", /\benglish\b|ஆங்கில|இங்கிலீஷ்|இங்கிலிஷ்|अंग्रेज|इंग्लिश|ഇംഗ്ലീഷ്|ಇಂಗ್ಲಿಷ್|ಇಂಗ್ಲೀಷ್/i],
+  ["ta", /\b(tamil|tamizh|thamizh|thamil|tamizhil|tamilla|tamil la)\b|தமிழ|तमिल|തമിഴ|ತಮಿಳ/i],
+  ["hi", /\bhindi\b|हिंदी|हिन्दी|ஹிந்தி|இந்தி|ഹിന്ദി|ಹಿಂದಿ/i],
+  ["ml", /\b(malayalam|malayalathil)\b|മലയാള|மலையாள|मलयालम|ಮಲಯಾಳ/i],
+  ["kn", /\b(kannada|kannadadalli)\b|ಕನ್ನಡ|கன்னட|कन्नड|കന്നഡ/i],
 ];
-/** English intent ids that have a translated answer. */
-const fromEnglish: Record<string, Key> = {
-  greeting: "hello", morning: "hello", afternoon: "hello", evening: "hello", "how-are-you": "howAreYou", "about-you": "fine", "user-fine": "fine",
-  thanks: "thanks", bye: "bye", night: "bye", "are-you-human": "bot", services: "services", courses: "courses", "choose-course": "courses",
-  beginner: "beginner", "career-help": "career", price: "fees", schedule: "timing", contact: "contact", phone: "contact", location: "contact", help: "services",
-};
-export const nativeKey = (text: string) => native.find(([, re]) => re.test(text))?.[0];
-export const translatedKey = (intent: string): Key | undefined => fromEnglish[intent];
-export function localTopic(t: Topic, lang: Lang) {
-  const c = copy[lang];
-  if (t.kind === "course") return `${course(t.slug).title}\n${c.learn}:\n${course(t.slug).modules.map((m, i) => `${i + 1}. ${m.title}`).join("\n")}`;
-  if (t.kind === "hire") return `${role(t.slug).title}\n\n${c.covers}:\n${bullets(role(t.slug).roles.map((r) => r.title))}`;
-  const s = service(t.slug);
-  const items = s.slug === "it-staffing" ? hire.map((h) => h.title) : "offers" in s && s.offers ? s.offers.map((o) => o.title) : s.tags;
-  return `${s.title}\n\n${c.covers}:\n${bullets(items)}`;
+const others = /\b(telugu|marathi|bengali|gujarati|punjabi|urdu|odia|french|spanish|german|arabic|chinese|japanese)\b|[\u0C00-\u0C7F]|தெலுங்கு|तेलुगु|తెలుగు|തെലുങ്ക്|ತೆಲುಗು/i;
+const talking = /\b(talk|speak|speaking|chat|reply|answer|language|switch|change|use|write|type|explain|tell|say|continue|comfortable|prefer|know|understand|pesu|pesalam|pesalama|pesunga|baat|bolo|samsarikk\w*|mathadi|in|please|can|only)\b/i;
+const notALanguage = /\b(translat\w*|how do you say|songs?|movies?|cinema|films?|nadu|teacher|tutor|course|classes|class|learn|news|food|website|app|developers?)\b/i;
+/** The language they ask for, "ask" when they want to know which ones there are. */
+export function wantsLanguage(raw: string): Lang | "en" | "ask" | undefined {
+  const text = raw.trim();
+  if (text.length > 90) return;
+  const hits = named.filter(([, re]) => re.test(text)).map(([code]) => code);
+  if (/\b(what|which|how many|other|any other|different) languages?\b|\blanguages (do you|can (you|i|we)|are|available)\b|\blanguage options?\b|^languages?$/i.test(text)) return "ask";
+  if (others.test(text) && !notALanguage.test(text) && text.split(/\s+/).length < 9) return "ask";
+  if (!hits.length || notALanguage.test(text)) return;
+  if (hits.length > 1) {
+    // "not English, Tamil please" / "from English to Tamil"
+    const kept = hits.filter((h) => h !== "en");
+    return kept.length === 1 && /\b(not|no|from|instead|to|do not|don't)\b/i.test(text) ? kept[0] : "ask";
+  }
+  return scriptOf(text) || talking.test(text) || text.split(/\s+/).length < 3 ? hits[0] : undefined;
 }
-export function localChips(lang: Lang, key?: string) {
-  const c = copy[lang].chips;
-  if (key === "services") return ["Salesforce", "ServiceNow", "Full Stack Development", "IT Staffing"];
-  if (key === "courses") return courses.map((x) => x.title === "Salesforce" ? `Salesforce ${c.courses}` : x.title);
-  return key === "bye" ? [] : [c.services, c.courses, c.fees, c.contact];
+/** The other four, each in its own letters. */
+export const otherLanguages = (now: Lang | "en") => (Object.keys(ownName) as (Lang | "en")[]).filter((l) => l !== now).map((l) => ownName[l]);
+
+/* ---------- What they typed, as English words ---------- */
+/** One spelling for letters that can be typed in more than one way. */
+const plain = (s: string) => s.normalize("NFC").replace(/ന്\u200D/g, "ൻ").replace(/ര്\u200D/g, "ർ").replace(/ല്\u200D/g, "ൽ").replace(/[\u200B-\u200D\u093C]/g, "").replace(/[\u0958-\u095F]/g, (c) => c.normalize("NFD")[0]);
+type Word = { native: string; english: string; exact: boolean };
+const dictionaries: Partial<Record<Lang, Word[]>> = {};
+function dictionary(lang: Lang) {
+  return (dictionaries[lang] ??= Object.entries(packs[lang].words)
+    .flatMap(([english, list]) => list.map((w) => ({ native: plain(w.replace("=", "")), english, exact: w.endsWith("=") || [...plain(w)].length < 4 })))
+    // Malayalam closes a word with a special letter that opens up again before an ending: വക്കീൽ, വക്കീലാണ്.
+    .flatMap((w) => (/[ൽൻൾൺ]$/.test(w.native) ? [w, { ...w, native: w.native.slice(0, -1) + { ൽ: "ല", ൻ: "ന", ൾ: "ള", ൺ: "ണ" }[w.native.at(-1) as "ൽ"] }] : [w]))
+    // A closing mark disappears when an ending is added: കോഴ്സ്, കോഴ്സുകൾ.
+    .flatMap((w) => (!w.exact && /[\u094D\u0BCD\u0CCD\u0D4D]$/.test(w.native) ? [w, { ...w, native: w.native.slice(0, -1) }] : [w]))
+    .sort((a, b) => b.native.length - a.native.length));
+}
+/** "enna panreenga", "kitna hai": their language in English letters. */
+export function fromRoman(raw: string, lang: Lang) {
+  let text = ` ${raw.toLowerCase().replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim()} `;
+  let found = false;
+  for (const [english, pattern] of Object.entries(packs[lang].roman)) {
+    // Yes, no and ok only count as the whole message; inside a sentence they are just little words.
+    const small = /^(yes|no|ok|good)$/.test(english);
+    text = text.replace(new RegExp(small ? `^ (?:${pattern}) $` : ` (?:${pattern})(?= )`, "g"), () => ((found = true), ` ${english}${small ? " " : ""}`));
+  }
+  if (!found) return raw;
+  text = text.trim();
+  if (/ what is$/.test(text)) text = `what is ${text.replace(/ what is$/, "")}`;
+  return / i need$/.test(text) ? `i need ${text.replace(/ i need$/, "")}` : text;
+}
+const letter = /[\p{L}\p{M}]/u;
+const defining = /என்றால்|ன்னா |னா என்ன|என்பது|क्या है|क्या होता|क्या होती|मतलब|എന്താണ്|എന്നാൽ|എന്താ|ಅಂದರೆ|ಅಂದ್ರೆ|ಎಂದರೆ|ಏನು/;
+export function toEnglish(raw: string, lang: Lang): { text: string; found: number } {
+  const text = plain(raw);
+  const out: { at: number; word: string }[] = [];
+  const taken = new Array<boolean>(text.length).fill(false);
+  for (const { native, english, exact } of dictionary(lang))
+    for (let at = text.indexOf(native); at >= 0; at = text.indexOf(native, at + 1)) {
+      const end = at + native.length;
+      if (taken[at] || taken[end - 1] || (at > 0 && letter.test(text[at - 1])) || (exact && letter.test(text[end] ?? " "))) continue;
+      taken.fill(true, at, end);
+      out.push({ at, word: english });
+    }
+  const found = out.length;
+  for (const m of text.matchAll(/[A-Za-z0-9][\w.+@\/-]*(?: \d[\d-]*)*/g)) if (!taken[m.index]) out.push({ at: m.index, word: m[0] });
+  let words = out.sort((a, b) => a.at - b.at).map((w) => w.word);
+  // Small words only matter when they are the whole message.
+  const small = /^(yes|no|ok|good|hello|sorry|what|help)$/;
+  if (words.some((w) => !small.test(w))) words = words.filter((w) => !small.test(w));
+  words = words.filter((w, i) => words.indexOf(w) === i);
+  if (words.includes("kill myself")) return { text: "kill myself", found };
+  if (words.includes("i need")) words = ["i need", ...words.filter((w) => w !== "i need")];
+  else if (words.length === 1 && defining.test(text) && !/ /.test(words[0]) && !/^(price|fees|contact|email|weather|food)$/.test(words[0])) words = ["what is", ...words];
+  return { text: words.join(" "), found };
+}
+const myName = /(?:என் (?:பெயர்|பேரு|பேர்)|मेरा नाम|എന്റെ പേര്|ನನ್ನ ಹೆಸರು)\s+([\p{L}\p{M}]{2,30})/u;
+export const nativeName = (raw: string, askedForName: boolean) => {
+  const text = raw.normalize("NFC").trim();
+  const said = myName.exec(text)?.[1];
+  if (said && !/^(என்ன|क्या|എന്ത|ಏನ)/.test(said)) return said;
+  return askedForName && /^[\p{L}\p{M}]{2,20}( [\p{L}\p{M}]{1,20})?$/u.test(text) ? text : undefined;
+};
+
+/* ---------- The answer, in their language ---------- */
+const chipsBack: Partial<Record<Lang, Map<string, string>>> = {};
+/** A button they pressed, back to the English it stands for. */
+export function pressed(text: string, lang: Lang) {
+  const all = (chipsBack[lang] ??= new Map(Object.entries(packs[lang].chips).map(([en, own]) => [plain(own), en])));
+  const p = plain(text.trim());
+  if (all.has(p)) return all.get(p);
+  const [before, after] = packs[lang].ui.course.split("{x}").map(plain);
+  return p.endsWith(after) && p.startsWith(before) ? ["Salesforce", "MERN", "Python", "UI/UX"].filter((c) => p === `${before}${c}${after}`).map((c) => `${c} course`)[0] : undefined;
+}
+export function localChip(chip: string, lang: Lang) {
+  const { chips, ui } = packs[lang];
+  const name = /^(.+) course$/.exec(chip)?.[1];
+  return chips[chip] ?? (name ? ui.course.replace("{x}", name) : chip);
+}
+const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+function name(t: Topic | undefined, lang: Lang) {
+  return !t ? "" : t.kind === "course" ? packs[lang].ui.course.replace("{x}", course(t.slug).title) : topicName(t);
+}
+function items(t: Topic | undefined) {
+  if (!t) return "";
+  if (t.kind === "course") return bullets(course(t.slug).modules.map((m) => m.title));
+  return t.kind === "hire" ? role(t.slug).roles.map((r) => r.title).join(", ") : service(t.slug).tags.join(", ");
+}
+/** Which line fits, most particular first. */
+export function linesFor(a: Answer, lang: Lang): string {
+  const { say } = packs[lang];
+  const topic = readTopic(a.context.topic);
+  const [kind] = a.intent.split(":");
+  const tries =
+    a.note?.more ? [`more:${topic?.kind}`]
+    : a.intent === "more" ? [`more:${topic?.kind}`]
+    : a.intent === "syllabus" && topic?.kind === "course" ? ["more:course"]
+    : a.intent === "price" && topic?.kind === "course" ? ["course-fees"]
+    : a.intent === "crm:price" ? [a.note?.people ? "crm:price-people" : a.note?.plans ? "crm:price-plans" : "crm:price"]
+    : a.intent === "customise" || a.intent === "work" ? [`${a.intent}:${a.note?.about}`, a.intent]
+    : a.intent === "miss" ? [a.context.misses > 1 ? "miss2" : a.note?.question ? "miss-q" : "miss"]
+    : a.intent === "translate" ? ["languages"]
+    : [a.intent, kind];
+  return tries.find((k) => Object.hasOwn(say, k)) ?? "";
+}
+export function inTheirWords(a: Answer, lang: Lang, pick: (options: string[]) => string): Answer {
+  const { say, ui, who, terms } = packs[lang];
+  const topic = readTopic(a.context.topic);
+  const line = (key: string) => pick(say[key]);
+  let reply: string;
+  const term = /^know:(.+)$/.exec(a.intent)?.[1];
+  if (term && term !== "CRM") {
+    // No line of our own for this term yet: the meaning in English, honestly introduced.
+    const names = term.split("+");
+    const own = names.length > 1 && names.every((n) => /^(CRM|ERP)$/.test(n)) ? [terms["CRM and ERP"]] : names.map((n) => terms[n]);
+    reply = own.every(Boolean) ? own.join("\n\n") : `${line("term-en")}\n\n${a.reply.replace(/\n\n[^\n]*$/, "")}`;
+    reply += `\n\n${line("term-end")}`;
+  } else if (a.note?.rest) reply = `${line("term-en")}\n\n${a.reply}`;
+  else {
+    const key = linesFor(a, lang);
+    reply = key ? line(key) : a.reply;
+  }
+  if (a.intent === "contact-given") reply += `\n\n${line(a.context.name ? "anything-else" : "ask-name")}`;
+  if (a.note?.greeted) reply = `${line("hi")} ${reply}`;
+  if (a.note?.aside) reply += `\n\n${line("aside")}`;
+  const [month, , , year] = crm.plans;
+  const people = a.note?.people ?? 0;
+  const slots: Record<string, string> = {
+    E: EMAIL,
+    P: crm.from,
+    Y: rupees(year.price),
+    A: rupees(Math.floor(year.price / 12)),
+    n: String(people || (a.note?.sum ?? "")),
+    m: rupees(people * month.price),
+    y: rupees(people * year.price),
+    who: who[a.note?.who ?? ""] ?? who["*"],
+    topic: name(topic, lang),
+    name: a.context.name ?? "",
+    contact: [a.contact?.phone, a.contact?.email].filter(Boolean).join(", "),
+    items: a.intent === "services" ? bullets(services.map((s) => s.title)) : a.intent === "crm:price" ? bullets(crm.plans.map((p) => `${ui.month.replace("{n}", String(p.months))}: ${rupees(p.price)}`)) : items(topic),
+  };
+  return {
+    ...a,
+    reply: reply.replace(/\{(\w+)\}/g, (all, k) => slots[k] ?? all),
+    suggestions: a.intent === "translate" ? otherLanguages(lang) : a.suggestions.map((c) => localChip(c, lang)),
+    images: a.images?.map((p) => ({ ...p, caption: /dashboard/.test(p.src) ? ui.dashboard : /quotation-and-invoice/.test(p.src) ? ui.papers : ui.enlarge })),
+    link: a.link && { ...a.link, label: ui.open },
+  };
 }

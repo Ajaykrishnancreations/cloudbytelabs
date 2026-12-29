@@ -556,20 +556,21 @@ function Legal({ terms = false }: { terms?: boolean }) {
             </p>
             <h2>Storage and retention</h2>
             <p>
-              Enquiries are stored by the website operator. In the local
+              Enquiries and chats are stored by the website operator. In the local
               development version, they are stored in a file on the development
               computer. A configured deployment can store them in MongoDB. The
               operator should restrict access and remove enquiries when they are
               no longer needed. Contact us to request access, correction or
               deletion.
             </p>
-            <h2>Course assistant</h2>
+            <h2>Website chat</h2>
             <p>
-              Conversation history is kept only in the current page session and
-              is not permanently saved by this website. If the AI service is
-              configured, your message and recent conversation context are sent
-              to that provider to generate a response. Avoid sharing personal or
-              sensitive information in chat.
+              Chats with the website assistant are saved, together with any
+              name, phone number or email you choose to share in them, so our
+              team can follow up and improve the answers. Replies are created in
+              your browser and are not sent to an AI service. Sharing contact
+              details is optional. Please do not type passwords, card numbers or
+              other sensitive information in the chat.
             </p>
             <h2>Preferences and analytics</h2>
             <p>

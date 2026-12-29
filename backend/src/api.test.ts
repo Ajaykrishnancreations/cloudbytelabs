@@ -93,6 +93,14 @@ test("blocks untrusted browser origins", async () => {
   const r = await post("/api/contact", lead, "https://untrusted.example");
   assert.equal(r.status, 403);
 });
+test("saves a chat with the enquiries and rejects bad ones", async () => {
+  const chat = { id: "7d9f3c1e-4b52-4c1c-9a55-0a4f0e6f7a11", startedAt: new Date().toISOString(), phone: "+91 98765 43210", messages: [{ role: "user", content: "crm" }] };
+  assert.equal((await post("/api/chats", chat)).status, 201);
+  const saved = (await readFile(`${process.env.DATA_DIR}/chats.jsonl`, "utf8")).trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(saved.at(-1).phone, chat.phone);
+  assert.equal((await post("/api/chats", { ...chat, id: "x" })).status, 400);
+  assert.equal((await post("/api/chats", { ...chat, messages: [] })).status, 400);
+});
 test("unknown course and API routes are 404", async () => {
   assert.equal((await fetch(`${base}/api/courses/missing`)).status, 404);
   assert.equal((await fetch(`${base}/api/missing`)).status, 404);

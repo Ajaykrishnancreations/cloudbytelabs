@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { MongoClient } from "mongodb";
 import nodemailer from "nodemailer";
-import { leadSchema, type Lead } from "../../shared/validation.js";
+import { chatLogSchema, leadSchema, type ChatLog, type Lead } from "../../shared/validation.js";
 import courses from "../../shared/courses.json" with { type: "json" };
 import faqs from "../../shared/faqs.json" with { type: "json" };
 export const app = express();
@@ -89,6 +89,25 @@ app.get("/api/courses/:slug", (req, res) => {
   res.json(course);
 });
 let mongo: Promise<MongoClient> | undefined;
+function database() {
+  mongo ??= new MongoClient(process.env.MONGODB_URI!, { serverSelectionTimeoutMS: 7000 }).connect();
+  // A failed connection must not be remembered, or every later save fails too.
+  mongo.catch(() => (mongo = undefined));
+  return mongo.then((client) => client.db(process.env.MONGODB_DATABASE || "cloudbytelabs"));
+}
+/** Without a database, records go to a file in backend/data (this computer only). */
+async function appendLocal(file: string, record: object) {
+  const directory = process.env.DATA_DIR || fileURLToPath(new URL("../data/", import.meta.url));
+  await mkdir(directory, { recursive: true, mode: 0o700 });
+  await appendFile(`${directory}/${file}`, `${JSON.stringify(record)}\n`, { mode: 0o600 });
+}
+/** Saves a chat next to the enquiries. The newest copy of an id is the complete one. */
+async function saveChat(chat: ChatLog) {
+  const record = { ...chat, updatedAt: new Date().toISOString() };
+  if (process.env.MONGODB_URI)
+    await (await database()).collection("chats").updateOne({ id: chat.id }, { $set: record }, { upsert: true });
+  else await appendLocal("chats.jsonl", record);
+}
 export async function saveLead(lead: Lead) {
   const record = {
     ...lead,
@@ -96,26 +115,8 @@ export async function saveLead(lead: Lead) {
     createdAt: new Date().toISOString(),
   };
   delete (record as Partial<Lead>).website;
-  if (process.env.MONGODB_URI) {
-    mongo ??= new MongoClient(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 7000,
-    }).connect();
-    const client = await mongo;
-    await client
-      .db(process.env.MONGODB_DATABASE || "cloudbytelabs")
-      .collection("leads")
-      .insertOne(record);
-  } else {
-    const directory =
-      process.env.DATA_DIR ||
-      fileURLToPath(new URL("../data/", import.meta.url));
-    await mkdir(directory, { recursive: true, mode: 0o700 });
-    await appendFile(
-      `${directory}/leads.jsonl`,
-      `${JSON.stringify(record)}\n`,
-      { mode: 0o600 },
-    );
-  }
+  if (process.env.MONGODB_URI) await (await database()).collection("leads").insertOne(record);
+  else await appendLocal("leads.jsonl", record);
   return record;
 }
 async function notifyLead(lead: Lead) {
@@ -175,6 +176,23 @@ app.post(["/api/contact", "/api/leads"], leadLimiter, async (req, res) => {
       });
   }
 });
+app.post(
+  "/api/chats",
+  rateLimit({ windowMs: 15 * 60000, limit: 40, standardHeaders: "draft-8", legacyHeaders: false, message: { error: "Too many requests." } }),
+  async (req, res) => {
+    const parsed = chatLogSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Invalid chat." });
+      return;
+    }
+    try {
+      await saveChat(parsed.data);
+      res.status(201).json({ success: true });
+    } catch {
+      res.status(503).json({ error: "The chat could not be saved." });
+    }
+  },
+);
 app.use("/api", (_req, res) =>
   res.status(404).json({ error: "API route not found" }),
 );

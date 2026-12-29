@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Send, X, RotateCcw, Minus } from "lucide-react";
+import { ArrowUpRight, Send, X, RotateCcw, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { site, track } from "../data/site";
 import { services, serviceGroups } from "../data/services";
-import type { Context as AssistantContext } from "../assistant/engine";
+import type { Context as AssistantContext, Link, Picture } from "../assistant/engine";
+import { saveChat } from "../assistant/save";
 import FloatingActions, { Bot3D } from "./FloatingActions";
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; images?: Picture[]; link?: Link };
 /** The assistant runs in the browser; it's only downloaded when the chat is opened. */
 const assistant = () => import("../assistant/engine");
 /** Reading and typing time, so an answer doesn't appear the instant you press Enter. */
@@ -20,6 +21,26 @@ function Text({ children }: { children: string }) {
     ) : (
       part
     ),
+  );
+}
+/** Pictures and the "open" button that belong to a reply. */
+function Extras({ images, link, onLoad }: { images?: Picture[]; link?: Link; onLoad: () => void }) {
+  if (!images?.length && !link) return null;
+  return (
+    <div className="chat-extras">
+      {images?.map((p) => (
+        <a key={p.src} href={p.href ?? p.src} target="_blank" rel="noopener noreferrer" onClick={() => track("chat_picture")}>
+          <img src={p.src} alt={p.alt} width={p.width} height={p.height} onLoad={onLoad} />
+          <small>{p.caption}</small>
+        </a>
+      ))}
+      {link && (
+        <a className="chat-link" href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => track("chat_link")}>
+          {link.label}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      )}
+    </div>
   );
 }
 const Dots = ({ label }: { label: string }) => (
@@ -76,6 +97,45 @@ export default function Chat() {
   const [typing, setTyping] = useState(false);
   const [chips, setChips] = useState<string[]>([]);
   const context = useRef<AssistantContext | undefined>(undefined);
+  // A language asked for in the chat changes the chat only; the menu at the top changes both.
+  const [spoken, setSpoken] = useState<string>();
+  const say = i18n.getFixedT(spoken ?? i18n.language);
+  useEffect(() => {
+    setSpoken(undefined);
+    if (context.current) context.current = { ...context.current, lang: undefined };
+  }, [i18n.language]);
+  // What gets saved for the team: one record per chat, sent again only when it has grown.
+  const log = useRef({ id: "", startedAt: "", phone: "", email: "", saved: 0, private: false });
+  const transcript = useRef<Message[]>([]);
+  async function save() {
+    const l = log.current;
+    const lines = transcript.current;
+    if (l.private || !l.id || lines.length <= l.saved) return true;
+    const count = lines.length;
+    const ok = await saveChat({
+      id: l.id,
+      startedAt: l.startedAt,
+      phone: l.phone,
+      email: l.email,
+      name: context.current?.name,
+      topic: context.current?.topic,
+      page: location.pathname,
+      language: spoken ?? i18n.language,
+      messages: lines.map(({ role, content }) => ({ role, content })),
+    });
+    if (ok && log.current === l) l.saved = count;
+    return ok;
+  }
+  const saveNow = useRef(save);
+  saveNow.current = save;
+  useEffect(() => {
+    const leaving = () => document.visibilityState === "hidden" && void saveNow.current();
+    document.addEventListener("visibilitychange", leaving);
+    return () => document.removeEventListener("visibilitychange", leaving);
+  }, []);
+  useEffect(() => {
+    if (!open) void saveNow.current();
+  }, [open]);
   const end = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -141,6 +201,8 @@ export default function Chat() {
     const history = messages.slice(-20);
     setMessages((m) => [...m, { role: "user", content: text.trim() }]);
     setInput("");
+    if (!log.current.id) log.current = { ...log.current, id: crypto.randomUUID?.() ?? "", startedAt: new Date().toISOString() };
+    transcript.current = [...transcript.current, { role: "user", content: text.trim() }];
     setHello("done");
     setTyping(false);
     setLoading(true);
@@ -154,7 +216,19 @@ export default function Chat() {
       await new Promise((done) => setTimeout(done, pause(data.reply)));
       if (turn !== latest.current) return;
       context.current = data.context;
-      setMessages((m) => [...m, { role: "assistant", content: data.reply }]);
+      setSpoken(data.context.lang);
+      // Someone in crisis should not end up in a sales list.
+      if (data.intent === "distress") log.current.private = true;
+      let reply = data.reply;
+      if (data.contact) {
+        log.current.phone = data.contact.phone ?? log.current.phone;
+        log.current.email = data.contact.email ?? log.current.email;
+        // Only say "passed on" when it really was.
+        if (!(await save())) reply = i18n.getFixedT(data.context.lang ?? i18n.language)("chatSaveFailed");
+        if (turn !== latest.current) return;
+      }
+      transcript.current = [...transcript.current, { role: "assistant", content: reply }];
+      setMessages((m) => [...m, { role: "assistant", content: reply, images: data.images, link: data.link }]);
       setTyping(true);
       setChips(data.suggestions);
     } catch {
@@ -187,27 +261,32 @@ export default function Chat() {
           className="chat-panel"
           role="dialog"
           aria-modal="true"
-          aria-label={t("assistant")}
+          aria-label={say("assistant")}
+          lang={spoken ?? i18n.language}
         >
           <div className="chat-header">
             <span className="chat-brand" aria-hidden="true">
               <img src="/brand/cloudlight-mark.webp" alt="" />
             </span>
             <div>
-              <strong>{t("assistant")}</strong>
-              <small>{t("chatOffline")}</small>
+              <strong>{say("assistant")}</strong>
+              <small>{say("chatOffline")}</small>
             </div>
             <div>
               <button
                 className="icon-button"
-                aria-label={t("clear")}
+                aria-label={say("clear")}
                 disabled={loading}
                 onClick={() => {
+                  void save();
+                  log.current = { id: "", startedAt: "", phone: "", email: "", saved: 0, private: false };
+                  transcript.current = [];
                   setMessages([]);
                   setTyping(false);
                   setHello("thinking");
                   setChips([]);
                   context.current = undefined;
+                  setSpoken(undefined);
                   setError(false);
                 }}
               >
@@ -222,7 +301,7 @@ export default function Chat() {
               </button>
               <button
                 className="icon-button"
-                aria-label={t("close")}
+                aria-label={say("close")}
                 onClick={close}
               >
                 <X size={18} />
@@ -231,7 +310,7 @@ export default function Chat() {
           </div>
           <div className="chat-messages" role="log" aria-live="polite">
             {hello === "thinking" ? (
-              <Dots label={t("thinking")} />
+              <Dots label={say("thinking")} />
             ) : (
               <div className="chat-bubble">
                 {hello === "typing" ? (
@@ -246,7 +325,10 @@ export default function Chat() {
                 {typing && i === messages.length - 1 && m.role === "assistant" ? (
                   <Typed text={m.content} onStep={follow} onDone={() => setTyping(false)} />
                 ) : (
-                  <Text>{m.content}</Text>
+                  <>
+                    <Text>{m.content}</Text>
+                    <Extras images={m.images} link={m.link} onLoad={follow} />
+                  </>
                 )}
               </div>
             ))}
@@ -267,7 +349,7 @@ export default function Chat() {
               </div>
             )}
             {!loading && !typing && chips.length > 0 && (
-              <div className="chat-suggestions chat-replies" role="group" aria-label={t("chatIdeas")}>
+              <div className="chat-suggestions chat-replies" role="group" aria-label={say("chatIdeas")}>
                 {chips.map((c) => (
                   <button key={c} onClick={() => send(c)}>
                     {c}
@@ -275,10 +357,10 @@ export default function Chat() {
                 ))}
               </div>
             )}
-            {loading && <Dots label={t("thinking")} />}
+            {loading && <Dots label={say("thinking")} />}
             {error && (
               <div role="alert">
-                <p className="chat-bubble">{t("chatError")}</p>
+                <p className="chat-bubble">{say("chatError")}</p>
                 <div className="chat-contact">
                   <a href={`mailto:${site.email}`}>{site.email}</a>
                 </div>
@@ -298,19 +380,21 @@ export default function Chat() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={1500}
-              aria-label={t("chatPlaceholder")}
-              placeholder={t("chatPlaceholder")}
+              aria-label={say("chatPlaceholder")}
+              placeholder={say("chatPlaceholder")}
               autoComplete="off"
             />
             <button
               disabled={loading || !input.trim()}
               type="submit"
-              aria-label={t("chatSend")}
+              aria-label={say("chatSend")}
             >
               <Send size={19} />
             </button>
           </form>
-          <p className="chat-note">{t("fees")}</p>
+          <p className="chat-note">
+            {say("chatSaved")} <a href="/privacy">{say("privacy")}</a>
+          </p>
         </div>
       )}
     </>
