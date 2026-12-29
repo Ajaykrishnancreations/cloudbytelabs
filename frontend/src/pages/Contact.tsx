@@ -19,6 +19,7 @@ import { z } from "zod";
 import { leadSchema, type Lead } from "../../../shared/validation";
 import { courses, site, track } from "../data/site";
 import { findHire, services } from "../data/services";
+import { send } from "../lib/sheet";
 
 type Kind = Lead["kind"];
 type FormIn = z.input<typeof leadSchema>;
@@ -73,7 +74,7 @@ export default function Contact() {
 }
 
 function ContactForm() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [params] = useSearchParams();
   const start = initial(params);
   const selectedCourse = params.get("course");
@@ -115,20 +116,27 @@ function ContactForm() {
 
   async function submit(data: Lead) {
     setFailure("");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(15000),
-      });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error || "We could not save your request. Please try again.");
-      setDone(true);
-      track("contact_form_submit", { kind: data.kind, topic: data.topic || data.course });
-    } catch (e) {
-      setFailure(e instanceof Error ? e.message : "Please try again or email us directly.");
+    // The sheet gets readable words, always in English, whatever language the visitor uses.
+    const english = i18n.getFixedT("en");
+    const saved = await send("contact", data, {
+      kind: data.kind,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.company,
+      topic: services.find((s) => s.slug === data.topic)?.title ?? "Not sure yet",
+      course: courses.find((c) => c.slug === data.course)?.title ?? "Not sure yet",
+      status: english(data.profileType),
+      timing: english(data.preferredTime),
+      message: data.message,
+      website: data.website,
+    });
+    if (!saved) {
+      setFailure(`We could not save your request. Please try again, or email us at ${site.email}.`);
+      return;
     }
+    setDone(true);
+    track("contact_form_submit", { kind: data.kind, topic: data.topic || data.course });
   }
 
   const err = (k: keyof FormIn) =>

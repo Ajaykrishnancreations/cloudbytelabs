@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build --config frontend/vite.config.ts && node scripts/seo.mjs",
     "start": "tsx backend/src/server.ts",
     "export": "node scripts/export-data.mjs",
-    "test": "tsx --test backend/src/api.test.ts frontend/src/assistant/assistant.test.ts",
+    "test": "tsx --test backend/src/api.test.ts frontend/src/assistant/assistant.test.ts scripts/google-sheet.test.ts",
     "test:browser": "node scripts/check-browser.mjs"
   },
   "dependencies": {

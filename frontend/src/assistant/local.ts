@@ -64,7 +64,7 @@ function dictionary(lang: Lang) {
 }
 /** "enna panreenga", "kitna hai": their language in English letters. */
 export function fromRoman(raw: string, lang: Lang) {
-  let text = ` ${raw.toLowerCase().replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim()} `;
+  let text = ` ${raw.toLowerCase().replace(/[?!.,]+(?=\s|$)/g, " ").replace(/\s+/g, " ").trim()} `;
   let found = false;
   for (const [english, pattern] of Object.entries(packs[lang].roman)) {
     // Yes, no and ok only count as the whole message; inside a sentence they are just little words.
@@ -90,7 +90,7 @@ export function toEnglish(raw: string, lang: Lang): { text: string; found: numbe
       out.push({ at, word: english });
     }
   const found = out.length;
-  for (const m of text.matchAll(/[A-Za-z0-9][\w.+@\/-]*(?: \d[\d-]*)*/g)) if (!taken[m.index]) out.push({ at: m.index, word: m[0] });
+  for (const m of text.matchAll(/[@+]?[A-Za-z0-9][\w.+@\/-]*(?: \d[\d-]*)*/g)) if (!taken[m.index]) out.push({ at: m.index, word: m[0] });
   let words = out.sort((a, b) => a.at - b.at).map((w) => w.word);
   // Small words only matter when they are the whole message.
   const small = /^(yes|no|ok|good|hello|sorry|what|help)$/;
@@ -168,6 +168,7 @@ export function inTheirWords(a: Answer, lang: Lang, pick: (options: string[]) =>
     reply = key ? line(key) : a.reply;
   }
   if (a.intent === "contact-given") reply += `\n\n${line(a.context.name ? "anything-else" : "ask-name")}`;
+  if (a.note?.askName) reply = `${reply.replace(/[^.!।]*\?$/, "").trim()}\n\n${line("ask-name")}`;
   if (a.note?.greeted) reply = `${line("hi")} ${reply}`;
   if (a.note?.aside) reply += `\n\n${line("aside")}`;
   const [month, , , year] = crm.plans;
@@ -183,7 +184,7 @@ export function inTheirWords(a: Answer, lang: Lang, pick: (options: string[]) =>
     who: who[a.note?.who ?? ""] ?? who["*"],
     topic: name(topic, lang),
     name: a.context.name ?? "",
-    contact: [a.contact?.phone, a.contact?.email].filter(Boolean).join(", "),
+    contact: [a.contact?.phone, a.contact?.email, a.contact?.other].filter(Boolean).join(", "),
     items: a.intent === "services" ? bullets(services.map((s) => s.title)) : a.intent === "crm:price" ? bullets(crm.plans.map((p) => `${ui.month.replace("{n}", String(p.months))}: ${rupees(p.price)}`)) : items(topic),
   };
   return {

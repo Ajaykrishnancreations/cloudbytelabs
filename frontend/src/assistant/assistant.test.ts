@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { answer, understand } from "./engine";
+import { answer, summarise, understand } from "./engine";
 import knowledge from "./knowledge.json";
 import { linesFor, packs, scriptOf, type Lang } from "./local";
 import { siteIntents } from "./site";
@@ -74,7 +74,7 @@ test("chat remembers the topic and hands over to email when it is stuck", () => 
   assert.match(ask("how much", crm.context).reply, /₹499 per person/);
   assert.match(ask("for 10 people", ask("crm price").context).reply, /₹4,990/);
   assert.equal(ask("show me a sample", ask("what is invoice").context).intent, "crm:sample-invoice");
-  assert.equal(ask("yes", ask("what about quotation").context).intent, "crm:sample-both");
+  assert.equal(ask("yes", { ...ask("what about quotation").context, askedAt: undefined }).intent, "crm:sample-both");
   assert.equal(ask("tell me more", ask("crm").context).intent, "crm:features");
   for (const [m, intent] of [["phone number", "phone"], ["what is your email", "contact"], ["course fees", "course-fees"], ["thanks", "thanks"]])
     assert.equal(ask(m, ask("crm").context).intent, intent);
@@ -146,29 +146,32 @@ test("chat explains customisation costs extra on the CRM", () => {
 });
 test("chat asks for contact details politely and notices them", () => {
   const a = talk("hi", "do you do salesforce", "+91 98765 43210", "ravi", "what is apex", "crm", "servicenow", "price", "itsm", "erp");
-  assert.doesNotMatch(a[0].reply, wantsContact);
-  assert.match(a[1].reply, wantsContact);
-  assert.deepEqual(a[2].contact, { phone: "+91 98765 43210", email: undefined });
+  assert.match(a[0].reply, wantsContact);
+  assert.equal(a[0].suggestions[0], "Skip");
+  assert.doesNotMatch(a[1].reply, wantsContact);
+  assert.deepEqual(a[2].contact, { phone: "+91 98765 43210", email: undefined, other: undefined });
   assert.match(a[3].reply, /Nice to meet you, Ravi/);
   assert.equal(a.slice(2).filter((x) => wantsContact.test(x.reply)).length, 0);
   assert.equal(a.at(-1)!.context.name, "Ravi");
   assert.equal(talk("mail me at ravi.k@example.com")[0].contact?.email, "ravi.k@example.com");
   assert.equal(talk("is info@cloudlightsolutions.com your email")[0].contact, undefined);
-  const no = talk("hi", "crm", "no thanks", "price", "salesforce", "servicenow", "itsm", "apex", "erp", "crm demo");
-  assert.equal(no[2].intent, "contact-no");
-  assert.equal(no.slice(3).filter((x) => wantsContact.test(x.reply)).length, 0);
-  assert.equal(talk("hi", "crm", "98765")[2].intent, "contact-check");
-  assert.doesNotMatch(talk("hi", "i am feeling sad")[1].reply, wantsContact);
+  const no = talk("crm", "no thanks", "price", "salesforce", "servicenow", "itsm", "apex", "erp", "crm demo");
+  assert.equal(no[1].intent, "contact-no");
+  assert.match(no[1].reply, /What should I call you/);
+  assert.equal(no.slice(2).filter((x) => wantsContact.test(x.reply)).length, 0);
+  assert.equal(talk("crm", "98765")[1].intent, "contact-check");
+  assert.doesNotMatch(talk("i am feeling sad")[0].reply, wantsContact);
 });
 test("asking for contact details never hides the answer", () => {
-  const [, a, b] = talk("hi", "i am a lawyer can i get a crm", "just me");
+  const [a, b] = talk("i am a lawyer can i get a crm", "just me");
   assert.match(a.reply, /₹499 per person per month\.\n\n.*phone number or email/);
   assert.match(b.reply, /For 1 person, it's ₹499/);
   assert.equal(ask("my company needs salesforce developers").context.topic, "hire:salesforce-developers");
 });
 test("chat keeps first answers short", () => {
+  const bare = (m: string) => answer({ message: m, language: "en", history: [], context: { contact: "declined" } });
   for (const m of ["crm", "salesforce", "servicenow", "servicemax", "full stack development", "quality engineering", "it staffing", "corporate training", "python course", "what is apex", "what is itsm", "quotation", "crm price", "i need salesforce developers"])
-    assert.ok(ask(m).reply.length <= 330, `${m}: ${ask(m).reply.length}`);
+    assert.ok(bare(m).reply.length <= 330, `${m}: ${bare(m).reply.length}`);
 });
 const langs: Lang[] = ["ta", "hi", "ml", "kn"];
 test("every answer has its own words in every language", () => {
@@ -257,4 +260,37 @@ test("their language typed in English letters is understood", () => {
   assert.equal(ask("കോഴ്സുകൾ ഏതൊക്കെയാണ്").intent, "courses");
   assert.equal(ask("telugu lo matladandi").intent, "language");
   assert.doesNotMatch(ask("crm vs erp", undefined, "ta").reply, /customers/);
+});
+test("any kind of contact is kept, and skipping is easy", () => {
+  assert.equal(talk("hi", "https://www.linkedin.com/in/ravi-k")[1].contact?.other, "https://www.linkedin.com/in/ravi-k");
+  assert.equal(talk("hi", "@ravi_k")[1].contact?.other, "@ravi_k");
+  assert.match(talk("hi", "my instagram is ravi.k")[1].contact?.other ?? "", /ravi\.k/);
+  const both = talk("hi", "i am Ravi, 98765 43210")[1];
+  assert.equal(both.context.name, "Ravi");
+  assert.equal(both.contact?.phone, "98765 43210");
+  for (const m of ["do you use linkedin", "what is instagram", "salesforce"]) assert.equal(talk("hi", m)[1].contact, undefined, m);
+  for (const lang of langs) {
+    const a = talkIn(lang, "crm", packs[lang].chips.Skip, "Ravi", "crm price");
+    assert.equal(a[0].suggestions[0], packs[lang].chips.Skip);
+    assert.equal(a[1].intent, "contact-no", lang);
+    assert.match(a[2].reply, /Ravi/);
+    assert.equal(a[3].intent, "crm:price");
+  }
+  assert.equal(talk("hi", "skip", "skip")[2].reply.includes("call you"), false);
+});
+test("a chat is summed up in a few lines, without repeats or small talk", () => {
+  const lines = ["hi", "skip", "how are you", "crm", "crm price", "crm price", "do you sell cars on mars", "4111 1111 1111 1111 crm price", "bye"];
+  const s = summarise(talk(...lines).map((a, i) => ({ asked: lines[i], intent: a.intent, reply: a.reply, topic: a.context.topic })))!;
+  assert.match(s.topic, /Cogniz CRM/);
+  assert.equal(s.asked.match(/crm price/g)?.length, 1);
+  assert.doesNotMatch(s.asked, /how are you|bye|4111/);
+  assert.equal(s.asked.split("\n").length, s.replied.split("\n").length);
+  assert.equal(summarise([{ asked: "hi", intent: "greeting", reply: "Hello!" }]), undefined);
+});
+test("full names are kept, and a question is not taken for a name", () => {
+  for (const [m, name] of [["ravi kumar", "Ravi Kumar"], ["Priya S", "Priya S"], ["S. Ravi", "S Ravi"], ["its Ravi", "Ravi"], ["Mary Ann Joseph", "Mary Ann Joseph"], ["Will", "Will"]])
+    for (const first of ["skip", "a@example.com"]) assert.equal(talk("crm price", first, m)[2].context.name, name, m);
+  for (const m of ["crm price", "what is apex", "tell me more", "salesforce", "need a website", "no", "thanks", "not now", "how much cost", "a job", "who are you", "our services"])
+    assert.equal(talk("crm price", "skip", m)[2].context.name, undefined, m);
+  for (const lang of langs) assert.equal(talkIn(lang, "crm", packs[lang].chips.Skip, "Ravi Kumar")[2].context.name, "Ravi Kumar", lang);
 });

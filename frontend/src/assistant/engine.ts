@@ -8,6 +8,7 @@ import { chatter, manners, type Talk } from "./talk";
 import { makeUnderstand } from "./understand";
 
 export type { Link, Picture };
+export { summarise, type Turn } from "./summary";
 export type Context = {
   topic?: string;
   last?: string;
@@ -25,9 +26,9 @@ export type Context = {
   heard?: string;
 };
 /** What a reply is about, for saying it in another language. */
-export type Note = { more?: boolean; rest?: boolean; question?: boolean; greeted?: boolean; aside?: boolean; plans?: boolean; people?: number; sum?: string; who?: string; about?: string };
+export type Note = { more?: boolean; rest?: boolean; question?: boolean; greeted?: boolean; aside?: boolean; askName?: boolean; plans?: boolean; people?: number; sum?: string; who?: string; about?: string };
 export type Ask = { message: string; language: string; history: { role: string; content: string }[]; context?: Partial<Context>; /** Nothing in the message could be read. */ unread?: boolean };
-export type Answer = { reply: string; images?: Picture[]; link?: Link; suggestions: string[]; context: Context; intent: string; mode: "guide"; contact?: { phone?: string; email?: string }; note?: Note };
+export type Answer = { reply: string; images?: Picture[]; link?: Link; suggestions: string[]; context: Context; intent: string; mode: "guide"; contact?: { phone?: string; email?: string; other?: string }; note?: Note };
 
 /** Words worth correcting a typo into: our own names plus every plain word in the patterns. */
 const vocabulary = new Set<string>();
@@ -37,7 +38,7 @@ const learnWords = (text: string) => {
 };
 for (const s of services) learnWords(`${s.title} ${s.tags.join(" ")}`);
 for (const c of courses) learnWords(`${c.title} ${c.technologies.join(" ")}`);
-learnWords("salesforce servicenow servicemax mulesoft agentforce staffing developer developers engineer engineers consultant consultants administrator architect tester hiring recruit recruitment website application implementation integration support maintenance company cloudlight angular javascript typescript selenium playwright cogniz quotation quotations quote invoice invoices invoicing billing sample customised customized customisation");
+learnWords("salesforce servicenow servicemax mulesoft agentforce staffing developer developers engineer engineers consultant consultants administrator architect tester hiring recruit recruitment website application implementation integration support maintenance company cloudlight angular javascript typescript selenium playwright cogniz quotation quotations quote invoice invoices invoicing billing sample customised customized customisation skip");
 learnWords(peopleWords);
 for (const r of crmRules) for (const re of [r.match, r.within]) if (re) learnWords(re.source.replace(/\\[bwd]/g, " "));
 for (const n of knownNames) learnWords(n);
@@ -97,11 +98,21 @@ const emailIn = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
 function phoneIn(text: string) {
   for (const m of text.match(/\+?\d[\d ()-]{7,20}\d/g) ?? []) {
     const digits = m.replace(/\D/g, "");
-    if (digits.length >= 10 && digits.length <= 15) return m.trim();
+    if (digits.length >= (m.startsWith("+") ? 8 : 10) && digits.length <= 15) return m.trim();
   }
 }
+const profile = /(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com|instagram\.com|facebook\.com|fb\.com|t\.me|telegram\.me|wa\.me|x\.com|twitter\.com)\/[^\s,]+/i;
+const handle = /(?:^|\s)(@[\w.]{3,30})\b/;
+const account = /^(?:(?:hi|yes|ok|sure|contact me on|reach me (?:on|at)|message me on|my|here is my)\s+)*((?:insta(?:gram)?|telegram|linkedin|skype|facebook|twitter|snapchat|discord|teams|whatsapp)(?:\s+(?:id|username|handle|account|name))?\s*(?:is|:|-)?\s*@?[\w.-]{3,40})$/i;
+/** Any other way to reach them: a profile link, @name, "my instagram is ravi.k". */
+function otherIn(raw: string, invited: boolean) {
+  const link = profile.exec(raw)?.[0];
+  if (link) return link.slice(0, 120);
+  if (!invited && !/^(my|contact me|reach me|message me)\b/i.test(raw)) return;
+  return (handle.exec(raw)?.[1] ?? account.exec(raw)?.[1])?.slice(0, 120);
+}
 const askFor = [
-  "By the way, could you share your phone number or email? Our team can then get back to you properly.",
+  "May I have your phone number or email, so our team can reach you? You can skip this if you like.",
   "If you'd like our team to follow up, just type your phone number or email here.",
 ];
 /** Moments when nobody wants to be asked for a phone number. */
@@ -119,12 +130,13 @@ export function answer(ask: Ask): Answer {
   const context: Context = { turns, name: before.name, asked: before.asked, askedAt: before.askedAt, contact: before.contact, ...a.context, lang: chosen && lang };
   const asked = context.asked ?? 0;
   const business = /^(crm:|service:|hire:|course:|know:|price|start|details|duration|profiles|course-fees|work|customise|fees|handoff)/.test(a.intent);
-  // Early on, after a real question. Once more later, never a third time, and never after a "no".
-  const due = asked === 0 ? (turns >= 2 && business) || turns >= 4 : asked === 1 && business && turns - (context.askedAt ?? 0) >= 6;
+  // With the first reply. Once more later, never a third time, and never after a "no".
+  const due = asked === 0 ? true : asked === 1 && business && turns - (context.askedAt ?? 0) >= 6;
   if (!context.contact && due && !badMoment.test(a.intent)) {
     // Two questions in one breath is one too many: ours replaces the closing one.
     const body = a.reply.replace(/(^|\n+|(?<=[.!।]) )[^.!?।\n]*\?$/, "").trim();
     a.reply = `${body}${body ? "\n\n" : ""}${lang === "en" ? askFor[Math.min(asked, 1)] : packs[lang].say["ask-contact"][0]}`;
+    a.suggestions = [lang === "en" ? "Skip" : packs[lang].chips.Skip, ...a.suggestions].slice(0, 4);
     context.asked = asked + 1;
     context.askedAt = turns;
   }
@@ -165,6 +177,14 @@ function translated(ask: Ask, lang: Lang): Answer {
   const a = inTheirWords(english, lang, (options) => choose(options, said));
   return { ...a, context: { ...a.context, heard: english.reply } };
 }
+const notInNames = /^(a|an|the|is|are|am|was|do|does|did|can|could|will|would|should|have|has|need|want|know|tell|show|give|get|make|build|help|send|call|how|what|when|where|which|who|why|you|your|me|my|we|our|us|they|it|its|this|that|these|to|for|of|in|on|at|from|with|about|and|or|but|not|no|yes|ok|okay|please|just|only|more|very|too|good|great|new|now|later|skip|first|looking|interested|nothing|something|anything|anyone|none|private|secret|money|cost|price|website|app|team|company|business|project|job|work|course|service|services|software)$/i;
+/** One to three words that read like a name, tidied up. */
+function fullName(raw: string) {
+  const words = raw.trim().replace(/^(i am|i'm|it is|it's|its|this is)\s+/i, "").replace(/[.,!]+/g, " ").trim().split(/\s+/);
+  if (words.length > 3 || !words.every((w) => /^[\p{L}][\p{L}'-]{0,19}$/u.test(w)) || !words.some((w) => w.length > 1)) return;
+  if (words.some((w) => notInNames.test(w)) && (words.length > 1 || words[0].toLowerCase() !== "will")) return;
+  return words.map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+}
 function respond(ask: Ask): Answer {
   const said = ask.history.filter((m) => m.role === "assistant").map((m) => m.content);
   const previous = readTopic(ask.context?.topic);
@@ -195,15 +215,23 @@ function respond(ask: Ask): Answer {
   const askedJustNow = ask.context?.askedAt !== undefined && ask.context.askedAt === ask.context.turns;
   const email = emailIn.exec(raw)?.[0].replace(/[.,]+$/, "");
   const phone = phoneIn(raw.replace(emailIn, " "));
-  if ((email || phone) && !(email && email.toLowerCase() === EMAIL)) {
-    const thanks = `Thank you${ask.context?.name ? `, ${ask.context.name}` : ""}! I've passed on ${[phone, email].filter(Boolean).join(" and ")} to our team${previous ? `, with a note about ${previous.slug === "crm-erp-advisory" ? "the CRM" : topicName(previous)}` : ""}.`;
-    const next = ask.context?.name ? "\n\nAnything else you'd like to know?" : "\n\nWhat should I call you?";
-    return { ...done("contact-given", thanks + next, MAIN, { contact: "given" }), contact: { phone, email } };
+  const other = email || phone ? undefined : otherIn(raw, askedJustNow);
+  const named = /\b(?:my name(?: is|'s)?|i am|i'm|this is|call me)\s+([\p{L}]{2,20})\b/iu.exec(raw)?.[1];
+  const called = ask.context?.name ?? (named && !/^(a|an|the|not|my|from|on|in|at|looking|interested|number|email)$/i.test(named) ? `${named[0].toUpperCase()}${named.slice(1)}` : undefined);
+  if ((email || phone || other) && !(email && email.toLowerCase() === EMAIL)) {
+    const thanks = `Thank you${called ? `, ${called}` : ""}! I've passed on ${[phone, email, other].filter(Boolean).join(" and ")} to our team${previous ? `, with a note about ${previous.slug === "crm-erp-advisory" ? "the CRM" : topicName(previous)}` : ""}.`;
+    const next = called ? "\n\nAnything else you'd like to know?" : "\n\nWhat should I call you?";
+    return { ...done("contact-given", thanks + next, MAIN, { contact: "given", ...(called && { name: called }) }), contact: { phone, email, other } };
+  }
+  if (/^skip( (it|this|that|now|for now))?$/.test(q) || (askedJustNow && /^(no|no thanks?( you)?|not now|later|maybe later|i do not want( .*)?|not interested|no need)$/.test(q))) {
+    // Skipping the number still leaves the name, asked once.
+    const askName = !ask.context?.name && !ask.context?.contact;
+    note.askName = askName;
+    return done("contact-no", askName ? "No problem at all! What should I call you?" : "No problem at all! What would you like to know?", MAIN, ask.context?.contact ? {} : { contact: "declined" });
   }
   if (askedJustNow) {
     if (/^\+?[\d ()-]{4,}$/.test(raw)) return done("contact-check", "That number looks a bit short. Could you check it and send it again?", [], { askedAt: (ask.context?.turns ?? 0) + 1 });
     if (/^(yes|ok|sure|alright|why not|of course|yes sure|sure yes)$/.test(q)) return done("contact-yes", "Great! Just type your phone number or email here.", [], { askedAt: (ask.context?.turns ?? 0) + 1 });
-    if (/^(no|no thanks?( you)?|not now|later|maybe later|i do not want( .*)?|not interested|skip|no need)$/.test(q)) return done("contact-no", "No problem at all! We can carry on here. What else would you like to know?", MAIN, { contact: "declined" });
     if (/^why( .*)?$|\bwhy do you (need|want|ask)/.test(q)) return done("contact-why", "Only so our team can reply to you about this. You don't have to share it, and you can keep asking me questions either way.");
   }
 
@@ -218,10 +246,10 @@ function respond(ask: Ask): Answer {
   if (name && !/^(is|a|an|the|not|back|later|when|if|and|or|please)$/i.test(name) && !/^what/i.test(q))
     return done("name", `Nice to meet you, ${name[0].toUpperCase()}${name.slice(1)}! How can I help you today?`, MAIN, { name: `${name[0].toUpperCase()}${name.slice(1)}` });
 
-  // We asked for a name last time, and got a word or two back.
-  if (/(What should I call you|And you are)\?/.test(said.at(-1) ?? "") && /^(i am |it is |this is )?[\p{L}]{2,20}$/iu.test(raw) && !best(q, [...manners, ...chatter, ...siteIntents]).hit && !findTopic(q)) {
-    const given = raw.replace(/^(i am |it is |this is )/i, "");
-    return done("name", `Nice to meet you, ${given[0].toUpperCase()}${given.slice(1)}! How can I help you today?`, MAIN, { name: `${given[0].toUpperCase()}${given.slice(1)}` });
+  // We asked for a name last time, and got one back: "Ravi", "Ravi Kumar", "S. Priya".
+  if (/(What should I call you|And you are)\?/.test(said.at(-1) ?? "") && !best(q, [...manners, ...chatter, ...siteIntents]).hit && !findTopic(q)) {
+    const given = fullName(raw);
+    if (given) return done("name", `Nice to meet you, ${given}! How can I help you today?`, MAIN, { name: given });
   }
 
   // "hi, do you do salesforce?" is a greeting and a question: answer the question.

@@ -158,7 +158,7 @@ const en = {
   assistant: "CloudLight Assistant",
   chatHello: "Hey there, I'm here to assist you with any doubts you might have.",
   assistantWelcome: "Hi! How are you? How can I help you today?",
-  chatSaved: "Chats are saved so our team can help you.",
+  chatSaved: "A short summary is saved so our team can help you.",
   chatSaveFailed: "Thank you, but I couldn't pass that on just now. Please email info@cloudlightsolutions.com directly, and our team will get back to you.",
   chatIdeas: "Suggested replies",
   chatPlaceholder: "Type a message…",

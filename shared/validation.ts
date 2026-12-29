@@ -40,16 +40,19 @@ export const leadSchema = z
   });
 export type Lead = z.infer<typeof leadSchema>;
 
-/** A website chat. Sent again as it grows, always under the same id. */
+/** A short summary of a website chat. Sent again as the chat grows, always under the same id. */
 export const chatLogSchema = z.object({
   id: z.uuid(),
   startedAt: z.iso.datetime(),
   name: z.string().trim().max(60).default(""),
   phone: z.string().trim().max(25).default(""),
   email: z.union([z.literal(""), z.email().max(254)]).default(""),
-  topic: z.string().max(60).default(""),
+  other: z.string().trim().max(120).default(""),
+  topic: z.string().max(200).default(""),
+  asked: z.string().max(2000).default(""),
+  replied: z.string().max(2000).default(""),
+  count: z.number().int().min(1).max(1000),
   page: z.string().max(200).default(""),
-  language: z.string().max(5).default("en"),
-  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4000) })).min(1).max(80),
+  language: z.string().max(12).default("English"),
 });
 export type ChatLog = z.infer<typeof chatLogSchema>;

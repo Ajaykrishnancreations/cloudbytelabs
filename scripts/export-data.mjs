@@ -18,4 +18,4 @@ function sheet(from, to, columns, unique) {
   console.log(`${rows.length} saved to ${dir}${dir.endsWith("/") ? "" : "/"}${to}`);
 }
 sheet("leads.jsonl", "enquiries.csv", { Date: (r) => r.createdAt, Name: (r) => r.name, Phone: (r) => r.phone, Email: (r) => r.email, Company: (r) => r.company, Type: (r) => r.kind, Topic: (r) => (r.kind === "course" ? r.course : r.topic), Message: (r) => r.message });
-sheet("chats.jsonl", "chats.csv", { Date: (r) => r.startedAt, Name: (r) => r.name, Phone: (r) => r.phone, Email: (r) => r.email, Topic: (r) => r.topic, Page: (r) => r.page, Chat: (r) => r.messages.map((m) => `${m.role === "user" ? "Visitor" : "Assistant"}: ${m.content}`).join("\n") }, true);
+sheet("chats.jsonl", "chats.csv", { Date: (r) => r.startedAt, Name: (r) => r.name, Phone: (r) => r.phone, Email: (r) => r.email, Other: (r) => r.other, Topic: (r) => r.topic, Asked: (r) => r.asked, Replied: (r) => r.replied, Language: (r) => r.language, Page: (r) => r.page }, true);

@@ -3,7 +3,7 @@ import { ArrowUpRight, Send, X, RotateCcw, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { site, track } from "../data/site";
 import { services, serviceGroups } from "../data/services";
-import type { Context as AssistantContext, Link, Picture } from "../assistant/engine";
+import type { Context as AssistantContext, Link, Picture, Turn } from "../assistant/engine";
 import { saveChat } from "../assistant/save";
 import FloatingActions, { Bot3D } from "./FloatingActions";
 type Message = { role: "user" | "assistant"; content: string; images?: Picture[]; link?: Link };
@@ -105,25 +105,36 @@ export default function Chat() {
     if (context.current) context.current = { ...context.current, lang: undefined };
   }, [i18n.language]);
   // What gets saved for the team: one record per chat, sent again only when it has grown.
-  const log = useRef({ id: "", startedAt: "", phone: "", email: "", saved: 0, private: false });
-  const transcript = useRef<Message[]>([]);
-  async function save() {
+  const log = useRef({ id: "", startedAt: "", phone: "", email: "", other: "", count: 0, saved: 0, private: false });
+  const turns = useRef<Turn[]>([]);
+  async function save(closing = true) {
     const l = log.current;
-    const lines = transcript.current;
-    if (l.private || !l.id || lines.length <= l.saved) return true;
-    const count = lines.length;
-    const ok = await saveChat({
-      id: l.id,
-      startedAt: l.startedAt,
-      phone: l.phone,
-      email: l.email,
-      name: context.current?.name,
-      topic: context.current?.topic,
-      page: location.pathname,
-      language: spoken ?? i18n.language,
-      messages: lines.map(({ role, content }) => ({ role, content })),
-    });
-    if (ok && log.current === l) l.saved = count;
+    if (l.private || !l.id || l.count <= l.saved) return true;
+    const count = l.count;
+    const { summarise } = await assistant();
+    const summary = summarise(turns.current);
+    const reachable = l.phone || l.email || l.other;
+    // Only "hi" and "bye", with no way to reach them: nothing the team could use.
+    if (!summary && !reachable) return true;
+    const language = spoken ?? i18n.language;
+    const ok = await saveChat(
+      {
+        id: l.id,
+        startedAt: l.startedAt,
+        name: context.current?.name ?? "",
+        phone: l.phone,
+        email: l.email,
+        other: l.other,
+        topic: summary?.topic ?? "",
+        asked: summary?.asked ?? "Only shared contact details",
+        replied: summary?.replied ?? "",
+        count,
+        page: location.pathname,
+        language: new Intl.DisplayNames(["en"], { type: "language" }).of(language) ?? language,
+      },
+      closing,
+    );
+    if (ok) l.saved = Math.max(l.saved, count);
     return ok;
   }
   const saveNow = useRef(save);
@@ -202,7 +213,7 @@ export default function Chat() {
     setMessages((m) => [...m, { role: "user", content: text.trim() }]);
     setInput("");
     if (!log.current.id) log.current = { ...log.current, id: crypto.randomUUID?.() ?? "", startedAt: new Date().toISOString() };
-    transcript.current = [...transcript.current, { role: "user", content: text.trim() }];
+    log.current.count++;
     setHello("done");
     setTyping(false);
     setLoading(true);
@@ -223,11 +234,17 @@ export default function Chat() {
       if (data.contact) {
         log.current.phone = data.contact.phone ?? log.current.phone;
         log.current.email = data.contact.email ?? log.current.email;
+        log.current.other = data.contact.other ?? log.current.other;
         // Only say "passed on" when it really was.
-        if (!(await save())) reply = i18n.getFixedT(data.context.lang ?? i18n.language)("chatSaveFailed");
+        if (!(await save(false))) reply = i18n.getFixedT(data.context.lang ?? i18n.language)("chatSaveFailed");
         if (turn !== latest.current) return;
       }
-      transcript.current = [...transcript.current, { role: "assistant", content: reply }];
+      log.current.count++;
+      const { heard, lang, topic } = data.context;
+      // The team reads the summary in English, whichever language the chat was in.
+      turns.current = [...turns.current, { asked: text, intent: data.intent, topic, reply: (lang || i18n.language !== "en") && heard ? heard : data.reply }].slice(-60);
+      // Their name comes just after their number: keep the row complete straight away.
+      if (data.intent === "name" && (log.current.phone || log.current.email || log.current.other)) void save(false);
       setMessages((m) => [...m, { role: "assistant", content: reply, images: data.images, link: data.link }]);
       setTyping(true);
       setChips(data.suggestions);
@@ -279,8 +296,8 @@ export default function Chat() {
                 disabled={loading}
                 onClick={() => {
                   void save();
-                  log.current = { id: "", startedAt: "", phone: "", email: "", saved: 0, private: false };
-                  transcript.current = [];
+                  log.current = { id: "", startedAt: "", phone: "", email: "", other: "", count: 0, saved: 0, private: false };
+                  turns.current = [];
                   setMessages([]);
                   setTyping(false);
                   setHello("thinking");

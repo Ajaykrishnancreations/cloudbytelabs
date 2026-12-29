@@ -30,6 +30,8 @@ app.use(
           "https://www.google-analytics.com",
           "https://*.google-analytics.com",
           "https://www.googletagmanager.com",
+          "https://script.google.com",
+          "https://script.googleusercontent.com",
         ],
         objectSrc: ["'none'"],
       },
