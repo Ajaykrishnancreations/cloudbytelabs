@@ -42,7 +42,7 @@
   grid-template-columns: 1.2fr 1fr;
   align-items: stretch;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
   min-height: 385px;
@@ -118,7 +118,7 @@
   fill: #1d5bb7;
   stroke: #7eb1ff;
   stroke-width: 6;
-  filter: drop-shadow(0 0 12px #005eea70);
+  filter: none;
 }
 .road-node.current > text:first-of-type {
   fill: white;
@@ -227,7 +227,7 @@
   flex: 1;
   background: var(--line);
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: var(--radius);
 }
 .road-meter span {
   display: block;
@@ -251,7 +251,7 @@
 .road-static {
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .road-static ol {
@@ -307,8 +307,8 @@
 .sf-dashboard {
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  border-radius: 13px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
   transform: perspective(1200px) rotateY(-5deg) rotateZ(-1deg);
 }
@@ -556,8 +556,8 @@
   background: var(--surface-raised);
   color: var(--link);
   padding: 12px 15px;
-  border-radius: 9px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
 }
 .sf-dash-badge strong {
   display: block;
@@ -663,7 +663,7 @@
     grid-template-columns: 1fr;
     min-height: 0;
     flex-shrink: 1;
-    border-radius: 13px;
+    border-radius: var(--radius);
   }
   .road-view {
     min-height: 0;
@@ -875,7 +875,7 @@
 .road-node.goal.current circle {
   fill: #ffb020;
   stroke: #ffe08a;
-  filter: drop-shadow(0 0 14px #ffb020aa);
+  filter: none;
 }
 .road-node.goal > text:first-of-type {
   fill: #7a4b00;
@@ -937,13 +937,11 @@
   gap: 6px;
   width: min(340px, calc(100vw - 48px));
   padding: 22px 24px 26px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   text-align: center;
   color: var(--ink);
   background: var(--surface-raised);
-  box-shadow:
-    0 30px 80px #040f1f55,
-    inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft);
 }
 .celebration-card svg {
   width: 190px;

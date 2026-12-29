@@ -12,7 +12,7 @@ const screening = [
   {
     icon: MessagesSquare,
     title: "Technical interview",
-    text: "A practitioner in the same skill interviews every candidate, not a recruiter with a checklist.",
+    text: "Someone who works in the same skill interviews every candidate and asks about real projects.",
   },
   {
     icon: FileText,

@@ -11,8 +11,8 @@ const origin = (
 const routes = [
   [
     "/",
-    "Practical technology training",
-    "Learn Salesforce, MERN Stack, UI/UX and Python through practical training, real-world projects and industry mentorship.",
+    "Technology services and training",
+    "Salesforce, ServiceNow, ServiceMax, CRM and ERP advisory, full stack development, quality engineering, IT staffing and corporate training from one CloudLight team.",
   ],
   [
     "/services",
@@ -41,7 +41,7 @@ const routes = [
   [
     "/about",
     "About CloudLight Solutions",
-    "Practical technology training built around real industry experience.",
+    "A technology services team that builds, runs and staffs business software, and trains people to own it.",
   ],
   [
     "/how-we-teach",
@@ -71,7 +71,7 @@ const routes = [
   [
     "/contact",
     "Contact CloudLight Solutions",
-    "Email info@cloudlightsolutions.com or send an enquiry to discuss your next learning step.",
+    "Email info@cloudlightsolutions.com or send an enquiry about a project, specialist talent or training.",
   ],
   [
     "/faq",

@@ -48,7 +48,7 @@
   display: block;
   height: 100%;
   padding: 26px;
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   border: 1px solid var(--line);
   box-shadow: 0 1px 0 #ffffff08 inset;
@@ -61,7 +61,7 @@ a.ag-card:hover,
 .ag-card:hover {
   transform: translateY(-4px);
   border-color: #1d5bb766;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 .ag-card h3 {
   font-size: 18px;
@@ -80,7 +80,7 @@ a.ag-card:hover,
   font-weight: 750;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue) !important;
+  color: var(--blue);
 }
 .ag-num {
   display: inline-grid;
@@ -89,7 +89,7 @@ a.ag-card:hover,
   height: 38px;
   margin-bottom: 16px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 13px;
   font-weight: 700;
@@ -105,10 +105,10 @@ a.ag-card:hover,
   width: 48px;
   height: 48px;
   margin-bottom: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: #fff;
   background: linear-gradient(135deg, #2d81ff, #224d8f);
-  box-shadow: 0 10px 22px #1d5bb733;
+  box-shadow: var(--shadow-soft);
 }
 .ag-service ul,
 .ag-mini-tags {
@@ -122,7 +122,7 @@ a.ag-card:hover,
 .ag-service li,
 .ag-mini-tags li {
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 12px;
   font-weight: 600;
   color: var(--link);
@@ -286,7 +286,7 @@ a.ag-card:hover .ag-card-arrow {
 .ag-tags {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 12px !important;
-  color: var(--link) !important;
+  color: var(--quiet);
 }
 .ag-case dl {
   display: grid;
@@ -396,12 +396,12 @@ a.ag-card:hover .ag-card-arrow {
   gap: 40px;
   align-items: center;
   padding: 52px;
-  border-radius: 28px;
+  border-radius: var(--radius);
   color: #e3eeff;
   background:
     radial-gradient(ellipse 60% 80% at 90% 10%, #1271ff55, transparent 70%),
     linear-gradient(135deg, #081831, #071324);
-  box-shadow: 0 30px 70px #07132440;
+  box-shadow: var(--shadow-soft);
 }
 .ag-cta .eyebrow {
   color: #66a3ff;
@@ -423,7 +423,7 @@ a.ag-card:hover .ag-card-arrow {
   gap: 14px;
   align-items: center;
   padding: 16px 18px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   color: #fff;
   background: #ffffff0d;
   border: 1px solid #ffffff1a;
@@ -516,7 +516,7 @@ a.ag-card:hover .ag-card-arrow {
 }
 .ag-ecosystem a {
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface-raised);
   font-size: 14px;
@@ -553,9 +553,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 999px 999px 18px 18px;
   border: 2px solid #ffffffcc;
   background: linear-gradient(180deg, #ffffff66, #cee2ff40);
-  box-shadow:
-    0 30px 60px #1d5bb71f,
-    inset 0 0 0 8px #ffffff40;
+  box-shadow: inset 0 0 0 8px #ffffff40, var(--shadow-soft);
   animation: arch-float 7s ease-in-out infinite;
 }
 .arch-3 {
@@ -589,7 +587,7 @@ a.ag-card:hover .ag-card-arrow {
   font-weight: 800;
   color: #fff;
   background: #0b1729;
-  box-shadow: 0 8px 18px #0b172940;
+  box-shadow: var(--shadow-soft);
 }
 .arch-chips {
   position: absolute;
@@ -603,13 +601,13 @@ a.ag-card:hover .ag-card-arrow {
 }
 .arch-chips span {
   padding: 8px 15px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 14px;
   font-weight: 650;
   color: #1d5bb7;
   background: #ffffffb3;
   border: 1px solid #ffffff;
-  box-shadow: 0 6px 16px #1d5bb714;
+  box-shadow: var(--shadow-soft);
   animation: chip-drift 6s ease-in-out infinite;
 }
 .arch-chips span:nth-child(2n) {
@@ -624,10 +622,10 @@ a.ag-card:hover .ag-card-arrow {
   top: 40%;
   width: 46%;
   padding: 18px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: #ffffffeb;
   border: 1px solid #ffffff;
-  box-shadow: 0 24px 50px #1d5bb72b;
+  box-shadow: var(--shadow-soft);
   transform: translateZ(70px);
   animation: card-float 6s ease-in-out infinite;
 }
@@ -660,7 +658,7 @@ a.ag-card:hover .ag-card-arrow {
 }
 .arch-card-tags span {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 12.5px;
   font-weight: 700;
   color: #1d5bb7;
@@ -686,13 +684,13 @@ a.ag-card:hover .ag-card-arrow {
   align-items: center;
   gap: 10px;
   padding: 11px 18px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   font-size: 15px;
   font-weight: 750;
   color: #0b1729;
   background: #ffffffe6;
   border: 1px solid #d1e1fa;
-  box-shadow: 0 14px 34px #1d5bb71f;
+  box-shadow: var(--shadow-soft);
   animation: pill-float 5s ease-in-out infinite;
 }
 .arch-pill svg {
@@ -716,10 +714,10 @@ a.ag-card:hover .ag-card-arrow {
   margin: 0;
   padding: 16px 18px;
   list-style: none;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: #ffffffeb;
   border: 1px solid #d1e1fa;
-  box-shadow: 0 18px 40px #1d5bb724;
+  box-shadow: var(--shadow-soft);
 }
 .arch-steps li {
   display: flex;
@@ -786,9 +784,7 @@ a.ag-card:hover .ag-card-arrow {
 :root[data-theme="dark"] .arch {
   border-color: #66a3ff40;
   background: linear-gradient(180deg, #14305b55, #09193130);
-  box-shadow:
-    0 30px 60px #00000040,
-    inset 0 0 0 8px #ffffff08;
+  box-shadow: inset 0 0 0 8px #ffffff08, var(--shadow-soft);
 }
 :root[data-theme="dark"] .arch-2 {
   border-color: #1271ffaa;
@@ -806,7 +802,7 @@ a.ag-card:hover .ag-card-arrow {
 :root[data-theme="dark"] .arch-steps {
   background: #0b1b34f0;
   border-color: #ffffff1f;
-  box-shadow: 0 20px 44px #00000055;
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme="dark"] .arch-card-top strong,
 :root[data-theme="dark"] .arch-pill,
@@ -941,7 +937,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 17em 17em 2em 2em;
   border: 0.7em solid #ffffffb3;
   background: linear-gradient(180deg, color-mix(in srgb, var(--gv-accent) 10%, transparent), transparent 70%);
-  box-shadow: 0 2em 5em #16253b1a, inset 0 0 3em #ffffff40;
+  box-shadow: var(--shadow-soft);
   animation: gv-gate 9s ease-in-out infinite;
 }
 .gv-gate-3 { transform: translateZ(-24em); }
@@ -993,7 +989,7 @@ a.ag-card:hover .ag-card-arrow {
   border-radius: 2.4em;
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: 0 3em 6em #0f1f3726;
+  box-shadow: var(--shadow-soft);
   animation: gv-pass 9s cubic-bezier(0.55, 0, 0.3, 1) infinite;
 }
 .gv-card-2 { animation-delay: -3s; }
@@ -1062,10 +1058,10 @@ a.ag-card:hover .ag-card-arrow {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: 99px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
@@ -1083,10 +1079,10 @@ a.ag-card:hover .ag-card-arrow {
   list-style: none;
   display: grid;
   gap: 6px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 .gv-steps li {
   display: flex;
@@ -1111,7 +1107,7 @@ a.ag-card:hover .ag-card-arrow {
 }
 :root[data-theme="dark"] .gv-gate {
   border-color: #ffffff59;
-  box-shadow: 0 2em 5em #0000004d, inset 0 0 3em #ffffff14;
+  box-shadow: var(--shadow-soft);
 }
 @keyframes gv-in { from { opacity: 0; transform: translateY(12px); } }
 /* Three cards share this loop, 3s apart: every 3s they all step one gate forward
@@ -1126,7 +1122,7 @@ a.ag-card:hover .ag-card-arrow {
 }
 @keyframes gv-gate {
   0%, 36%, 100% { border-color: #ffffffb3; }
-  8%, 28% { border-color: var(--gv-accent); box-shadow: 0 0 4em color-mix(in srgb, var(--gv-accent) 45%, transparent); }
+  8%, 28% { border-color: var(--gv-accent); box-shadow: none; }
 }
 @keyframes gv-step {
   0%, 36%, 100% { color: var(--muted); }

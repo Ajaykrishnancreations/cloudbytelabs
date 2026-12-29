@@ -19,6 +19,7 @@ import "./flow.css";
 import "./books.css";
 import "./glass.css";
 import "./light.css";
+import "./craft.css";
 import App from "./App";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

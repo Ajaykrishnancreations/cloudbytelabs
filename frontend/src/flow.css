@@ -11,7 +11,7 @@
   grid-template-columns: minmax(260px, 0.85fr) 1.4fr;
   gap: 40px;
   padding: 40px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background-color: var(--flow-bg);
   background-image: radial-gradient(var(--flow-dot) 1px, transparent 1.2px);
   background-size: 28px 28px;
@@ -32,9 +32,9 @@
   display: grid;
   gap: 14px;
   padding: 26px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--flow-pill) 85%, transparent);
-  box-shadow: 0 1px 0 var(--flow-line), 0 20px 50px #0c1d3614;
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(8px);
 }
 .flow-eyebrow,
@@ -72,7 +72,7 @@
 .flow-tag {
   display: inline-block;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 11px;
   color: var(--flow-accent);
   background: color-mix(in srgb, var(--flow-accent) 12%, transparent);
@@ -128,7 +128,7 @@
 .flow-progress {
   stroke: var(--flow-accent);
   stroke-width: 2;
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--flow-accent) 45%, transparent));
+  filter: none;
 }
 .flow-nodes {
   list-style: none;
@@ -146,11 +146,11 @@
   gap: 10px;
   padding: 7px 16px 7px 7px;
   border: 1px solid var(--flow-line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   white-space: nowrap;
   color: var(--flow-ink);
   background: var(--flow-pill);
-  box-shadow: 0 6px 18px #0c1d3610;
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
   transition:
     border-color 0.35s,
@@ -165,7 +165,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   color: var(--flow-ink);
   background: color-mix(in srgb, var(--flow-line) 80%, transparent);
   transition:
@@ -192,11 +192,11 @@
 .flow-node.is-current .flow-status {
   color: #fff;
   background: var(--flow-accent);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--flow-accent) 60%, transparent);
+  box-shadow: none;
   animation: flow-pulse 1.8s ease-out infinite;
 }
 .flow-node.is-current button {
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--flow-accent) 25%, transparent);
+  box-shadow: var(--shadow-soft);
 }
 .flow-node.is-milestone .flow-status {
   color: #7a4b00;
@@ -209,7 +209,7 @@
 }
 @keyframes flow-pulse {
   to {
-    box-shadow: 0 0 0 10px transparent;
+    box-shadow: none;
   }
 }
 @media (max-width: 860px) {
@@ -249,7 +249,7 @@
   .flow-status {
     width: 22px;
     height: 22px;
-    border-radius: 7px;
+    border-radius: var(--radius);
   }
 }
 
@@ -261,11 +261,11 @@
   --flow-accent: #1a76ff;
 }
 .flow-progress {
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--flow-accent) 35%, transparent));
+  filter: none;
 }
 .flow-node.is-current button,
 .flow-node.is-milestone.is-current button {
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--flow-accent) 22%, transparent);
+  box-shadow: var(--shadow-soft);
 }
 .flow-node.is-milestone button {
   border-color: #e9c46a;

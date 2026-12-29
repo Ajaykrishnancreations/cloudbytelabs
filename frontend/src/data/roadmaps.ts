@@ -20,7 +20,7 @@ const salesforce: Record<string, [string, string]> = {
   ],
   Security: [
     "Give the right people the right access",
-    "Practise sharing rules, field-level security and permissions. Design access deliberately, not as an afterthought.",
+    "Practise sharing rules, field-level security and permissions. Plan who can see what before you build.",
   ],
   Automation: [
     "Make everyday work flow",
@@ -224,7 +224,7 @@ const teaching: Record<string, [string, string]> = {
   ],
   "Practise every concept": [
     "Learn it, then use it",
-    "Guided practice follows every concept so you build skills, not just notes.",
+    "Guided practice follows every concept so you finish each topic having built something.",
   ],
   "Build assignments": [
     "Apply what you learn",

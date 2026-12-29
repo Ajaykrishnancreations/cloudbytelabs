@@ -18,7 +18,7 @@
 .scene-fallback img {
   width: min(320px, 60%);
   height: auto;
-  filter: drop-shadow(0 0 50px #0059de66);
+  filter: none;
 }
 
 /* Hero */
@@ -114,7 +114,7 @@
   backdrop-filter: blur(8px);
 }
 .hero-cinematic .button:not(.secondary) {
-  box-shadow: 0 10px 30px #1d5bb766;
+  box-shadow: var(--shadow-soft);
 }
 .scroll-cue {
   position: absolute;
@@ -135,7 +135,7 @@
   width: 22px;
   height: 36px;
   border: 1.5px solid #7e9ac488;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 .scroll-cue span:after {
   content: "";
@@ -186,11 +186,9 @@
   place-items: center;
   width: 108px;
   height: 108px;
-  border-radius: 28px;
+  border-radius: var(--radius);
   background: #040f1f;
-  box-shadow:
-    0 0 0 1px #21477faa,
-    0 0 80px #0059de55;
+  box-shadow: 0 0 0 1px #21477faa;
 }
 .brand-loader-mark img {
   width: 82px;
@@ -329,7 +327,7 @@
 .hero-courses button {
   min-height: 32px;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--line, #cfdcef);
   background: transparent;
   color: inherit;

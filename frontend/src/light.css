@@ -80,7 +80,7 @@
   inset: 0;
   border-radius: 50%;
   border: 1.5px solid #94bfff55;
-  box-shadow: 0 0 30px #1271ff22;
+  box-shadow: none;
 }
 .manifesto-orbits i:nth-child(2) {
   inset: 14%;
@@ -101,7 +101,7 @@
   margin-left: -6px;
   border-radius: 50%;
   background: #ffc247;
-  box-shadow: 0 0 18px #ffc247;
+  box-shadow: none;
 }
 :root[data-theme="light"] .manifesto {
   color: var(--l-ink);
@@ -153,7 +153,7 @@
 }
 :root[data-theme="light"] .services-grid li:hover {
   background: var(--l-card);
-  box-shadow: 0 14px 36px #0c1d3614, inset 0 0 0 1px #ffffff;
+  box-shadow: inset 0 0 0 1px #ffffff, var(--shadow-soft);
 }
 :root[data-theme="light"] .service-icon {
   color: #1b509f;
@@ -167,7 +167,7 @@
   background:
     radial-gradient(ellipse at 78% 50%, #c4dcff 0, transparent 60%),
     var(--l-bg);
-  box-shadow: 0 24px 60px #0c1d3614, 0 0 0 1px var(--l-line);
+  box-shadow: 0 0 0 1px var(--l-line), var(--shadow-soft);
 }
 :root[data-theme="light"] .sf-world h2 {
   color: var(--l-ink);
@@ -186,7 +186,7 @@
   color: var(--l-ink);
   background: var(--l-card);
   border-color: #ffffff;
-  box-shadow: 0 4px 14px #0c1d360d;
+  box-shadow: var(--shadow-soft);
 }
 
 /* CTA portal */
@@ -196,7 +196,7 @@
   background:
     radial-gradient(ellipse at 82% 50%, #c4dcff 0, transparent 60%),
     var(--l-bg);
-  box-shadow: 0 24px 60px #0c1d3614, 0 0 0 1px var(--l-line);
+  box-shadow: 0 0 0 1px var(--l-line), var(--shadow-soft);
 }
 :root[data-theme="light"] .cta-portal h2 {
   color: var(--l-ink);
@@ -287,10 +287,10 @@
 .fab-card .fab-art {
   color: #fff;
   border: 0;
-  box-shadow: 0 8px 18px #1d5bb755;
+  box-shadow: var(--shadow-soft);
 }
 .fab-card .fab-art.typing {
-  box-shadow: 0 8px 18px #2fd36b55;
+  box-shadow: var(--shadow-soft);
 }
 /* Even rhythm between the three manifesto lines */
 .manifesto-words {
@@ -302,4 +302,27 @@
 }
 .manifesto-word {
   line-height: 1;
+}
+
+/* Orbit core: full CloudLight logo (navy text in light theme, white text in dark). */
+:root[data-theme] .orbit-core img.orbit-logo {
+  width: 80%;
+  height: auto;
+  margin: 0;
+  image-rendering: auto;
+  padding: 0;
+  animation: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+}
+:root[data-theme="light"] .orbit-logo-on-dark,
+:root[data-theme="dark"] .orbit-logo-on-light {
+  display: none;
+}
+:root[data-theme] .orbit-core {
+  width: calc(var(--r) * 0.98);
+  place-content: center;
+  place-items: center;
 }

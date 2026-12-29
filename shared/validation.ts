@@ -39,16 +39,3 @@ export const leadSchema = z
       ctx.addIssue({ code: "custom", path: ["message"], message: "Please type your question." });
   });
 export type Lead = z.infer<typeof leadSchema>;
-export const chatSchema = z.object({
-  message: z.string().trim().min(1).max(1500),
-  language: z.enum(["en", "ta", "hi", "ml", "kn"]).default("en"),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().max(4000),
-      }),
-    )
-    .max(12)
-    .default([]),
-});

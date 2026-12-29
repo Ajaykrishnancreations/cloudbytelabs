@@ -14,6 +14,9 @@ import {
   BookOpen,
   GitPullRequest,
   Briefcase,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import { courses, faqs, learningSteps, site, track } from "../data/site";
 import {
@@ -127,7 +130,8 @@ function Course({ slug }: { slug: string }) {
             ))}
           </div>
           <a className="button" href="#curriculum">
-            {t("curriculum")} ↓
+            {t("curriculum")}
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
           <Button secondary to={`/contact?course=${c.slug}&source=${c.slug}`}>
             {t("mentor")}
@@ -212,7 +216,8 @@ function Course({ slug }: { slug: string }) {
                 ))}
               </ul>
               <Link className="text-link" to={`/projects?project=${c.slug}`}>
-                {t("viewProject")} →
+                {t("viewProject")}
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -268,7 +273,7 @@ function Projects() {
         <p className="notice">
           {t("projectDisclosure", {
             defaultValue:
-              "These are proposed curriculum projects and illustrative interface previews, not deployed customer applications or verified student work.",
+              "These are proposed curriculum projects with sample interface previews. None of them is a live customer application or verified student work.",
           })}
         </p>
       </section>
@@ -432,7 +437,7 @@ function Trainers() {
       <PageHero
         eyebrow={t("trainers")}
         title={t("trainerHeadline", {
-          defaultValue: "A mentor, not just a lesson.",
+          defaultValue: "Learn beside someone who does the job.",
         })}
         description={t("trainerDescription", {
           defaultValue:
@@ -453,7 +458,8 @@ function Trainers() {
                 })}
               </p>
               <Link to={`/contact?course=${c.slug}`} className="text-link">
-                {t("mentor")} ↗
+                {t("mentor")}
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </article>
           ))}

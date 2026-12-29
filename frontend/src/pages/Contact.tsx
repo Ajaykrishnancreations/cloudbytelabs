@@ -358,7 +358,7 @@ function ContactForm() {
           </div>
           <ul className="cx-assure">
             <li>
-              <ShieldCheck size={18} /> No obligation, no sales pressure
+              <ShieldCheck size={18} /> The first call is free
             </li>
             <li>
               <Lock size={18} /> NDA on request

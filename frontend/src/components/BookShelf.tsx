@@ -196,7 +196,11 @@ function Reader({
             ))}
           </ol>
           <h4>Learning roadmap</h4>
-          <p className="reader-path">{course.roadmap.join("  →  ")}</p>
+          <ol className="reader-path">
+            {course.roadmap.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
           <h4>Curriculum project</h4>
           <p>
             <strong>{course.project.title}.</strong> {course.project.problem}

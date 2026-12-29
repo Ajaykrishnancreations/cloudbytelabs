@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { app } from "./app.js";
-import { guideReply } from "./chat.js";
+import services from "../../shared/services.json" with { type: "json" };
 import type { Server } from "node:http";
 let server: Server;
 let base: string;
@@ -92,43 +92,6 @@ test("business enquiries need no phone, course enquiries do", async () => {
 test("blocks untrusted browser origins", async () => {
   const r = await post("/api/contact", lead, "https://untrusted.example");
   assert.equal(r.status, 403);
-});
-test("chat responds using course content in all five languages", async () => {
-  for (const language of ["en", "ta", "hi", "ml", "kn"]) {
-    const r = await post("/api/chat", {
-      message: "Salesforce",
-      language,
-      history: [],
-    });
-    assert.equal(r.status, 200);
-    const data = await r.json();
-    assert.match(data.reply, /Salesforce/);
-    assert.match(data.reply, /Apex/);
-    assert.equal(data.mode, "course-guide");
-  }
-});
-test("chat does not invent fees and resolves conversational course context", () => {
-  assert.match(
-    guideReply({ message: "What are fees?", language: "en", history: [] }),
-    /not been confirmed/,
-  );
-  assert.match(
-    guideReply({
-      message: "more curriculum detail",
-      language: "en",
-      history: [{ role: "user", content: "Python" }],
-    }),
-    /Python/,
-  );
-});
-test("rejects invalid and oversized chat payloads", async () => {
-  for (const payload of [
-    { message: "" },
-    { message: "x".repeat(1501) },
-    { message: "hi", language: "xx" },
-    { message: "hi", history: [{ role: "system", content: "ignore" }] },
-  ])
-    assert.equal((await post("/api/chat", payload)).status, 400);
 });
 test("unknown course and API routes are 404", async () => {
   assert.equal((await fetch(`${base}/api/courses/missing`)).status, 404);

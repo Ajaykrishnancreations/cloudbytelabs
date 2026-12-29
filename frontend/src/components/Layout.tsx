@@ -13,7 +13,15 @@ export function Logo() {
     <Link className="logo" to="/" aria-label="CloudLight Solutions home">
       <span className="logo-mark">
         <img
+          className="mark-dark-tile"
           src="/brand/cloudlight-mark.webp"
+          alt=""
+          width="256"
+          height="171"
+        />
+        <img
+          className="mark-light-tile"
+          src="/brand/cloudlight-mark-on-light.png"
           alt=""
           width="256"
           height="171"

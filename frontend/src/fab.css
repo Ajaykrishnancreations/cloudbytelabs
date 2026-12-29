@@ -17,13 +17,11 @@
   width: max-content;
   max-width: 280px;
   padding: 12px 16px 12px 12px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   color: var(--ink, #142135);
   background: color-mix(in srgb, var(--surface-raised, #fff) 92%, transparent);
   backdrop-filter: blur(12px);
-  box-shadow:
-    0 18px 40px #0c1d362e,
-    inset 0 0 0 1px var(--line, #d8e1f0);
+  box-shadow: inset 0 0 0 1px var(--line, #d8e1f0), var(--shadow-soft);
   opacity: 0;
   pointer-events: none;
   transform: translate(10px, -50%) scale(0.92) rotateY(-14deg);
@@ -56,7 +54,7 @@
   width: 42px;
   height: 42px;
   flex: none;
-  border-radius: 12px;
+  border-radius: var(--radius);
   color: #fff;
   background: linear-gradient(135deg, #1271ff, #1c4583);
 }
@@ -111,7 +109,7 @@
 .fab-greeter-actions > * {
   padding: 7px 11px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -175,7 +173,7 @@
   margin-left: calc(-2.5px * var(--s));
   border-radius: 50%;
   background: #ffc247;
-  box-shadow: 0 0 calc(6px * var(--s)) #ffc247;
+  box-shadow: none;
   animation: antenna 1.6s ease-in-out infinite;
 }
 .bot3d-head {
@@ -186,9 +184,7 @@
   height: calc(16px * var(--s));
   border-radius: calc(6px * var(--s));
   background: linear-gradient(160deg, #ffffff, #c3d6f2);
-  box-shadow:
-    inset 0 calc(-2px * var(--s)) 0 #98b4dd,
-    0 calc(2px * var(--s)) calc(4px * var(--s)) #081a3444;
+  box-shadow: inset 0 calc(-2px * var(--s)) 0 #98b4dd, var(--shadow-soft);
 }
 .bot3d-visor {
   position: absolute;
@@ -204,7 +200,7 @@
   height: calc(4.5px * var(--s));
   border-radius: 50%;
   background: #5cf0ff;
-  box-shadow: 0 0 calc(4px * var(--s)) #5cf0ff;
+  box-shadow: none;
   animation: blink 4s infinite;
 }
 .bot3d-mouth {
@@ -284,7 +280,7 @@
   width: 40px;
   height: 40px;
   flex: none;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: linear-gradient(135deg, #1c4583, #040f1f);
 }
 .chat-panel {

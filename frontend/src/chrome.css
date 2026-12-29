@@ -7,7 +7,7 @@
   isolation: isolate;
   color: #fff;
   border: 1px solid #21477f66;
-  border-radius: 22px;
+  border-radius: var(--radius);
   padding-block: 64px;
   background:
     radial-gradient(ellipse at 82% 50%, #14418677, transparent 60%),
@@ -64,7 +64,7 @@
 .portal-rings i:nth-child(3) {
   inset: 105px;
   animation-duration: 4s;
-  box-shadow: 0 0 80px 20px #0059de44;
+  box-shadow: none;
 }
 @keyframes portal-spin {
   to {
@@ -153,7 +153,7 @@
 }
 .header-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px #1d5bb755;
+  box-shadow: var(--shadow-soft);
 }
 
 /* Footer */
@@ -172,7 +172,7 @@
   height: 150px;
   margin: -6px -6px 14px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: radial-gradient(circle at 50% 60%, #133465, #040f1f 75%);
 }
 .mentor-3d:before {

@@ -51,7 +51,7 @@
   height: 2px;
   margin-left: calc(min(420px, 70vw) / -2);
   background: linear-gradient(90deg, transparent, #ffc247, transparent);
-  box-shadow: 0 0 20px #ffb02088;
+  box-shadow: none;
   transform: scaleX(0);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -121,7 +121,7 @@
   grid-template-columns: 1fr 1fr;
   min-height: 560px;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: var(--radius);
   color: #fff;
   background:
     radial-gradient(ellipse at 75% 50%, #082655, transparent 65%),
@@ -201,7 +201,7 @@
 }
 .service-tilt {
   padding: 22px 12px;
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 .services-grid li {
   padding: 0;
@@ -245,7 +245,7 @@
   --tone: #074bb0;
 }
 .learning-photo {
-  box-shadow: 0 30px 60px color-mix(in srgb, var(--tone, #1d5bb7) 30%, transparent);
+  box-shadow: var(--shadow-soft);
   transition: box-shadow 0.6s;
 }
 .illustrative-note {
@@ -365,7 +365,7 @@
   0%,
   24% {
     background: #1271ff;
-    box-shadow: 0 0 10px #1271ff88;
+    box-shadow: none;
   }
   25%,
   100% {
@@ -385,7 +385,7 @@
   height: 14px;
   clip-path: polygon(0 0, 0 100%, 30% 72%, 55% 100%, 68% 92%, 44% 64%, 82% 62%);
   background: #0b1729;
-  filter: drop-shadow(0 1px 0 #fff);
+  filter: none;
   animation: cursor-move 6s ease-in-out infinite;
 }
 .mock-cursor:after {

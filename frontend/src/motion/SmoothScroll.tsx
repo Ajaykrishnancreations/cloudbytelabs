@@ -18,7 +18,12 @@ export default function SmoothScroll() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (!location.hash) window.scrollTo(0, 0);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    lenis = new Lenis({ lerp: 0.11, anchors: { offset: -90 } });
+    lenis = new Lenis({
+      lerp: 0.11,
+      anchors: { offset: -90 },
+      // These scroll on their own; without this the wheel moves the page behind them.
+      prevent: (node) => node.matches(".chat-panel, .mobile-menu, .mega-menu, .campus-body"),
+    });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(raf);

@@ -1,0 +1,409 @@
+/* Craft layer, loaded last: the sitewide rules for colour, type, shape and motion.
+   Accent blue marks things you can click. Everything else stays neutral. */
+:root {
+  --radius: 12px;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.09);
+}
+:root[data-theme] {
+  --shadow: var(--shadow-soft);
+  --glass-shadow: var(--shadow-soft);
+}
+:root[data-theme="light"] {
+  --page: #ffffff;
+  --surface: #f6f6f7;
+  --surface-raised: #ffffff;
+  --surface-hover: #efeff1;
+  --surface-accent: #f1f1f3;
+  --ink: #1b1b22;
+  --muted: #282831;
+  --quiet: #5c5c68;
+  --line: #e2e2e7;
+  --link: #1d5bb7;
+  --icon: #5c5c68;
+  --hero-bg: #f6f6f7;
+  --page-wash: #ffffff;
+  --heading-gradient: linear-gradient(#1b1b22, #1b1b22);
+  --glass-edge: #e2e2e7;
+  --l-bg: #f6f6f7;
+  --l-ink: #1b1b22;
+  --l-muted: #282831;
+  --l-eyebrow: #5c5c68;
+  --l-gold: #5c5c68;
+  --l-line: #e2e2e7;
+  --gold: #5c5c68;
+  --gold-soft: #f1f1f3;
+}
+:root[data-theme="dark"] {
+  --quiet: #a3b5cf;
+  --icon: #a3b5cf;
+  --hero-bg: #040f1f;
+  --page-wash: #040f1f;
+  --heading-gradient: linear-gradient(#eaf1fb, #eaf1fb);
+  --gold: #a3b5cf;
+  --gold-soft: #18263a;
+}
+
+/* Headings */
+:root[data-theme] :is(h1, h2) {
+  letter-spacing: -0.025em;
+}
+:root[data-theme] :is(.intro-title, .ag-hero-title) em {
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Hero copy: about 12 words a line, always left-aligned */
+:root[data-theme] :is(.intro-description, .st-lead, .page-hero p:not(.eyebrow)) {
+  max-width: 60ch;
+  text-align: left;
+}
+.st-hero-copy,
+.ag-head.is-center,
+.campus-head,
+.services-head,
+.services-grid li,
+.empty-state,
+.not-found,
+.chat-note {
+  text-align: left;
+}
+.st-hero-copy .ag-crumbs,
+.st-hero-copy .st-actions,
+.st-points,
+.ag-head.is-center {
+  justify-content: flex-start;
+}
+.st-hero-copy .st-lead {
+  margin-inline: 0;
+}
+
+/* Press-down on anything that behaves like a button */
+:root[data-theme] :is(.button, .header-cta) {
+  transition:
+    transform 0.14s ease-out,
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+:root[data-theme] :is(.button, .header-cta):active {
+  transform: translateY(1px) scale(0.975);
+}
+:root[data-theme] button:not(.button):not(:disabled):active {
+  scale: 0.975;
+  transition: scale 0.1s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] :is(.button, .header-cta, button):active {
+    transform: none;
+    scale: none;
+  }
+}
+
+.reader-path {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Labels, icons and badges you cannot click stay neutral */
+:root[data-theme] :is(.eyebrow, .intro-eyebrow, .flow-eyebrow, .flow-tag, .shelf-kicker, .shelf-kicker em, .ag-kicker, .ag-tags, .ag-tags span, .ag-mini-tags li, .orbit-focus-head p, .orbit-focus-count, .st-step-num, .st-card small, .gv-card small, .gv-card-tags span, .service-tags span, .code-header span),
+:root[data-theme] :is(.gv-card, .gv-pill, .gv-pill-a, .ag-card, .intro-points, .st-points, .st-steps, .st-card, .cx-assure, .check-list, .feature-points, .benefit-icon, .mentor-card, .mock-sidebar) svg:not(a svg):not(button svg) {
+  color: var(--quiet);
+}
+:root[data-theme] :is(.ag-cta, .cta-panel, .footer-x) .eyebrow,
+:root[data-theme] .ag-cta .intro-points svg {
+  color: #b9c2d0;
+}
+:root[data-theme] :is(.gv-num, .ag-num, .orbit-focus-icon, .service-card-icon) {
+  background: var(--surface-accent);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+:root[data-theme] .orbit-focus-icon svg,
+:root[data-theme] .service-card-icon svg {
+  color: var(--ink);
+}
+:root[data-theme] .intro-eyebrow > span {
+  background: var(--quiet);
+  box-shadow: none;
+}
+:root[data-theme] :is(.orbit-focus-progress, .flow-meter span) {
+  background: var(--quiet);
+}
+:root[data-theme] .orbit-ring {
+  border-color: var(--line);
+}
+
+/* Flat bands instead of colour washes */
+:root[data-theme] :is(.intro, .page-hero, .ag-hero, .ag-hero.st-hero) {
+  background: var(--hero-bg);
+}
+:root[data-theme] :is(.ag-cta, .cta-panel.cta-portal) {
+  background: #101a2b;
+  border-color: #232e41;
+}
+:root[data-theme] .portal-rings {
+  display: none;
+}
+
+/* Same corner on every control and card */
+:root[data-theme] :is(.header-cta, .float-action, .fab-close, .orbit-focus-link, .campus-controls button, .tech-chips span, .mock-toolbar) {
+  border-radius: var(--radius);
+}
+:root[data-theme] .mock-toolbar {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+:root[data-theme] .cta-panel.cta-portal h2 {
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: currentColor;
+}
+:root[data-theme] .cta-panel.cta-portal p:not(.eyebrow) {
+  color: #c9d2df;
+}
+:root[data-theme] .ag-card :is(.ag-kicker, .ag-tags),
+:root[data-theme] .page-hero .eyebrow {
+  color: var(--quiet);
+}
+:root[data-theme="light"] :is(.flow-eyebrow, .flow-tag) {
+  color: #45454f;
+}
+:root[data-theme] :is(.intro-copy .intro-description, .ag-hero-grid .st-lead, .ag-hero .intro-description) {
+  max-width: 72ch;
+  font-size: 16px;
+}
+.ag-strip {
+  text-align: left;
+}
+.ag-strip > p {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+:root[data-theme] .flow-panel .flow-eyebrow,
+:root[data-theme] .flow-detail .flow-tag,
+:root[data-theme] .campus-path b,
+:root[data-theme] .gv-steps span,
+:root[data-theme] :is(.st-card-chips, .ag-service, .ag-chips) span:not(:has(svg)) {
+  color: var(--quiet);
+}
+:root[data-theme="light"] .flow-panel :is(.flow-eyebrow, .flow-tag) {
+  color: #45454f;
+}
+:root[data-theme] .ag-band {
+  background: var(--surface);
+}
+:root[data-theme] .ag-outcome > svg {
+  background: var(--surface-accent);
+  color: var(--ink);
+}
+:root[data-theme] .nav-indicator {
+  background: var(--link);
+}
+:root[data-theme] .orbit-beam {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line);
+}
+.ag-strip > p {
+  width: min(1220px, calc(100% - 100px));
+  max-width: none;
+}
+@media (max-width: 900px) {
+  .ag-strip > p {
+    width: calc(100% - 40px);
+  }
+}
+:root[data-theme] .cx-next li > span,
+:root[data-theme] .campus-switch button[aria-selected="false"] b,
+:root[data-theme] .ag-service :is(ul li, .ag-chips *) {
+  color: var(--quiet);
+}
+
+/* Logo tile: dark tile in the light theme, white tile in the dark theme */
+.logo-mark .mark-light-tile {
+  display: none;
+}
+:root[data-theme="dark"] .logo-mark {
+  background: #ffffff;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .logo-mark .mark-dark-tile {
+  display: none;
+}
+:root[data-theme="dark"] .logo-mark .mark-light-tile {
+  display: block;
+}
+
+/* "Solutions": normal letter spacing, S lined up under the C of Cloud */
+.logo-word small {
+  margin-left: 1px;
+  letter-spacing: 0.04em;
+}
+
+/* Chat suggestions: the eight services, grouped as in the Services menu */
+.chat-suggestions {
+  flex-direction: column;
+  gap: 14px;
+}
+.chat-suggestions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chat-suggestions small {
+  flex-basis: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+/* Touch screens have no hover: the card slid under the finger and swallowed the tap */
+@media (hover: none) {
+  .fab .fab-card {
+    display: none;
+  }
+}
+
+.chat-messages {
+  overscroll-behavior: contain;
+}
+/* Title sits next to the logo; the controls go to the far side */
+.chat-header > div:last-child {
+  margin-left: auto;
+}
+
+/* Email and chat buttons: one size on every screen */
+.floating-actions .float-action,
+.floating-actions .float-action.chat-trigger {
+  width: 48px;
+  height: 48px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* First-visit hello: a speech bubble pointing at the robot */
+.fab-bot {
+  position: relative;
+}
+.fab-bot:is(.is-hello, .is-closed) .fab-greeter {
+  display: none;
+}
+.fab-hello {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  width: 270px;
+  max-width: calc(100vw - 92px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 2px var(--radius);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-soft);
+  transform-origin: bottom right;
+  animation: hello-in 0.25s ease-out;
+}
+.fab-hello:after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 14px;
+  width: 12px;
+  height: 12px;
+  border: solid var(--line);
+  border-width: 1px 1px 0 0;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.fab-hello button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fab-hello-text {
+  flex: 1;
+  padding: 14px 0 14px 16px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink);
+}
+.fab-hello-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: var(--quiet);
+}
+.fab-hello-close:hover {
+  color: var(--ink);
+}
+.float-action.chat-trigger {
+  position: relative;
+}
+.fab-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--page);
+  border-radius: 50%;
+  background: #c93a2b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+@keyframes hello-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab-hello {
+    animation: none;
+  }
+}
+
+/* Quick replies under the latest answer */
+.chat-suggestions.chat-replies {
+  flex-direction: row;
+  gap: 8px;
+}
+.chat-bubble {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.chat-bubble a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:root[data-theme="dark"] .chat-bubble a {
+  color: #8fbaff;
+}
+
+/* Replies are typed out; the full text is there for screen readers from the start */
+.chat-full-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chat-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+}

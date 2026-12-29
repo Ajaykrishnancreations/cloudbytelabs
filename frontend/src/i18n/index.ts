@@ -74,7 +74,7 @@ const en = {
   introPoint1: "Free discovery call",
   introPoint2: "One team from plan to delivery",
   introPoint3: "Your code and IP stay yours",
-  introCore: "ONE TEAM, END TO END",
+  introCore: "One team, end to end",
   introFocus: "IN FOCUS",
   introPick: "Our services",
   servicesEyebrow: "OUR SERVICES",
@@ -156,9 +156,10 @@ const en = {
   contactDescription:
     "Tell us a little about your goals. We’ll help you find a learning path that fits.",
   assistant: "CloudLight Assistant",
-  assistantWelcome:
-    "Hi! I can help you explore our courses, curriculum and career support. What would you like to learn?",
-  chatPlaceholder: "Ask about a course…",
+  chatHello: "Hey there, I'm here to assist you with any doubts you might have.",
+  assistantWelcome: "Hi! How are you? How can I help you today?",
+  chatIdeas: "Suggested replies",
+  chatPlaceholder: "Type a message…",
   chatSend: "Send message",
   thinking: "Thinking…",
   chatError: "I’m having trouble connecting. Please email our team at info@cloudlightsolutions.com.",
@@ -196,8 +197,8 @@ const en = {
   projectBrief: "Project brief",
   skills: "Skills you will practise",
   sampleProject: "Curriculum project • illustrative preview",
-  fees: "For fees and upcoming batches, speak with our team.",
-  chatOffline: "Course guide • live AI when configured",
+  fees: "For pricing and timelines, email our team.",
+  chatOffline: "Services, staffing and training",
 };
 const ta = {
   home: "முகப்பு",
@@ -271,9 +272,9 @@ const ta = {
   contactDescription:
     "உங்கள் இலக்குகளைப் பகிருங்கள். உங்களுக்கு ஏற்ற படிப்பைத் தேர்ந்தெடுக்க உதவுகிறோம்.",
   assistant: "CloudLight உதவியாளர்",
-  assistantWelcome:
-    "வணக்கம்! படிப்புகள், பாடத்திட்டம் மற்றும் வேலைவாய்ப்பு வழிகாட்டல் குறித்து உதவுகிறேன். என்ன கற்க விரும்புகிறீர்கள்?",
-  chatPlaceholder: "படிப்பைப் பற்றி கேளுங்கள்…",
+  assistantWelcome: "வணக்கம்! எப்படி இருக்கீங்க? உங்களுக்கு நான் எப்படி உதவலாம்?",
+  chatIdeas: "பரிந்துரைகள்",
+  chatPlaceholder: "செய்தியை எழுதுங்கள்…",
   chatSend: "செய்தி அனுப்புங்கள்",
   thinking: "யோசிக்கிறேன்…",
   chatError: "இணைப்பில் சிக்கல். info@cloudlightsolutions.com என்ற முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள்.",
@@ -310,8 +311,8 @@ const ta = {
   projectBrief: "திட்ட விவரம்",
   skills: "நீங்கள் பயிற்சி செய்யும் திறன்கள்",
   sampleProject: "பாடத்திட்டத் திட்டம் • விளக்க முன்னோட்டம்",
-  fees: "கட்டணம் மற்றும் அடுத்த வகுப்புகளுக்கு எங்கள் குழுவுடன் பேசுங்கள்.",
-  chatOffline: "பாட வழிகாட்டி • அமைத்தால் நேரடி AI",
+  fees: "கட்டணம் மற்றும் காலக்கெடு குறித்து எங்கள் குழுவுக்கு மின்னஞ்சல் அனுப்புங்கள்.",
+  chatOffline: "சேவைகள், பணியாளர்கள், பயிற்சி",
 };
 const hi = {
   home: "होम",
@@ -382,9 +383,9 @@ const hi = {
   contactTitle: "अपने अगले अध्याय की शुरुआत करें।",
   contactDescription: "अपने लक्ष्य बताएँ। हम सही कोर्स चुनने में मदद करेंगे।",
   assistant: "CloudLight सहायक",
-  assistantWelcome:
-    "नमस्ते! मैं कोर्स, पाठ्यक्रम और करियर सहायता की जानकारी दे सकता हूँ। आप क्या सीखना चाहेंगे?",
-  chatPlaceholder: "कोर्स के बारे में पूछें…",
+  assistantWelcome: "नमस्ते! आप कैसे हैं? मैं आपकी क्या मदद कर सकता हूँ?",
+  chatIdeas: "सुझाव",
+  chatPlaceholder: "संदेश लिखें…",
   chatSend: "संदेश भेजें",
   thinking: "सोच रहा हूँ…",
   chatError: "कनेक्शन में समस्या है। कृपया info@cloudlightsolutions.com पर ईमेल करें।",
@@ -420,8 +421,8 @@ const hi = {
   projectBrief: "प्रोजेक्ट विवरण",
   skills: "अभ्यास के कौशल",
   sampleProject: "पाठ्यक्रम प्रोजेक्ट • उदाहरण",
-  fees: "शुल्क और अगले बैच के लिए टीम से संपर्क करें।",
-  chatOffline: "कोर्स गाइड • कॉन्फ़िगर होने पर लाइव AI",
+  fees: "कीमत और समयसीमा के लिए हमारी टीम को ईमेल करें।",
+  chatOffline: "सेवाएँ, स्टाफिंग और प्रशिक्षण",
 };
 const ml = {
   home: "ഹോം",
@@ -494,9 +495,9 @@ const ml = {
   contactDescription:
     "നിങ്ങളുടെ ലക്ഷ്യങ്ങൾ പറയൂ. അനുയോജ്യമായ പഠനപാത കണ്ടെത്താം.",
   assistant: "CloudLight സഹായി",
-  assistantWelcome:
-    "നമസ്കാരം! കോഴ്‌സുകൾ, പാഠ്യപദ്ധതി, കരിയർ സഹായം എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ.",
-  chatPlaceholder: "കോഴ്‌സിനെക്കുറിച്ച് ചോദിക്കൂ…",
+  assistantWelcome: "നമസ്കാരം! സുഖമാണോ? ഞാൻ എങ്ങനെ സഹായിക്കണം?",
+  chatIdeas: "നിർദ്ദേശങ്ങൾ",
+  chatPlaceholder: "സന്ദേശം എഴുതൂ…",
   chatSend: "സന്ദേശം അയക്കൂ",
   thinking: "ആലോചിക്കുന്നു…",
   chatError: "ബന്ധപ്പെടാൻ കഴിയുന്നില്ല. ദയവായി info@cloudlightsolutions.com എന്ന വിലാസത്തിൽ ഇമെയിൽ അയയ്ക്കൂ.",
@@ -532,8 +533,8 @@ const ml = {
   projectBrief: "പ്രോജക്റ്റ് വിവരങ്ങൾ",
   skills: "പരിശീലിക്കുന്ന കഴിവുകൾ",
   sampleProject: "പാഠ്യപദ്ധതി പ്രോജക്റ്റ് • ഉദാഹരണം",
-  fees: "ഫീസിനും അടുത്ത ബാച്ചിനും ടീമുമായി ബന്ധപ്പെടുക.",
-  chatOffline: "കോഴ്‌സ് ഗൈഡ് • സജ്ജമാക്കിയാൽ തത്സമയ AI",
+  fees: "വിലയ്ക്കും സമയക്രമത്തിനും ഞങ്ങളുടെ ടീമിന് ഇമെയിൽ അയയ്ക്കൂ.",
+  chatOffline: "സേവനങ്ങൾ, സ്റ്റാഫിംഗ്, പരിശീലനം",
 };
 const kn = {
   home: "ಮುಖಪುಟ",
@@ -604,9 +605,9 @@ const kn = {
   contactDescription:
     "ನಿಮ್ಮ ಗುರಿಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಸೂಕ್ತ ಕಲಿಕೆಯ ಮಾರ್ಗ ಕಂಡುಕೊಳ್ಳೋಣ.",
   assistant: "CloudLight ಸಹಾಯಕ",
-  assistantWelcome:
-    "ನಮಸ್ಕಾರ! ಕೋರ್ಸ್‌ಗಳು, ಪಠ್ಯಕ್ರಮ ಮತ್ತು ವೃತ್ತಿ ಸಹಾಯದ ಬಗ್ಗೆ ಕೇಳಿ.",
-  chatPlaceholder: "ಕೋರ್ಸ್ ಬಗ್ಗೆ ಕೇಳಿ…",
+  assistantWelcome: "ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಾ? ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
+  chatIdeas: "ಸಲಹೆಗಳು",
+  chatPlaceholder: "ಸಂದೇಶ ಬರೆಯಿರಿ…",
   chatSend: "ಸಂದೇಶ ಕಳುಹಿಸಿ",
   thinking: "ಯೋಚಿಸುತ್ತಿದ್ದೇನೆ…",
   chatError: "ಸಂಪರ್ಕದಲ್ಲಿ ಸಮಸ್ಯೆ. ದಯವಿಟ್ಟು info@cloudlightsolutions.com ಗೆ ಇಮೇಲ್ ಮಾಡಿ.",
@@ -642,8 +643,8 @@ const kn = {
   projectBrief: "ಪ್ರಾಜೆಕ್ಟ್ ವಿವರ",
   skills: "ಅಭ್ಯಾಸ ಮಾಡುವ ಕೌಶಲ್ಯಗಳು",
   sampleProject: "ಪಠ್ಯಕ್ರಮ ಪ್ರಾಜೆಕ್ಟ್ • ಉದಾಹರಣೆ",
-  fees: "ಶುಲ್ಕ ಮತ್ತು ಮುಂದಿನ ಬ್ಯಾಚ್‌ಗಾಗಿ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.",
-  chatOffline: "ಕೋರ್ಸ್ ಗೈಡ್ • ಸಂರಚಿಸಿದಾಗ ನೇರ AI",
+  fees: "ಬೆಲೆ ಮತ್ತು ಸಮಯದ ಬಗ್ಗೆ ನಮ್ಮ ತಂಡಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಿ.",
+  chatOffline: "ಸೇವೆಗಳು, ಸಿಬ್ಬಂದಿ ಮತ್ತು ತರಬೇತಿ",
 };
 let stored = "en";
 try {

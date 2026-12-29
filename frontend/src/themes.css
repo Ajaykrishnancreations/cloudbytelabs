@@ -66,7 +66,7 @@
 }
 :root[data-theme] .header.scrolled {
   background: var(--nav-bg);
-  box-shadow: 0 6px 22px #00000010;
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .desktop-nav,
 :root[data-theme] .language-picker {
@@ -91,7 +91,7 @@
   min-height: 38px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius);
   color: var(--ink);
   background: var(--surface);
   font-size: 12px;
@@ -133,7 +133,7 @@
 :root[data-theme] .floating-tech {
   background: var(--surface-raised);
   border-color: var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme="light"] .tech-salesforce {
   color: #1c4480;
@@ -151,7 +151,7 @@
   color: var(--ink);
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .review-badge > span {
   color: var(--icon);
@@ -163,7 +163,7 @@
 :root[data-theme] .code-window {
   background: var(--code-bg);
   border-color: var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .code-header {
   background: var(--code-head);
@@ -232,7 +232,7 @@
   border-color: var(--line);
 }
 :root[data-theme] .course-card:hover {
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .course-0 {
   background: var(--surface-accent);
@@ -496,7 +496,7 @@
 }
 :root[data-theme] .mega-menu {
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .mega-menu a:hover {
   color: var(--ink);
@@ -524,7 +524,7 @@
 :root[data-theme] .chat-panel {
   background: var(--surface-raised);
   border-color: var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 :root[data-theme] .chat-header {
   background: var(--surface-accent);

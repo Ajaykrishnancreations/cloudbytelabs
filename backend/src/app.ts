@@ -10,10 +10,9 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { MongoClient } from "mongodb";
 import nodemailer from "nodemailer";
-import { leadSchema, chatSchema, type Lead } from "../../shared/validation.js";
+import { leadSchema, type Lead } from "../../shared/validation.js";
 import courses from "../../shared/courses.json" with { type: "json" };
 import faqs from "../../shared/faqs.json" with { type: "json" };
-import { chatReply } from "./chat.js";
 export const app = express();
 app.disable("x-powered-by");
 if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
@@ -75,8 +74,6 @@ app.get("/api/health", (_req, res) =>
   res.json({
     status: "ok",
     storage: process.env.MONGODB_URI ? "mongodb" : "local",
-    chat:
-      process.env.AI_API_KEY && process.env.AI_MODEL ? "ai" : "course-guide",
   }),
 );
 app.get("/api/faqs", (_req, res) => res.json(faqs));
@@ -178,38 +175,6 @@ app.post(["/api/contact", "/api/leads"], leadLimiter, async (req, res) => {
       });
   }
 });
-app.post(
-  "/api/chat",
-  rateLimit({
-    windowMs: 60000,
-    limit: 15,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    message: { error: "Please wait a minute before sending more messages." },
-  }),
-  async (req, res) => {
-    const parsed = chatSchema.safeParse(req.body);
-    if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error:
-            "Please send a message of 1–1500 characters in a supported language.",
-        });
-      return;
-    }
-    try {
-      res.json(await chatReply(parsed.data));
-    } catch {
-      res
-        .status(503)
-        .json({
-          error:
-            "The assistant is unavailable. Please email info@cloudlightsolutions.com.",
-        });
-    }
-  },
-);
 app.use("/api", (_req, res) =>
   res.status(404).json({ error: "API route not found" }),
 );

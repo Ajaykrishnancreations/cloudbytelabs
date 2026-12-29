@@ -31,7 +31,10 @@ export default function App() {
             .at(-1)!
             .replaceAll("-", " ");
     document.title = `${name.charAt(0).toUpperCase() + name.slice(1)} | CloudLight Solutions`;
-    const description = `${name} at CloudLight Solutions. Practical Salesforce, MERN Stack, UI/UX and Python training, real projects, mentor guidance and career preparation.`;
+    const training = /^\/(courses|how-we-teach|projects|career-support|trainers|testimonials)/.test(location.pathname);
+    const description = training
+      ? `${name} at CloudLight Solutions. Practical Salesforce, MERN Stack, UI/UX and Python training, real projects, mentor guidance and career preparation.`
+      : `${name} at CloudLight Solutions. Salesforce, ServiceNow, ServiceMax, CRM and ERP advisory, full stack development, quality engineering, IT staffing and corporate training from one CloudLight team.`;
     for (const [attr, key, value] of [
       ["name", "description", description],
       ["property", "og:title", document.title],

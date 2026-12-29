@@ -92,13 +92,23 @@ export default function HomeIntro() {
             <span className="orbit-beam" aria-hidden="true" />
             <div className="orbit-core">
               <img
-                src="/brand/cloudlight-mark.webp"
-                alt=""
-                width="256"
-                height="171"
+                className="orbit-logo orbit-logo-on-light"
+                src="/brand/cloudlight-logo-on-light.png"
+                alt="CloudLight Solutions"
+                width="640"
+                height="394"
+                loading="lazy"
+                decoding="async"
               />
-              <strong>CloudLight</strong>
-              <small>{t("introCore")}</small>
+              <img
+                className="orbit-logo orbit-logo-on-dark"
+                src="/brand/cloudlight-logo-on-dark.png"
+                alt=""
+                width="640"
+                height="394"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <ul aria-label={t("introPick")}>
               {services.map((s, i) => {

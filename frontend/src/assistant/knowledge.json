@@ -1,0 +1,1641 @@
+[
+  {
+    "name": "Salesforce",
+    "also": [
+      "sfdc",
+      "salesforce crm"
+    ],
+    "about": "Salesforce is an online system where a company keeps everything about its customers: who they are, what they bought, what they asked for and what should happen next. Sales, support and marketing all look at the same record, so nobody has to ask the customer twice.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "CRM",
+    "also": [
+      "customer relationship management",
+      "crm software",
+      "crm system"
+    ],
+    "about": "A CRM is one place for everything about your customers: contacts, calls, quotes, orders and complaints. Without one it lives in notebooks, WhatsApp and people's heads. With one, anybody on the team can pick up where the last person left off.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Apex",
+    "also": [
+      "apex code",
+      "apex programming",
+      "apex language",
+      "apex class",
+      "apex classes"
+    ],
+    "about": "Apex is Salesforce's own programming language, and it looks a lot like Java. Developers use it when clicks aren't enough: complex rules, large data jobs, or talking to another system.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Trigger",
+    "also": [
+      "triggers",
+      "apex trigger",
+      "apex triggers"
+    ],
+    "about": "A trigger is a bit of Apex that runs by itself when a record is created, changed or deleted. For example: when a deal is marked won, create the project automatically.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Lightning Web Components",
+    "also": [
+      "lwc",
+      "lightning web component",
+      "web components"
+    ],
+    "about": "Lightning Web Components are how developers build custom screens inside Salesforce, using normal JavaScript and HTML. If the standard page doesn't fit how your team works, an LWC gives them one that does.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Aura",
+    "also": [
+      "aura components",
+      "aura component"
+    ],
+    "about": "Aura is the older way of building custom Salesforce screens. It still runs in many orgs, but new work is normally done in Lightning Web Components because they're faster and use standard JavaScript.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Visualforce",
+    "also": [
+      "visualforce page",
+      "visualforce pages"
+    ],
+    "about": "Visualforce is the original way to build custom Salesforce pages. You still meet it in older orgs, often for PDFs. Most teams move those pages to Lightning Web Components bit by bit.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Flow",
+    "also": [
+      "salesforce flow",
+      "flows",
+      "flow builder",
+      "screen flow",
+      "record triggered flow"
+    ],
+    "about": "Flow is Salesforce's automation tool that you build by drawing steps, with no code. It can send emails, update records, or walk a user through a form. It's usually the first thing to try before writing Apex.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Process Builder",
+    "also": [
+      "workflow rule",
+      "workflow rules",
+      "workflow"
+    ],
+    "about": "Workflow Rules and Process Builder are Salesforce's older automation tools. Salesforce now steers everyone to Flow, so moving old rules across is a common clean-up job.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Object",
+    "also": [
+      "objects",
+      "salesforce object",
+      "salesforce objects",
+      "standard object",
+      "standard objects",
+      "custom object",
+      "custom objects",
+      "sobject"
+    ],
+    "about": "An object in Salesforce is like a table: it holds one kind of thing. Standard objects come ready made, such as Account, Contact, Lead, Opportunity and Case. Custom objects are the ones you add for your own business, say Vehicle or Site Visit, and their names end in __c.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Account",
+    "also": [
+      "accounts",
+      "account object"
+    ],
+    "about": "An Account in Salesforce is a company or person you do business with. Contacts, opportunities and cases all hang off it, so it's the centre of the customer record.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Contact object",
+    "also": [
+      "contact record",
+      "salesforce contact"
+    ],
+    "about": "A Contact in Salesforce is a person, usually someone who works at one of your Accounts.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Lead",
+    "also": [
+      "leads",
+      "lead object"
+    ],
+    "about": "A lead is somebody who might buy but isn't qualified yet, like a person who filled in your web form. When they turn out to be serious, you convert the lead into an account, a contact and an opportunity.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Opportunity",
+    "also": [
+      "opportunities",
+      "opportunity object"
+    ],
+    "about": "An opportunity is a deal in progress. It has a value, a stage and an expected close date, and that's what your sales forecast is built from.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Case",
+    "also": [
+      "cases",
+      "case object",
+      "case management"
+    ],
+    "about": "A case is a customer's question or problem. It gets a number, an owner and a status, so nothing gets forgotten.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Record type",
+    "also": [
+      "record types"
+    ],
+    "about": "Record types let one object behave differently for different situations, for example a different page and picklist values for retail customers and business customers.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Field",
+    "also": [
+      "fields",
+      "custom field"
+    ],
+    "about": "A field is one piece of information on a record, such as a phone number or a due date. In a spreadsheet it would be a column.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Lookup relationship",
+    "also": [
+      "lookup",
+      "master detail",
+      "master detail relationship",
+      "relationship field"
+    ],
+    "about": "Relationships connect objects. A lookup is a loose link: either side can live alone. In a master-detail the child belongs to the parent, follows its security, and is deleted with it.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Junction object",
+    "also": [
+      "many to many"
+    ],
+    "about": "A junction object sits between two objects so each can link to many of the other. Students and courses are the classic example: the junction is the enrolment.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Validation rule",
+    "also": [
+      "validation rules"
+    ],
+    "about": "A validation rule stops people saving bad data. For example, you can't close a deal without a close reason. It shows a message telling them what to fix.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Formula field",
+    "also": [
+      "formula",
+      "formulas"
+    ],
+    "about": "A formula field works itself out from other fields, like a cell with a formula in a spreadsheet. Nobody types into it, so it can't be entered wrongly.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Rollup summary",
+    "also": [
+      "roll up summary",
+      "rollup"
+    ],
+    "about": "A roll-up summary adds up child records on the parent, such as the total value of all invoices on one account.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Profile object",
+    "also": [
+      "salesforce profile",
+      "user profile"
+    ],
+    "about": "A profile is the base set of what a Salesforce user can see and do. Every user has exactly one.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Permission set",
+    "also": [
+      "permission sets",
+      "permission set group"
+    ],
+    "about": "A permission set gives a user extra access on top of their profile. The modern habit is to keep profiles small and hand out access through permission sets.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Role hierarchy",
+    "also": [
+      "salesforce role",
+      "roles in salesforce"
+    ],
+    "about": "The role hierarchy decides whose records you can see. Normally a manager can see the records owned by the people below them.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Sharing rule",
+    "also": [
+      "sharing rules",
+      "owd",
+      "organization wide defaults",
+      "sharing model"
+    ],
+    "about": "Sharing decides who sees which records. You begin with the strictest default, then open things up using the role hierarchy and sharing rules. It's worth getting right early, since it's painful to change later.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Report",
+    "also": [
+      "reports",
+      "salesforce reports"
+    ],
+    "about": "A report is a live list or summary of your data, such as open deals by region. Because it reads the actual records, nobody has to build it again every Monday.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Dashboard",
+    "also": [
+      "dashboards"
+    ],
+    "about": "A dashboard puts several reports on one page as charts and numbers, so a manager can see how things are going in a few seconds.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "SOQL",
+    "also": [
+      "soql query",
+      "salesforce object query language"
+    ],
+    "about": "SOQL is how developers ask Salesforce for data. It looks like SQL. For example: SELECT Name FROM Account WHERE City__c = 'Chennai'.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "SOSL",
+    "also": [],
+    "about": "SOSL is Salesforce's text search. SOQL asks one object an exact question, while SOSL looks for a word across many objects at once.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Governor limits",
+    "also": [
+      "governor limit",
+      "limits in salesforce"
+    ],
+    "about": "Governor limits stop one customer's code from hogging the shared Salesforce servers. For example, one normal transaction may run 100 SOQL queries. Good developers write bulk-friendly code so they never get close.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Batch Apex",
+    "also": [
+      "batch class",
+      "asynchronous apex",
+      "async apex",
+      "queueable",
+      "future method",
+      "queueable apex"
+    ],
+    "about": "These run Apex in the background. Batch works through very large sets of records in chunks, Queueable handles smaller chained jobs, and a future method is the simple older option.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Scheduled Apex",
+    "also": [
+      "schedulable"
+    ],
+    "about": "Scheduled Apex runs a job at a set time, for example a clean-up every night at 2.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Test class",
+    "also": [
+      "test classes",
+      "apex test",
+      "code coverage"
+    ],
+    "about": "Test classes are code that checks your code. Salesforce needs at least 75% of your Apex covered before it goes live, but the real point is catching mistakes before your users do.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Sandbox",
+    "also": [
+      "sandboxes",
+      "developer org",
+      "scratch org"
+    ],
+    "about": "A sandbox is a copy of your Salesforce where you can build and break things safely. Changes are tested there first and only then moved to the real org.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Org",
+    "also": [
+      "salesforce org",
+      "production org"
+    ],
+    "about": "An org is simply your company's own Salesforce: your data, your users, your settings.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Change set",
+    "also": [
+      "change sets",
+      "deployment in salesforce",
+      "salesforce dx",
+      "sfdx",
+      "devops center"
+    ],
+    "about": "These move finished work from a sandbox to the live org. Change sets are the click-based way. Bigger teams use Salesforce DX with Git, so every change is reviewed and can be traced.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "AppExchange",
+    "also": [
+      "managed package",
+      "app exchange"
+    ],
+    "about": "AppExchange is Salesforce's app store. Before building something from scratch, it's worth a look, as somebody may have built it already.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Sales Cloud",
+    "also": [],
+    "about": "Sales Cloud is the part of Salesforce for sales teams: leads, deals, quotes and forecasts. The aim is that nobody asks \"where are we with that customer?\" in a meeting again.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Service Cloud",
+    "also": [],
+    "about": "Service Cloud is Salesforce for support teams. Questions from email, chat and phone become cases, go to the right person, and have a clock on them.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Experience Cloud",
+    "also": [
+      "community cloud",
+      "customer portal",
+      "partner portal"
+    ],
+    "about": "Experience Cloud lets you give customers or partners their own login, so they can check orders, raise requests or find answers without calling you.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Marketing Cloud",
+    "also": [
+      "pardot",
+      "account engagement"
+    ],
+    "about": "Marketing Cloud sends the right message to the right customer, by email and other channels, based on what they've done. Account Engagement, once called Pardot, is the version for business-to-business marketing.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Commerce Cloud",
+    "also": [],
+    "about": "Commerce Cloud is Salesforce's online shop platform, for selling to consumers or to other businesses.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Data Cloud",
+    "also": [
+      "data 360"
+    ],
+    "about": "Data Cloud pulls customer data from many systems into one profile that the rest of Salesforce can use straight away.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Agentforce",
+    "also": [
+      "einstein",
+      "salesforce ai",
+      "agentforce agent"
+    ],
+    "about": "Agentforce is Salesforce's way of building AI agents that do small jobs, like answering a common support question or booking a visit. They work from your own Salesforce data and within limits you set.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "CPQ",
+    "also": [
+      "configure price quote",
+      "revenue cloud"
+    ],
+    "about": "CPQ stands for configure, price, quote. It helps a salesperson put the right products together and send a correct quote, with the discount rules built in.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "MuleSoft",
+    "also": [
+      "mule",
+      "anypoint"
+    ],
+    "about": "MuleSoft connects systems that don't naturally talk to each other, such as Salesforce, SAP and your billing tool. Build a connection once, and other projects can use it too.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Salesforce Integration",
+    "also": [
+      "integration",
+      "integrations",
+      "system integration"
+    ],
+    "about": "Integration means your systems pass information to each other by themselves. An order entered in one place shows up in the others, and nobody types it again.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Salesforce administrator",
+    "also": [
+      "salesforce admin",
+      "salesforce admins",
+      "salesforce administration"
+    ],
+    "about": "A Salesforce admin looks after the system day to day: users, access, fields, reports, automations and fixing small problems. Think of them as the person who keeps the office running, but for your CRM.",
+    "topic": "hire:salesforce-developers"
+  },
+  {
+    "name": "Salesforce developer",
+    "also": [
+      "salesforce developers"
+    ],
+    "about": "A Salesforce developer builds what can't be done with clicks. They write Apex and triggers, build screens in Lightning Web Components, query data with SOQL, connect other systems, and write tests for all of it. They also create the objects and fields that the work needs.",
+    "topic": "hire:salesforce-developers"
+  },
+  {
+    "name": "Salesforce consultant",
+    "also": [
+      "functional consultant",
+      "salesforce consultants",
+      "business analyst"
+    ],
+    "about": "A functional consultant sits between your team and the technical people. They listen to how you work, then turn it into a clear design that can be built.",
+    "topic": "hire:salesforce-developers"
+  },
+  {
+    "name": "Salesforce architect",
+    "also": [
+      "technical architect",
+      "solution architect"
+    ],
+    "about": "An architect designs the big picture: how the data fits together, how systems connect, who can see what, and whether it will still work when you're five times bigger.",
+    "topic": "hire:salesforce-developers"
+  },
+  {
+    "name": "Trailhead",
+    "also": [],
+    "about": "Trailhead is Salesforce's free learning site. It's a good place to have a first look before you decide on a proper course.",
+    "topic": "course:salesforce"
+  },
+  {
+    "name": "Data Loader",
+    "also": [
+      "data import",
+      "data migration",
+      "data import wizard"
+    ],
+    "about": "Data migration means moving your records from the old system into the new one. The moving is the easy part. The cleaning is where the time goes: duplicates, missing values and old formats.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Approval process",
+    "also": [
+      "approval processes",
+      "approvals"
+    ],
+    "about": "An approval process sends a record to the right person for a yes or no, such as a discount above 20 percent, and keeps a history of who decided what.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Queue",
+    "also": [
+      "queues",
+      "assignment rule",
+      "assignment rules",
+      "omni channel"
+    ],
+    "about": "Queues and assignment rules decide who gets the next lead or case, so work is shared out fairly and nothing sits waiting for someone who's on leave.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "Knowledge base",
+    "also": [
+      "salesforce knowledge",
+      "knowledge article"
+    ],
+    "about": "A knowledge base is your collection of approved answers. The support team uses it to reply faster, and customers can use it to help themselves.",
+    "topic": "service:salesforce"
+  },
+  {
+    "name": "ServiceNow",
+    "also": [
+      "service now platform",
+      "now platform"
+    ],
+    "about": "ServiceNow is a platform for handling requests inside a company. A laptop breaks, somebody joins, a system goes down: each one becomes a tracked piece of work with an owner, instead of an email that gets lost.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ITSM",
+    "also": [
+      "it service management",
+      "itsm module"
+    ],
+    "about": "ITSM means IT service management: how an IT team handles problems and requests in an organised way. In ServiceNow it covers incidents, problems, changes and service requests.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ITOM",
+    "also": [
+      "it operations management"
+    ],
+    "about": "ITOM is about keeping systems healthy. It discovers what you have running, watches for warning signs, and links an alert to the service it will affect.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "CMDB",
+    "also": [
+      "configuration management database",
+      "configuration item",
+      "ci in servicenow"
+    ],
+    "about": "The CMDB is the map of your IT: servers, laptops, applications, and how they depend on each other. When something breaks, it tells you what else is about to feel it.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "HRSD",
+    "also": [
+      "hr service delivery"
+    ],
+    "about": "HRSD is ServiceNow for HR. Employees ask about leave, letters or joining formalities in one place, and HR can track every request.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "CSM",
+    "also": [
+      "customer service management"
+    ],
+    "about": "CSM is ServiceNow for your customers rather than your staff. It connects a customer's complaint to the team inside that can fix the cause.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ITAM",
+    "also": [
+      "asset management",
+      "it asset management",
+      "software asset management"
+    ],
+    "about": "IT asset management keeps track of the hardware and software you own: who has it, what it costs, and when it runs out.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "GRC",
+    "also": [
+      "irm",
+      "governance risk and compliance",
+      "integrated risk management"
+    ],
+    "about": "This is about risk and rules. It keeps your policies, controls and audits in one place, so proving you follow them isn't a yearly panic.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Incident",
+    "also": [
+      "incidents",
+      "incident management"
+    ],
+    "about": "An incident is something that has stopped working, like email being down. The goal is to get people working again quickly. Finding out why comes next.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Problem management",
+    "also": [
+      "problem record",
+      "problem in servicenow"
+    ],
+    "about": "Problem management looks for the cause behind repeated incidents. If the same printer fails every week, the incident gets it printing, and the problem stops it from failing.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Change management",
+    "also": [
+      "change request",
+      "change requests"
+    ],
+    "about": "Change management makes sure updates to live systems are planned, checked and approved, so an improvement on Friday doesn't become an outage on Saturday.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Service catalog",
+    "also": [
+      "service catalogue",
+      "catalog item",
+      "catalogue item",
+      "service request"
+    ],
+    "about": "The service catalogue is like an online shop for company requests: a new laptop, software access, a meeting room. Each item starts the right steps behind the scenes.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "SLA",
+    "also": [
+      "service level agreement",
+      "slas"
+    ],
+    "about": "An SLA is a promise about time, such as replying to urgent requests in one hour. ServiceNow runs the clock and warns people before the promise is broken.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Update set",
+    "also": [
+      "update sets"
+    ],
+    "about": "An update set collects the changes made in one ServiceNow instance so they can be moved to another, for example from development to testing.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Business rule",
+    "also": [
+      "business rules"
+    ],
+    "about": "A business rule is server-side logic in ServiceNow that runs when a record is saved or read. It does things like filling in the right group automatically.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Client script",
+    "also": [
+      "client scripts",
+      "ui policy",
+      "ui policies"
+    ],
+    "about": "These run in the user's browser on a ServiceNow form. A UI policy shows, hides or requires fields without code, and a client script does the trickier things.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "GlideRecord",
+    "also": [
+      "glide record",
+      "script include"
+    ],
+    "about": "GlideRecord is how ServiceNow developers read and change data in a script. A script include is reusable server code that other scripts can call.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Flow Designer",
+    "also": [
+      "workflow studio"
+    ],
+    "about": "Flow Designer is ServiceNow's drag-and-drop automation tool. You set what starts it and what happens next, such as asking for approval and then creating a task.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Integration Hub",
+    "also": [
+      "integrationhub",
+      "spoke",
+      "spokes"
+    ],
+    "about": "Integration Hub connects ServiceNow with other tools such as Slack, Jira or Azure, using ready-made pieces called spokes.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Service Portal",
+    "also": [
+      "employee center"
+    ],
+    "about": "The Service Portal is the friendly page where employees raise requests and find answers, without seeing the technical screens behind it.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ATF",
+    "also": [
+      "automated test framework"
+    ],
+    "about": "ATF is ServiceNow's built-in test tool. It clicks through your important steps for you, which makes the regular upgrades far less scary.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "Discovery servicenow",
+    "also": [
+      "servicenow discovery",
+      "service mapping"
+    ],
+    "about": "Discovery finds the devices and applications on your network and adds them to the CMDB. Service mapping then shows which business service depends on which of them.",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ServiceNow developer",
+    "also": [
+      "servicenow developers"
+    ],
+    "about": "A ServiceNow developer builds on the platform. They create forms and catalogue items, write business rules and scripts, automate steps in Flow Designer, connect other tools, and keep it all ready for the next upgrade.",
+    "topic": "hire:servicenow-developers"
+  },
+  {
+    "name": "ServiceNow administrator",
+    "also": [
+      "servicenow admin",
+      "servicenow admins"
+    ],
+    "about": "A ServiceNow admin keeps the platform in order: users, groups, access, catalogue items, small changes and upgrades.",
+    "topic": "hire:servicenow-developers"
+  },
+  {
+    "name": "Ticket",
+    "also": [
+      "tickets",
+      "ticketing system",
+      "ticketing tool",
+      "help desk",
+      "service desk"
+    ],
+    "about": "A ticket is a request with a number. It sounds simple, but it means there's an owner, a status and a history, so you never have to ask \"did anyone look at this?\"",
+    "topic": "service:servicenow"
+  },
+  {
+    "name": "ServiceMax",
+    "also": [
+      "servicemax software"
+    ],
+    "about": "ServiceMax is software for companies that send engineers out to install, repair or maintain equipment. It plans the visit, picks the right person, tells them what's wrong, and records what was done.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Field service",
+    "also": [
+      "field service management",
+      "fsm"
+    ],
+    "about": "Field service is any work done at the customer's place: repairing a lift, servicing a medical scanner, installing a machine. The hard part is getting the right person there with the right part, the first time.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Work order",
+    "also": [
+      "work orders"
+    ],
+    "about": "A work order is the job sheet: which customer, which machine, what's wrong, which parts, and how long it took. In ServiceMax the technician fills it in on a phone or tablet.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Dispatch",
+    "also": [
+      "dispatching",
+      "dispatch console",
+      "scheduling board",
+      "dispatcher"
+    ],
+    "about": "Dispatch means deciding which technician goes to which job and when. The dispatch board shows everybody's day, with skills and distance taken into account.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Asset 360",
+    "also": [
+      "servicemax asset 360"
+    ],
+    "about": "Asset 360 is the ServiceMax product built on Salesforce. It keeps the full story of each machine: where it is, its warranty, and every visit it has ever had.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Installed base",
+    "also": [
+      "install base"
+    ],
+    "about": "Your installed base is every machine of yours that's out there at customers' sites. If you know it well, you can plan maintenance and sell upgrades instead of waiting for things to break.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Preventive maintenance",
+    "also": [
+      "pm plan",
+      "maintenance plan",
+      "planned maintenance"
+    ],
+    "about": "Preventive maintenance is servicing a machine before it breaks, by date or by hours of use. It's nearly always cheaper than an emergency visit.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Entitlement",
+    "also": [
+      "entitlements",
+      "warranty",
+      "service contract",
+      "service contracts"
+    ],
+    "about": "Entitlements tell you what the customer is covered for: is this visit under warranty, in the contract, or should it be billed? The system checks, so the technician doesn't have to argue about it.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "SFM",
+    "also": [
+      "service flow manager",
+      "sfm transaction"
+    ],
+    "about": "SFM is Service Flow Manager in ServiceMax. It lets you build guided steps for technicians and office staff, mostly by setting it up rather than coding.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Field Service Mobile",
+    "also": [
+      "technician app",
+      "servicemax go",
+      "offline app"
+    ],
+    "about": "This is the app technicians carry. It has their jobs, the machine's history and the parts list, and it keeps working in a basement with no signal.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "First time fix",
+    "also": [
+      "first time fix rate"
+    ],
+    "about": "The first-time fix rate is how often the job is done in one visit. When it goes up, customers are happier and your travel costs go down.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "Spare parts",
+    "also": [
+      "parts management",
+      "inventory in servicemax"
+    ],
+    "about": "Parts management tracks what's in the store, in the van and on order, so nobody drives two hours only to find the part is missing.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "ServiceMax consultant",
+    "also": [
+      "servicemax developer",
+      "servicemax consultants",
+      "servicemax developers"
+    ],
+    "about": "A ServiceMax consultant learns how your service team really works and sets up work orders, dispatch, contracts and the mobile app to match. A ServiceMax developer adds the custom logic and connects it to your ERP.",
+    "topic": "hire:servicemax-consultants"
+  },
+  {
+    "name": "Technician",
+    "also": [
+      "technicians",
+      "field engineer",
+      "field engineers"
+    ],
+    "about": "A technician is the person who goes to the customer and does the repair. Good field service software exists to make that person's day easier.",
+    "topic": "service:servicemax"
+  },
+  {
+    "name": "ERP",
+    "also": [
+      "enterprise resource planning",
+      "erp software",
+      "erp system"
+    ],
+    "about": "An ERP runs the inside of a business: accounts, stock, purchasing, production and payroll in one system. If a CRM is about your customers, an ERP is about your operations.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "SAP",
+    "also": [
+      "sap erp",
+      "s 4hana",
+      "sap hana"
+    ],
+    "about": "SAP is one of the best known ERP systems, used by many large companies for finance, purchasing, stock and production.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "CRM and ERP",
+    "also": [
+      "crm erp"
+    ],
+    "about": "Think of it like this: the CRM looks after your customers, so leads, deals and support. The ERP looks after the inside of your business, so accounts, stock and purchasing. Growing companies usually need both, and they work best when the two are connected.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "CRM and ERP advisory",
+    "also": [
+      "crm erp advisory",
+      "erp advisory",
+      "crm advisory",
+      "advisory"
+    ],
+    "about": "Advisory means we help you choose before you spend. We listen to how you work, compare the options against your needs, and can try the best one on a small scale first.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Proof of concept",
+    "also": [
+      "poc",
+      "pilot"
+    ],
+    "about": "A proof of concept is a small trial with your own real cases. It's the cheapest way to find out whether a system suits you before you commit.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Implementation",
+    "also": [
+      "rollout",
+      "crm implementation"
+    ],
+    "about": "Implementation is everything between buying a system and people actually using it: setup, moving data, connecting other tools, testing and training.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Subscription",
+    "also": [
+      "monthly subscription",
+      "saas",
+      "software as a service"
+    ],
+    "about": "A subscription means you pay a regular amount to use the software instead of buying it outright. Updates and hosting are normally part of it.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Requirements gathering",
+    "also": [
+      "discovery phase",
+      "business requirements"
+    ],
+    "about": "This is the listening stage. We find out how you work today, what hurts and what must not change. Skipping it is the most common reason projects go wrong.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Total cost of ownership",
+    "also": [
+      "tco"
+    ],
+    "about": "Total cost of ownership is the real price of a system: licences, setup, support, training and your team's time. A cheap licence can turn out expensive.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Customer data",
+    "also": [
+      "single customer view",
+      "customer 360",
+      "single source of truth"
+    ],
+    "about": "It means everyone sees the same, complete customer record. Sales knows about the open complaint before they call to sell something.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Sales pipeline",
+    "also": [
+      "pipeline",
+      "sales funnel"
+    ],
+    "about": "A pipeline is the list of deals you're working on, arranged by how close each one is to a yes. It shows what's coming in next month, not only what came in last month.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Lead management",
+    "also": [
+      "follow up",
+      "followups",
+      "lead tracking"
+    ],
+    "about": "Lead management means nobody who asked about your product gets forgotten. Each one has an owner, a next step and a date.",
+    "topic": "service:crm-erp-advisory"
+  },
+  {
+    "name": "Full stack",
+    "also": [
+      "full stack development",
+      "full stack developer",
+      "full stack developers",
+      "full stack engineer"
+    ],
+    "about": "Full stack means one person or team builds the whole thing: the screens you see, the logic behind them, and the database underneath.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Front end",
+    "also": [
+      "frontend",
+      "front end development",
+      "front end developer"
+    ],
+    "about": "The front end is everything you see and touch on a website or app: pages, buttons, forms. If it looks good and reacts quickly, that's front-end work.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Back end",
+    "also": [
+      "backend",
+      "back end development",
+      "back end developer"
+    ],
+    "about": "The back end is the part you don't see. It checks who you are, applies the rules, saves the data and talks to other systems.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "React",
+    "also": [
+      "react js",
+      "reactjs"
+    ],
+    "about": "React is a popular JavaScript library for building screens from small reusable pieces. This website is made with it, in fact.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Angular",
+    "also": [],
+    "about": "Angular is a complete front-end framework from Google. It comes with more rules and tools built in than React, and larger teams often like that.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "JavaScript",
+    "also": [],
+    "about": "JavaScript is the language of the web. It makes pages react when you click and type, and with Node.js it runs on servers too.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "TypeScript",
+    "also": [],
+    "about": "TypeScript is JavaScript with types, which means it catches many mistakes while you're writing rather than after your users find them.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Node.js",
+    "also": [
+      "node"
+    ],
+    "about": "Node.js lets you run JavaScript on a server, so the same language can be used for the front and the back of an app.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Express",
+    "also": [
+      "express js"
+    ],
+    "about": "Express is a small, popular tool for building APIs and web servers with Node.js.",
+    "topic": "course:mern-stack"
+  },
+  {
+    "name": "Java",
+    "also": [
+      "spring boot",
+      "spring"
+    ],
+    "about": "Java is a long-trusted language for large business systems such as banking and insurance. Spring Boot is the toolkit most teams use with it.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": ".NET",
+    "also": [
+      "c sharp",
+      "asp dotnet"
+    ],
+    "about": ".NET is Microsoft's platform for building web, desktop and cloud applications, usually in the C# language.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "API",
+    "also": [
+      "apis",
+      "rest api",
+      "web api",
+      "rest apis"
+    ],
+    "about": "An API is how two pieces of software talk. Think of a waiter: you order, the waiter tells the kitchen, and your food arrives. You never need to know how the kitchen works.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Database",
+    "also": [
+      "databases",
+      "sql",
+      "postgresql",
+      "mysql"
+    ],
+    "about": "A database is where an app keeps its information, organised so it can be found fast. SQL is the language used to ask it questions.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "MongoDB",
+    "also": [
+      "mongo",
+      "nosql"
+    ],
+    "about": "MongoDB stores data as flexible documents instead of strict tables. That suits apps whose data changes shape often.",
+    "topic": "course:mern-stack"
+  },
+  {
+    "name": "MERN",
+    "also": [
+      "mern stack"
+    ],
+    "about": "MERN is four tools that work well together: MongoDB for data, Express and Node.js for the server, and React for the screens. It's all JavaScript, so you learn one language for the whole app.",
+    "topic": "course:mern-stack"
+  },
+  {
+    "name": "HTML",
+    "also": [
+      "css",
+      "html and css"
+    ],
+    "about": "HTML gives a web page its content and structure, and CSS makes it look good. They're the first two things anybody learns in web development.",
+    "topic": "course:mern-stack"
+  },
+  {
+    "name": "Web application",
+    "also": [
+      "web app",
+      "web apps"
+    ],
+    "about": "A web app is software you use in your browser, with nothing to install. Online banking is a web app, and so is your email.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Mobile app",
+    "also": [
+      "mobile apps",
+      "android app",
+      "ios app"
+    ],
+    "about": "A mobile app is installed on a phone. It can use the camera, location and notifications, and it can work without a signal if it's built that way.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Responsive design",
+    "also": [
+      "responsive"
+    ],
+    "about": "Responsive design means one website that rearranges itself to fit a phone, a tablet or a large screen.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "MVP",
+    "also": [
+      "minimum viable product"
+    ],
+    "about": "An MVP is the smallest version of your product that is really useful to somebody. You launch that, learn from it, and only then build the rest.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Git",
+    "also": [
+      "github",
+      "version control"
+    ],
+    "about": "Git keeps the full history of your code, so a team can work on it together and undo mistakes. GitHub is where many teams store and review it.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Hosting",
+    "also": [
+      "deployment",
+      "server"
+    ],
+    "about": "Deployment is putting your app somewhere people can reach it, and hosting is keeping it running there.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Domain",
+    "also": [
+      "domain name"
+    ],
+    "about": "A domain is your address on the internet, like cloudlightsolutions.com.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "UI",
+    "also": [
+      "user interface"
+    ],
+    "about": "UI is the user interface: the buttons, colours, text and layout that you see.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Authentication",
+    "also": [
+      "login system",
+      "single sign on",
+      "sso"
+    ],
+    "about": "Authentication is proving who you are, usually by logging in. With single sign-on, one login opens all of your company's tools.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Microservices",
+    "also": [],
+    "about": "Microservices means splitting one large application into small ones that can be changed separately. It's useful for big teams, and usually overkill for small ones.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Technical debt",
+    "also": [
+      "tech debt"
+    ],
+    "about": "Technical debt is the shortcuts taken to go faster earlier. A little is normal, but if nobody pays it back, every new change gets slower.",
+    "topic": "service:full-stack"
+  },
+  {
+    "name": "Quality engineering",
+    "also": [
+      "quality assurance",
+      "qa engineer",
+      "qa engineers",
+      "software testing"
+    ],
+    "about": "Quality engineering means building checks in from the first day, not only testing at the end. The earlier you find a problem, the cheaper it is to fix.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Manual testing",
+    "also": [
+      "manual tester"
+    ],
+    "about": "Manual testing is a person using the software the way a customer would. It's great for finding things that feel wrong, which a script would never notice.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Automation testing",
+    "also": [
+      "test automation",
+      "automated testing",
+      "automation"
+    ],
+    "about": "Test automation means a script does the checking. It runs the same steps every time, in minutes, so people are free to look at new things.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Selenium",
+    "also": [],
+    "about": "Selenium is a long-established tool that drives a real browser to test websites automatically. It works with many programming languages.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Playwright",
+    "also": [],
+    "about": "Playwright is a newer browser testing tool from Microsoft. It's fast, it waits for the page by itself, and it covers Chrome, Safari and Firefox engines.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Regression testing",
+    "also": [
+      "regression",
+      "regression suite"
+    ],
+    "about": "Regression testing checks that what worked yesterday still works after today's change. It's the most useful thing to automate.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Performance testing",
+    "also": [
+      "load testing",
+      "stress testing",
+      "performance test"
+    ],
+    "about": "Performance testing shows how the system behaves with many people using it at once. It's much nicer to learn that before your big sale than during it.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "CI",
+    "also": [
+      "continuous integration",
+      "ci cd",
+      "ci gate",
+      "ci gates",
+      "build pipeline"
+    ],
+    "about": "CI runs your tests automatically each time someone changes the code. A CI gate means that if the tests fail, the change simply can't go in.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Bug",
+    "also": [
+      "bugs",
+      "defect",
+      "defects"
+    ],
+    "about": "A bug is when software does something it shouldn't, or doesn't do something it should.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "UAT",
+    "also": [
+      "user acceptance testing"
+    ],
+    "about": "In UAT your own people try the system before launch and say \"yes, this is what we asked for\". It's the last check before going live.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "API testing",
+    "also": [
+      "unit testing",
+      "unit test",
+      "integration testing"
+    ],
+    "about": "Unit tests check one small piece of code. API tests check the conversation between systems. Together they catch most problems before anyone opens a screen.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "Test case",
+    "also": [
+      "test cases",
+      "test plan",
+      "test strategy"
+    ],
+    "about": "A test plan says what will be checked, how and by whom. Test cases are the exact steps with the result you expect.",
+    "topic": "service:quality-engineering"
+  },
+  {
+    "name": "QA tester",
+    "also": [
+      "tester",
+      "testers",
+      "qa automation engineer"
+    ],
+    "about": "A tester thinks of all the ways things could go wrong, before your customers find them. Automation engineers also write the scripts that repeat those checks.",
+    "topic": "hire:full-stack-developers"
+  },
+  {
+    "name": "IT staffing",
+    "also": [
+      "staffing"
+    ],
+    "about": "IT staffing means we find the skilled people your team is missing. You tell us the role, we screen, and you meet only the few who fit.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Staff augmentation",
+    "also": [
+      "team augmentation"
+    ],
+    "about": "Staff augmentation means specialists join your own team for a while. They work your way, with your tools, and you stay in charge.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Dedicated team",
+    "also": [
+      "dedicated squad"
+    ],
+    "about": "A dedicated team is a small group that works only on your things, led by one of our delivery leads.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Contract hire",
+    "also": [
+      "contract role",
+      "contractor",
+      "contractors"
+    ],
+    "about": "A contractor joins for a set period with clear notice terms. It suits a project with an end date, or a gap you need to fill soon.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Permanent hire",
+    "also": [
+      "permanent staff"
+    ],
+    "about": "With a permanent hire, we search and shortlist, and the person joins your own payroll.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Screening process",
+    "also": [
+      "technical interview",
+      "candidate screening"
+    ],
+    "about": "An engineer from the same platform interviews each person, then gives them a short practical task. You get written notes with every profile.",
+    "topic": "service:it-staffing"
+  },
+  {
+    "name": "Corporate training",
+    "also": [
+      "team training"
+    ],
+    "about": "Corporate training is for your own staff: hands-on sessions built around the tools they use, so they're ready to run the system themselves.",
+    "topic": "service:corporate-training"
+  },
+  {
+    "name": "Bootcamp",
+    "also": [
+      "bootcamps",
+      "workshop",
+      "workshops"
+    ],
+    "about": "A workshop is short and covers one topic. A bootcamp is longer and more intense, taking people from the basics to doing real work.",
+    "topic": "service:corporate-training"
+  },
+  {
+    "name": "Upskilling",
+    "also": [
+      "reskilling"
+    ],
+    "about": "Upskilling is getting better at the job you have. Reskilling is learning a different one.",
+    "topic": "service:corporate-training"
+  },
+  {
+    "name": "Onboarding",
+    "also": [],
+    "about": "Onboarding is helping new people get up to speed. Good training makes that weeks shorter.",
+    "topic": "service:corporate-training"
+  },
+  {
+    "name": "UI/UX",
+    "also": [
+      "ui ux design",
+      "ui ux"
+    ],
+    "about": "UI is how something looks, and UX is how it feels to use. A pretty button nobody can find has good UI and bad UX. You need both.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "UX",
+    "also": [
+      "user experience",
+      "ux design"
+    ],
+    "about": "UX is user experience: whether people can do what they came to do, without getting lost or annoyed.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Figma",
+    "also": [],
+    "about": "Figma is the design tool most teams use. It runs in the browser, and several people can work on the same design together.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Wireframe",
+    "also": [
+      "wireframes",
+      "wireframing"
+    ],
+    "about": "A wireframe is a simple sketch of a page, with boxes and labels and no colours. It settles the layout before anyone worries about how it looks.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Prototype",
+    "also": [
+      "prototypes",
+      "prototyping"
+    ],
+    "about": "A prototype is a clickable version of a design. You can try it with real people before a single line of code is written.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Design system",
+    "also": [
+      "design systems"
+    ],
+    "about": "A design system is a shared set of buttons, colours and rules, so every screen looks like it belongs to the same product.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "User research",
+    "also": [
+      "ux research",
+      "persona",
+      "personas"
+    ],
+    "about": "User research means talking to and watching real users instead of guessing. A persona is a short summary of one typical user.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Accessibility",
+    "also": [
+      "a11y",
+      "wcag"
+    ],
+    "about": "Accessibility means everyone can use your product, including people who can't see well, hear, or use a mouse.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "UX designer",
+    "also": [
+      "ui designer",
+      "designer",
+      "product designer"
+    ],
+    "about": "A designer works out what people need, sketches ways to solve it, tests them, and then prepares the final screens for developers.",
+    "topic": "course:ui-ux"
+  },
+  {
+    "name": "Python",
+    "also": [
+      "python language",
+      "python programming"
+    ],
+    "about": "Python is a programming language that reads almost like English, which is why so many people start with it. It's used for websites, automation, data and much more.",
+    "topic": "course:python"
+  },
+  {
+    "name": "OOP",
+    "also": [
+      "object oriented programming"
+    ],
+    "about": "Object-oriented programming groups data together with what you can do with it. A Car object has a colour and a speed, and it knows how to brake.",
+    "topic": "course:python"
+  },
+  {
+    "name": "Variable",
+    "also": [
+      "variables",
+      "function",
+      "functions",
+      "loop",
+      "loops"
+    ],
+    "about": "These are the basic building blocks of code. A variable remembers a value, a function is a reusable set of steps, and a loop repeats something.",
+    "topic": "course:python"
+  },
+  {
+    "name": "Data structure",
+    "also": [
+      "data structures",
+      "list and dictionary"
+    ],
+    "about": "Data structures are ways of organising information in a program. In Python, a list keeps things in order and a dictionary looks things up by name.",
+    "topic": "course:python"
+  },
+  {
+    "name": "Flask",
+    "also": [
+      "django",
+      "fastapi"
+    ],
+    "about": "These are Python tools for building web apps and APIs. Django comes with everything included, while Flask and FastAPI are lighter.",
+    "topic": "course:python"
+  },
+  {
+    "name": "Script",
+    "also": [
+      "scripting",
+      "python automation"
+    ],
+    "about": "A script is a small program that does a job for you, like renaming a thousand files or sending a weekly report.",
+    "topic": "course:python"
+  },
+  {
+    "name": "Coding interview",
+    "also": [
+      "technical round"
+    ],
+    "about": "A coding interview checks how you think, not only the final answer. Talk through your steps out loud, begin with something simple, then improve it.",
+    "topic": "course:mern-stack"
+  },
+  {
+    "name": "Agile",
+    "also": [
+      "agile methodology"
+    ],
+    "about": "Agile means building in small steps and showing the work often, so you can change your mind while it's still cheap to do so."
+  },
+  {
+    "name": "Scrum",
+    "also": [
+      "sprint",
+      "sprints",
+      "daily standup"
+    ],
+    "about": "A sprint is a short, fixed stretch of work. Ours are two weeks, with a demo at the end. Scrum is the name for that way of working."
+  },
+  {
+    "name": "Hypercare",
+    "also": [],
+    "about": "Hypercare is the extra close support right after a launch, when questions come fastest."
+  },
+  {
+    "name": "Managed services",
+    "also": [
+      "managed service",
+      "managed support"
+    ],
+    "about": "With managed services, we look after your system every month: fixes, small improvements and questions, so your own team can get on with their work."
+  },
+  {
+    "name": "NDA",
+    "also": [
+      "non disclosure agreement"
+    ],
+    "about": "An NDA is a promise on paper to keep your information private. We can sign one if you'd like that before talking details."
+  },
+  {
+    "name": "Cloud",
+    "also": [
+      "cloud software"
+    ],
+    "about": "\"The cloud\" just means computers in somebody else's data centre that you use over the internet, and pay for as you go."
+  },
+  {
+    "name": "Scope",
+    "also": [
+      "project scope",
+      "scope creep"
+    ],
+    "about": "Scope is the agreed list of what will be built. Scope creep is when it quietly grows without anyone changing the time or the budget."
+  },
+  {
+    "name": "Proposal",
+    "also": [
+      "project proposal"
+    ],
+    "about": "A proposal is a short document with the scope, the team, the timeline and the cost, so you know what you're agreeing to before you say yes."
+  },
+  {
+    "name": "Jira",
+    "also": [],
+    "about": "Jira is a tool for tracking work. Each task has an owner and a status, so everyone can see what's going on."
+  }
+]

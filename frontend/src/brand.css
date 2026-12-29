@@ -103,15 +103,15 @@
 }
 :root[data-theme] .hero-eyebrow > span {
   background: var(--gold);
-  box-shadow: 0 0 0 0 var(--gold);
+  box-shadow: none;
   animation: gold-pulse 2.4s ease-out infinite;
 }
 @keyframes gold-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 60%, transparent);
+    box-shadow: none;
   }
   100% {
-    box-shadow: 0 0 0 10px transparent;
+    box-shadow: none;
   }
 }
 
@@ -133,7 +133,7 @@
   height: 2px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, transparent, #ffc247, transparent);
-  box-shadow: 0 0 18px 2px #ffb02088;
+  box-shadow: none;
   animation: glow-breathe 4s ease-in-out infinite;
 }
 @keyframes glow-breathe {
@@ -193,7 +193,7 @@
   position: relative;
   padding: 22px 12px;
   text-align: center;
-  border-radius: 14px;
+  border-radius: var(--radius);
   transition:
     background 0.3s,
     box-shadow 0.3s;
@@ -209,7 +209,7 @@
 }
 .services-grid li:hover {
   background: #0b1f3d;
-  box-shadow: 0 14px 36px #00000055, inset 0 0 0 1px #21477f;
+  box-shadow: inset 0 0 0 1px #21477f, var(--shadow-soft);
 }
 .service-icon {
   display: inline-grid;
@@ -217,7 +217,7 @@
   width: 54px;
   height: 54px;
   margin-bottom: 14px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: #005dea;
   background: #1271ff14;
   transition:
@@ -267,7 +267,7 @@
   width: 38px;
   height: 38px;
   flex: none;
-  border-radius: 11px;
+  border-radius: var(--radius);
   background: #040f1f;
   box-shadow: inset 0 0 0 1px #21477f66;
 }
