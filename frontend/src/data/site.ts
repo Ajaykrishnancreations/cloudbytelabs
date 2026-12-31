@@ -2,10 +2,7 @@ import rawCourses from "../../../shared/courses.json";
 export const courses = rawCourses;
 export const site = {
   email: import.meta.env.VITE_CONTACT_EMAIL || "info@cloudlightsolutions.com",
-  address:
-    import.meta.env.VITE_CONTACT_ADDRESS ||
-    "123 Example Street, Chennai, Tamil Nadu",
-  url: import.meta.env.VITE_SITE_URL || "https://cloudbytelabs.com",
+  url: import.meta.env.VITE_SITE_URL || "https://cloudlightsolutions.com",
 };
 export { default as faqs } from "../../../shared/faqs.json";
 export const learningSteps = [

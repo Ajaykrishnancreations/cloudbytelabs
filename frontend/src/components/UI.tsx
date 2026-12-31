@@ -8,7 +8,6 @@ import {
   Code2,
   PenTool,
   Terminal,
-  Check,
   Layers,
   GitPullRequest,
   Users,
@@ -25,13 +24,16 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  as?: "div" | "li";
 }) {
+  const Tag = motion[as];
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -39,7 +41,7 @@ export function Reveal({
       transition={{ duration: 0.55, delay, ease: [0.2, 0.8, 0.2, 1] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 export function Button({

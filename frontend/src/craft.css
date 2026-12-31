@@ -257,8 +257,9 @@
   color: var(--quiet);
 }
 
-/* Touch screens have no hover: the card slid under the finger and swallowed the tap */
-@media (hover: none) {
+/* Touch screens have no hover: the card slid under the finger and swallowed the tap.
+   Narrow windows: the card has no room beside the button and covered it. */
+@media (hover: none), (max-width: 767px) {
   .fab .fab-card {
     display: none;
   }

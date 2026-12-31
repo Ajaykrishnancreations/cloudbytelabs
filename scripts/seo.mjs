@@ -6,7 +6,7 @@ const faqs = JSON.parse(await readFile("shared/faqs.json", "utf8"));
 const services = JSON.parse(await readFile("shared/services.json", "utf8"));
 const hire = JSON.parse(await readFile("shared/hire.json", "utf8"));
 const origin = (
-  process.env.VITE_SITE_URL || "https://cloudbytelabs.com"
+  process.env.VITE_SITE_URL || "https://cloudlightsolutions.com"
 ).replace(/\/$/, "");
 const routes = [
   [

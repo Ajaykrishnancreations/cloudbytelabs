@@ -255,7 +255,7 @@ export function Approach() {
       <Head eyebrow={t("agApproachEyebrow")} title={t("agApproachTitle")} lead={t("agApproachLead")} />
       <ol className="ag-steps">
         {agency.approach.map((a, i) => (
-          <Reveal key={a.title} className="ag-step" delay={i * 0.05}>
+          <Reveal as="li" key={a.title} className="ag-step" delay={i * 0.05}>
             <span className="ag-num">{pad(i)}</span>
             <h3>{a.title}</h3>
             <p>{a.text}</p>

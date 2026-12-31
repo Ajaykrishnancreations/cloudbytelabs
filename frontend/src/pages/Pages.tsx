@@ -22,7 +22,6 @@ import { courses, faqs, learningSteps, site, track } from "../data/site";
 import {
   Button,
   SectionHeading,
-  CourseCards,
   CTA,
   Benefits,
   Roadmap,

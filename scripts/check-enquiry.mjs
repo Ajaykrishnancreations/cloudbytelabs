@@ -1,4 +1,27 @@
-import {chromium} from 'playwright';
-import {readFile,writeFile} from 'node:fs/promises';
-const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});let id;
-try{await page.goto('http://127.0.0.1:5173/contact?course=python');await page.getByLabel('Full name').fill('Browser QA Test');await page.getByLabel('Email address').fill('browser-qa@example.com');await page.getByLabel('Phone number').fill('6382124970');await page.getByLabel('Your message').fill('Automated local verification; no callback required.');await page.getByRole('checkbox').check();const response=page.waitForResponse(r=>r.url().endsWith('/api/contact')&&r.request().method()==='POST');await page.getByRole('button',{name:'Send enquiry',exact:true}).click();const res=await response;const data=await res.json();if(res.status()!==201)throw new Error(JSON.stringify(data));id=data.id;await page.getByRole('status').filter({hasText:'Thanks!'}).waitFor();console.log('Callback UI saves successfully and displays confirmation.');for(const language of ['ta','hi','ml','kn']){await page.goto('http://127.0.0.1:5173/');await page.getByLabel('Language',{exact:true}).selectOption(language);await page.waitForTimeout(100);const dims=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);if(dims[0]>dims[1]+1)throw new Error(`Overflow ${language}: ${dims}`)}console.log('All four additional languages fit the mobile viewport.')}finally{await browser.close();if(id){const path='backend/data/leads.jsonl';const text=await readFile(path,'utf8');const records=text.split('\n').filter(Boolean).filter(line=>JSON.parse(line).id!==id);await writeFile(path,records.length?records.join('\n')+'\n':'',{mode:0o600});console.log('Removed only the automated QA enquiry.')}}
+/** Fills in all four contact forms. Google's answer is simulated, so nothing reaches the real sheet. */
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+const forms = [["salesforce", "discovery"], ["case-studies", "case-studies"], ["question", "question"], ["course", "course"]];
+await Promise.all(
+  forms.map(async ([topic, kind]) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    let sent;
+    await page.route("https://script.google.com/**", (r) => {
+      sent = JSON.parse(r.request().postData());
+      return r.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: '{"ok":true}' });
+    });
+    await page.goto(`http://127.0.0.1:5173/contact?topic=${topic}`);
+    await page.locator("#name").fill("Browser QA Test");
+    await page.locator("#email").fill("browser-qa@example.com");
+    if (kind === "course") await page.locator("#phone").fill("9000000000");
+    await page.locator("#message").fill("Automated local check.");
+    await page.locator(".consent input").check();
+    await page.locator(".cx-form button[type=submit]").click();
+    await page.locator(".cx-success").waitFor({ timeout: 15000 }).catch(() => errors.push(`${kind}: no thank-you message`));
+    if (sent?.kind !== kind || sent?.name !== "Browser QA Test") errors.push(`${kind}: wrong details sent`);
+  }),
+);
+await browser.close();
+console.log(JSON.stringify({ forms: forms.length, errors }));
+if (errors.length) process.exitCode = 1;

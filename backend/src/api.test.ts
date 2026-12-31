@@ -4,7 +4,6 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { app } from "./app.js";
-import services from "../../shared/services.json" with { type: "json" };
 import type { Server } from "node:http";
 let server: Server;
 let base: string;

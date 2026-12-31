@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},colorScheme:'light'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},colorScheme:'light',reducedMotion:'reduce'});const page=await context.newPage();await page.route("https://script.google.com/**",r=>r.abort());const errors=[];page.on('pageerror',e=>errors.push(e.message));
 for(const theme of ['light','dark']){
  await page.goto('http://127.0.0.1:5173/');const toggle=page.getByRole('switch',{name:'Dark mode'});if((await toggle.getAttribute('aria-checked'))!==(theme==='dark'?'true':'false'))await toggle.click();await page.reload();if(await page.locator('html').getAttribute('data-theme')!==theme)errors.push('Theme persistence failed');await page.waitForTimeout(400);await page.screenshot({path:`/tmp/cloudbyte-${theme}-theme.png`});
  for(const route of ['/','/about','/contact','/courses/salesforce']){await page.goto('http://127.0.0.1:5173'+route);await page.waitForSelector('h1');await page.waitForTimeout(300);const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();for(const v of result.violations)errors.push({theme,route,id:v.id,nodes:v.nodes.map(n=>({target:n.target,message:n.failureSummary}))});}

@@ -5,7 +5,7 @@ import { site, track } from "../data/site";
 import { services, serviceGroups } from "../data/services";
 import type { Context as AssistantContext, Link, Picture, Turn } from "../assistant/engine";
 import { saveChat } from "../assistant/save";
-import FloatingActions, { Bot3D } from "./FloatingActions";
+import FloatingActions from "./FloatingActions";
 type Message = { role: "user" | "assistant"; content: string; images?: Picture[]; link?: Link };
 /** The assistant runs in the browser; it's only downloaded when the chat is opened. */
 const assistant = () => import("../assistant/engine");
